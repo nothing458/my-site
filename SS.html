@@ -1,0 +1,3642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="briefing">
+<title>Grade 10 Achievement Test Dossier — History &amp; Geography Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Palette */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --border-secondary: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --secondary-soft: #e6eff2;
+  --tertiary: #785008;
+  --tertiary-soft: #f5e6c4;
+  --error: #b42318;
+  --error-soft: #fdecec;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Fonts */
+  --font-headline: 'Source Serif 4', 'Noto Sans JP', serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+  --font-jp: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+
+  /* Shape & effects */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 3. Shared semantic & focus tokens */
+  --positive: #2b6e52;
+  --positive-soft: #e6f2ec;
+  --warning: #9a5b00;
+  --warning-soft: #fdf2dc;
+  --focus: #1f4e5f;
+
+  /* Type scale (Focused Tool / Study Workspace) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --ja-size: 0.8125rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.page-shell * { min-width: 0; }
+
+/* Bilingual Japanese gloss */
+.ja-gloss {
+  display: block;
+  font-family: var(--font-jp);
+  font-size: var(--ja-size);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+.ja-gloss--tight {
+  margin-top: 0.125rem;
+  font-size: 0.78rem;
+}
+.ja-gloss--on-dark {
+  color: var(--surface-container-high);
+}
+
+/* Dossier section bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--badge-radius);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--secondary);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 65ch;
+}
+.prose-body {
+  max-width: 65ch;
+  margin: 0;
+}
+
+/* Telemetry Strip */
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-card--compact {
+  padding: var(--space-md);
+}
+.figure-card .label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+  display: block;
+}
+.figure-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+  margin-top: var(--space-xs);
+  display: block;
+}
+
+/* Primary Workspace Tabs */
+.workspace-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.tab-btn {
+  appearance: none;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  background: var(--surface-container);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.tab-btn[aria-selected="true"] .ja-gloss {
+  color: var(--surface-container-high);
+}
+.tab-index {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  opacity: 0.85;
+}
+
+.tab-panel {
+  display: none;
+  gap: var(--space-xl);
+}
+.tab-panel.active {
+  display: grid;
+  animation: panelFade var(--dur-short) var(--ease-out);
+}
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--border-secondary);
+}
+.btn-secondary:hover {
+  background: var(--surface-container);
+}
+.btn-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary-container);
+}
+.btn-gold:hover {
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+.btn-sm {
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Subnav & Topic Master Check */
+.subnav-bar {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.subnav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.chip-btn {
+  appearance: none;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  padding: 0.4rem 0.75rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.chip-btn:hover { background: var(--surface-container-high); }
+.chip-btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.chip-btn.is-active .ja-gloss {
+  color: var(--surface-container-high);
+}
+
+/* Adaptive Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.module-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+}
+.tag-amber {
+  display: inline-block;
+  background: var(--tertiary-soft);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag-slate {
+  display: inline-block;
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+}
+
+/* Review status button */
+.review-toggle {
+  appearance: none;
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-secondary);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  padding: 0.45rem 0.85rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.review-toggle.is-done {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+
+/* Historical Riddle Deck */
+.riddle-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.riddle-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.riddle-clues {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-sm);
+}
+.riddle-answer-box {
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+}
+
+/* Timeline Stepper (Meiji) */
+.timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.timeline-node {
+  appearance: none;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.timeline-node:hover { background: var(--surface-container); }
+.timeline-node.is-selected {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.timeline-node.is-selected .ja-gloss,
+.timeline-node.is-selected .timeline-year {
+  color: var(--surface-container-high);
+}
+.timeline-year {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 600;
+  display: block;
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+  padding: var(--space-sm) var(--space-md);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.tabular-num {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Charts & Interactive Diagrams */
+.chart-box {
+  position: relative;
+  min-height: 280px;
+  width: 100%;
+}
+.svg-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+}
+
+/* Tsunami depth slider & output */
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.range-input {
+  width: 100%;
+  accent-color: var(--secondary);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Warning levels */
+.alert-levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.alert-btn {
+  appearance: none;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  min-height: 54px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.alert-btn:hover { background: var(--surface-container); }
+.alert-btn.is-active {
+  box-shadow: inset 0 0 0 2px var(--outline);
+  background: var(--tertiary-soft);
+}
+.alert-btn--lv5.is-active {
+  background: var(--error-soft);
+  box-shadow: inset 0 0 0 2px var(--error);
+}
+
+/* Quiz Engine */
+.quiz-config-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.quiz-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+}
+.select-input, .text-input, .textarea-input {
+  width: 100%;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  min-height: 44px;
+}
+.select-input {
+  padding-right: 2rem;
+}
+.textarea-input {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.toggle-switch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  background: var(--surface-container);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  cursor: pointer;
+}
+.toggle-switch-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+
+/* Quiz Question Cards */
+.quiz-question-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.quiz-question-card.is-correct {
+  box-shadow: inset 4px 0 0 var(--positive);
+}
+.quiz-question-card.is-partial {
+  box-shadow: inset 4px 0 0 var(--warning);
+}
+.quiz-question-card.is-incorrect {
+  box-shadow: inset 4px 0 0 var(--error);
+}
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+
+/* MC Options */
+.mc-options {
+  display: grid;
+  gap: var(--space-sm);
+}
+.mc-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.mc-option:hover { background: var(--surface-container); }
+.mc-option input[type="radio"] {
+  margin-top: 0.25rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--secondary);
+  flex-shrink: 0;
+}
+.mc-option.option-correct {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+}
+.mc-option.option-wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
+
+/* Sequence Ordering Items */
+.seq-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.seq-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 48px;
+  cursor: grab;
+}
+.seq-item.seq-correct {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+}
+.seq-item.seq-wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
+.seq-item-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  flex: 1;
+}
+.seq-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--badge-radius);
+  flex-shrink: 0;
+}
+.seq-arrows {
+  display: flex;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+.seq-move-btn {
+  appearance: none;
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  min-width: 38px;
+  min-height: 38px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.seq-move-btn:hover:not([disabled]) { background: var(--surface-container-high); }
+.seq-move-btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+/* Feedback boxes */
+.feedback-panel {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  display: grid;
+  gap: var(--space-xs);
+}
+.feedback-panel.is-correct {
+  background: var(--positive-soft);
+  border-left-color: var(--positive);
+}
+.feedback-panel.is-partial {
+  background: var(--warning-soft);
+  border-left-color: var(--warning);
+}
+.feedback-panel.is-incorrect {
+  background: var(--error-soft);
+  border-left-color: var(--error);
+}
+
+.score-summary-card {
+  background: var(--surface-container-low);
+  border: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.inline-msg {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--error);
+  min-height: 1.25rem;
+}
+
+/* Container queries */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 440px) {
+  .two-col-grid { grid-template-columns: 1fr; }
+}
+
+/* Mobile adaptation */
+@media (max-width: 640px) {
+  .page-shell { padding: var(--space-md); gap: var(--space-md); }
+  .split-grid, .two-col-grid, .sim-grid { grid-template-columns: 1fr; }
+  .alert-levels { grid-template-columns: 1fr; }
+  .workspace-tabs { display: grid; grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <!-- Header Dossier -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Achievement Prep Dossier</span>
+        <span class="dossier-meta">Grade 10 History &amp; Geography · Bilingual Study &amp; Assessment System</span>
+      </div>
+      <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressCSV()">
+          <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Export Study Log
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-state-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <h1 class="title">
+      Modern World History &amp; Japan Disaster Geography
+      <span class="ja-gloss">高校・世界史（産業革命・明治維新・冷戦後のアジア）＆ 地理・防災 達成度テスト対策</span>
+    </h1>
+    <p class="standfirst">
+      Structured bilingual study dossiers, visual mechanics, and a multi-format auto-grading quiz engine covering Industrialization, Meiji Japan, Post-Cold War Asia-Pacific, and Japanese Geohazards.
+      <span class="ja-gloss ja-gloss--tight">日英対訳の要点解説、図解シミュレーション、並び替え・記述・理由付き選択問題を備えた総合テスト対策システム</span>
+    </p>
+
+    <!-- Live Progress Telemetry -->
+    <div class="telemetry-strip" aria-label="Study progress summary">
+      <div class="figure-card figure-card--compact">
+        <span class="label">Modules Reviewed · 学習完了</span>
+        <span class="value" id="stat-modules">0 / 7</span>
+        <span class="ja-gloss ja-gloss--tight">歴史3単元・地理4単元</span>
+      </div>
+      <div class="figure-card figure-card--compact">
+        <span class="label">Riddles Solved · 歴史なぞ解き</span>
+        <span class="value" id="stat-riddles">0 / 12</span>
+        <span class="ja-gloss ja-gloss--tight">産業革命・明治維新の確認</span>
+      </div>
+      <div class="figure-card figure-card--compact">
+        <span class="label">Latest Quiz Score · 最新正答率</span>
+        <span class="value" id="stat-quiz-score">—</span>
+        <span class="ja-gloss ja-gloss--tight" id="stat-quiz-sub">No graded set yet · 未受験</span>
+      </div>
+      <div class="figure-card figure-card--compact">
+        <span class="label">Total Points Earned · 累計得点</span>
+        <span class="value" id="stat-total-pts">0</span>
+        <span class="ja-gloss ja-gloss--tight" id="stat-attempts">0 sets completed · 演習回数</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Tabs -->
+  <nav class="workspace-tabs" role="tablist" aria-label="Study sections">
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-history" aria-selected="true" aria-controls="panel-history" onclick="switchMainTab('history')">
+      <span class="tab-index">01</span>
+      <span>
+        History Dossier
+        <span class="ja-gloss ja-gloss--tight">歴史：産業革命・明治・冷戦後のアジア</span>
+      </span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-geography" aria-selected="false" aria-controls="panel-geography" onclick="switchMainTab('geography')">
+      <span class="tab-index">02</span>
+      <span>
+        Geography &amp; Disasters
+        <span class="ja-gloss ja-gloss--tight">地理：プレート・津波・火山・気象災害と防災</span>
+      </span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchMainTab('quiz')">
+      <span class="tab-index">03</span>
+      <span>
+        Dynamic Quiz Engine
+        <span class="ja-gloss ja-gloss--tight">演習テスト：並び替え・用語記述・理由説明</span>
+      </span>
+    </button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: HISTORY DOSSIER                                    -->
+  <!-- ========================================================= -->
+  <section id="panel-history" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-history">
+    <div class="subnav-bar">
+      <div class="subnav-links" aria-label="History unit quick jump">
+        <button type="button" class="chip-btn" onclick="jumpToSection('hist-industrial')">
+          01 · Industrial Revolution
+          <span class="ja-gloss ja-gloss--tight">産業革命と大衆社会</span>
+        </button>
+        <button type="button" class="chip-btn" onclick="jumpToSection('hist-meiji')">
+          02 · Meiji Japan
+          <span class="ja-gloss ja-gloss--tight">明治維新と近代化</span>
+        </button>
+        <button type="button" class="chip-btn" onclick="jumpToSection('hist-asia')">
+          03 · Post-Cold War Asia
+          <span class="ja-gloss ja-gloss--tight">冷戦後のアジア・太平洋</span>
+        </button>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" onclick="launchTargetedQuiz('history')">
+        <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+        Drill History Questions · 歴史テストへ
+      </button>
+    </div>
+
+    <!-- UNIT 1.1: INDUSTRIAL REVOLUTION -->
+    <article id="hist-industrial" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">History 01</span>
+          <span class="dossier-meta">Chapter 7 · Britain (1760s) to Global Mass Society</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-hist_ind" onclick="toggleModuleReview('hist_ind')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            The Industrial Revolution &amp; Rise of Mass Society
+            <span class="ja-gloss">産業革命の展開と大衆社会の形成（1760年代〜1900年代）</span>
+          </h2>
+          <p class="standfirst">
+            Why Britain industrialized first, how steam and factories transformed cities, and why new labor, feminist, and socialist movements emerged.
+            <span class="ja-gloss ja-gloss--tight">なぜイギリスで最初に産業革命が起きたのか、工場制・都市化・社会思想の変化を整理する。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · AGRARIAN PRECONDITIONS</span>
+          <h3 class="subhead">
+            Agricultural Revolution &amp; Enclosure Movement
+            <span class="ja-gloss">農業革命と囲い込み運動（エンクロージャー）</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Improved crop rotation and selective breeding boosted food supply and population. Through the <strong>enclosure movement</strong>, landowners consolidated scattered plots into fenced commercial farms—ending villagers’ common grazing rights and displacing rural labor toward industrial towns.
+            <span class="ja-gloss">輪作や品種改良により食料生産と人口が増加。囲い込み運動によって分散した農地が統合され、共有地を失った農民が都市の工場労働力となった。</span>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">02 · ENERGY &amp; MECHANIZATION</span>
+          <h3 class="subhead">
+            Coal, Steam Power &amp; British Advantage (c. 1760)
+            <span class="ja-gloss">石炭・蒸気機関とイギリスの優位性</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Britain combined abundant coal and iron, Manchester merchant capital, and ports/canals linking raw cotton to overseas buyers. Key breakthroughs: <strong>Hargreaves’s spinning jenny (1764)</strong>, <strong>James Watt’s improved steam engine</strong> (fuel-efficient factory power), and <strong>Richard Trevithick’s steam locomotive (1804)</strong> hauling iron in South Wales.
+            <span class="ja-gloss">豊富な石炭・鉄鉱石、マンチェスターの商業資本、運河網が結合。ハーグリーヴズのジェニー紡績機(1764)、ワットの蒸気機関改良、トレビシックの蒸気機関車(1804)が工業化を加速。</span>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">03 · URBANIZATION &amp; REFORM</span>
+          <h3 class="subhead">
+            Factory System, Cities &amp; Factory Act of 1833
+            <span class="ja-gloss">工場制・都市化と1833年工場法</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Rapid <strong>urbanization</strong> outpaced housing and sanitation; by <strong>1851</strong>, over half of England and Wales lived in cities. In response to harsh child labor, Parliament passed <strong>Britain’s Factory Act of 1833</strong>, limiting children’s textile-mill hours and appointing government inspectors to enforce rules.
+            <span class="ja-gloss">急激な都市化で住宅・衛生が悪化し、1851年までにイングランド・ウェールズの過半数が都市居住へ。児童労働を制限し監督官を置いた「1833年工場法」が制定された。</span>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">04 · MASS SOCIETY &amp; IDEOLOGIES</span>
+          <h3 class="subhead">
+            Mass Society, Marxism, Labour &amp; Modernism
+            <span class="ja-gloss">大衆社会・マルクス主義・労働運動・モダニズム</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Public schools, newspapers, and consumer goods formed a <strong>mass society</strong>. In <strong>1848</strong>, <strong>Karl Marx</strong> and <strong>Friedrich Engels</strong> published <em>The Communist Manifesto</em>, critiquing inequality between factory owners (<em>bourgeoisie</em>) and workers (<em>proletariat</em>). In <strong>1900</strong>, British unions formed the Labour Representation Committee (Labour Party, 1906), while women campaigned for education and suffrage. Note: <strong>Sigmund Freud</strong> (<em>The Interpretation of Dreams</em>, 1900) belongs to 20th-century modernism/psychoanalysis rather than early industrialization.
+            <span class="ja-gloss">公教育と新聞が大衆社会を形成。1848年マルクスとエンゲルスが『共産党宣言』を発表し資本主義の階級対立を批判。1900年労働代表委員会設立、女性参政権運動が拡大。フロイトの精神分析は近代モダニズムの思潮に位置づく。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Historical Riddle Deck -->
+      <div class="riddle-card" style="margin-top: var(--space-lg);">
+        <div class="riddle-controls">
+          <div>
+            <span class="tag-amber">Interactive Source Check · 歴史なぞ解き演習</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">
+              Historical Riddle Challenge Deck (Industrial Revolution &amp; Meiji)
+              <span class="ja-gloss">ヒントから歴史用語・出来事を特定する演習デッキ</span>
+            </h3>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap; align-items:center;">
+            <span class="dossier-meta" id="riddle-counter">Riddle 1 of 12</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="prevRiddle()">← Prev</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="nextRiddle()">Next →</button>
+          </div>
+        </div>
+        <div id="riddle-body"></div>
+      </div>
+    </article>
+
+    <!-- UNIT 1.2: MEIJI RESTORATION -->
+    <article id="hist-meiji" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">History 02</span>
+          <span class="dossier-meta">Lesson 3 · Tokugawa Crisis to Imperial Expansion (1853–1910)</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-hist_meiji" onclick="toggleModuleReview('hist_meiji')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            The Rise of Modern Japan &amp; Meiji Modernization
+            <span class="ja-gloss">近代日本の台頭：幕末の開国から明治維新・立憲制・対外膨張へ</span>
+          </h2>
+          <p class="standfirst">
+            Select any milestone below to inspect how Meiji leaders centralized authority, imported industrial technology, and reshaped East Asia.
+            <span class="ja-gloss ja-gloss--tight">年表の各項目をクリックして、中央集権化・殖産興業・大日本帝国憲法・韓国併合の要点を復習しよう。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-strip" id="meiji-timeline" role="tablist" aria-label="Meiji Restoration milestones"></div>
+      <div class="figure-card" id="meiji-detail-box" style="margin-top: var(--space-md);"></div>
+    </article>
+
+    <!-- UNIT 1.3: POST-COLD WAR ASIA & PACIFIC -->
+    <article id="hist-asia" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">History 03</span>
+          <span class="dossier-meta">Lesson 3 · Asia &amp; the Pacific After 1989</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-hist_asia" onclick="toggleModuleReview('hist_asia')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            Divergent Paths in Post-Cold War Asia &amp; the Pacific
+            <span class="ja-gloss">冷戦後のアジア・太平洋地域における各国の異なる発展経路</span>
+          </h2>
+          <p class="standfirst">
+            Why neighboring countries followed different political and economic trajectories after 1989: market opening under one-party rule, Japanese deflation, Korean divergence, ASEAN, and South Asia.
+            <span class="ja-gloss ja-gloss--tight">1989年以降、なぜアジアの隣国同士が全く異なる政治・経済の道を歩んだのかを比較データとともに確認する。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="two-col-grid">
+        <div class="figure-card">
+          <span class="index-num">DEMOGRAPHIC DATA · JAPAN CENSUS</span>
+          <h3 class="subhead">
+            Japan’s Aging Population (Aged 65+, 1990–2020)
+            <span class="ja-gloss">日本の65歳以上人口比率の推移（総務省国勢調査）</span>
+          </h3>
+          <div class="chart-box" style="margin-top: var(--space-sm);">
+            <canvas id="chart-japan-aging" aria-label="Bar chart of Japan population aged 65 and over from 1990 to 2020"></canvas>
+          </div>
+          <p class="ja-gloss">1990年(12.1%)から2020年(28.6%)へ急増。労働力不足や社会保障・介護負担の増大、デフレ対策の背景となった。</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">INFRASTRUCTURE DIVIDE · NASA 2014</span>
+          <h3 class="subhead">
+            Korean Peninsula Electricity Use (kWh per person)
+            <span class="ja-gloss">南北朝鮮の1人あたり年間電力消費量の格差（NASA 2014年データ）</span>
+          </h3>
+          <div class="chart-box" style="margin-top: var(--space-sm);">
+            <canvas id="chart-korea-kwh" aria-label="Comparison chart of electricity consumption in North Korea versus South Korea"></canvas>
+          </div>
+          <p class="ja-gloss">北朝鮮（739 kWh：金一族の世襲支配・国際的孤立・食糧難）と韓国（10,162 kWh：1987年直接大統領選復活・自動車や電子産業の輸出成長）の対比。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Regional Comparison Matrix -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="module-header" style="margin-bottom: var(--space-sm);">
+          <div>
+            <span class="tag-slate">Regional Comparative Matrix · 地域別比較マトリクス</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">
+              Country &amp; Subregion Evidence Explorer
+              <span class="ja-gloss">国・地域別の政治体制と経済政策の対比（クリックで絞り込み）</span>
+            </h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);" id="asia-filter-btns">
+            <button type="button" class="chip-btn is-active" onclick="filterAsiaTable('all', this)">All · 全て</button>
+            <button type="button" class="chip-btn" onclick="filterAsiaTable('china', this)">China · 中国</button>
+            <button type="button" class="chip-btn" onclick="filterAsiaTable('japan', this)">Japan · 日本</button>
+            <button type="button" class="chip-btn" onclick="filterAsiaTable('koreas', this)">Koreas · 南北朝鮮</button>
+            <button type="button" class="chip-btn" onclick="filterAsiaTable('seasia', this)">SE Asia · 東南アジア</button>
+            <button type="button" class="chip-btn" onclick="filterAsiaTable('sasia', this)">South Asia · 南アジア</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Country / Region<span class="ja-gloss ja-gloss--tight">国・地域</span></th>
+                <th>Key Turning Points<span class="ja-gloss ja-gloss--tight">主要年表・転換点</span></th>
+                <th>Economic &amp; Social Path<span class="ja-gloss ja-gloss--tight">経済・社会の動き</span></th>
+                <th>Political Governance &amp; Conflict<span class="ja-gloss ja-gloss--tight">政治体制・紛争</span></th>
+              </tr>
+            </thead>
+            <tbody id="asia-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Abenomics & China Synthesis Callout -->
+      <div class="two-col-grid" style="margin-top: var(--space-lg);">
+        <div class="aside-box">
+          <span class="index-num">KEY SYNTHESIS · CHINA</span>
+          <h4 class="subhead">
+            Modernization Under One-Party Rule
+            <span class="ja-gloss">一党独裁下での経済近代化（鄧小平の改革開放とWTO加盟）</span>
+          </h4>
+          <p class="prose-body" style="margin-top: var(--space-xs);">
+            After Mao Zedong’s death (1976), Deng Xiaoping launched the <strong>Four Modernizations</strong> (1978: agriculture, industry, science/tech, defense) and let farm families sell surplus crops (1980s), while introducing the <strong>One-Child Policy</strong> (~1979). China joined the <strong>WTO in 2001</strong>, booming in global trade, yet kept strict Communist Party rule—suppressing 1989 Beijing protests and confronting 2019 Hong Kong mass protests.
+            <span class="ja-gloss">1976年の毛沢東死去後、鄧小平が「四つの近代化」(1978)を推進し農家余剰作物の販売を許可。1979年頃に一人っ子政策を導入。2001年WTO加盟で輸出大国となる一方、1989年天安門事件や2019年香港デモへの対応にみられる共産党の一党支配を維持した。</span>
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <span class="index-num">KEY SYNTHESIS · JAPAN 2011–2013</span>
+          <h4 class="subhead">
+            3/11 Disaster &amp; Abenomics’ Three Arrows
+            <span class="ja-gloss">東日本大震災（2011年3月11日）とアベノミクス「三本の矢」（2013年）</span>
+          </h4>
+          <p class="prose-body" style="margin-top: var(--space-xs);">
+            After the 1990s asset bubble burst caused prolonged stagnation and <strong>deflation</strong> (sustained falling prices), Japan faced the <strong>11 March 2011</strong> earthquake, tsunami, and Fukushima Daiichi nuclear cooling failure/evacuations. In 2013, PM Shinzo Abe launched <strong>Abenomics</strong>: (1) <strong>Monetary easing</strong> (easier borrowing), (2) <strong>Fiscal policy</strong> (public spending), and (3) <strong>Structural reform</strong> (supporting women entering the workforce).
+            <span class="ja-gloss">1990年代のバブル崩壊後のデフレ（持続的な物価下落）と2011年3月の東日本大震災・福島第一原発事故を受け、2013年に安倍晋三首相が金融緩和・財政出動・構造改革（女性活躍推進など）の「三本の矢」を実施。</span>
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: GEOGRAPHY & DISASTER PREPAREDNESS                  -->
+  <!-- ========================================================= -->
+  <section id="panel-geography" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-geography">
+    <div class="subnav-bar">
+      <div class="subnav-links" aria-label="Geography unit quick jump">
+        <button type="button" class="chip-btn" onclick="jumpToSection('geo-tectonics')">
+          01 · Plates &amp; Earthquakes
+          <span class="ja-gloss ja-gloss--tight">プレート・地震</span>
+        </button>
+        <button type="button" class="chip-btn" onclick="jumpToSection('geo-tsunami')">
+          02 · Tsunami &amp; Volcanoes
+          <span class="ja-gloss ja-gloss--tight">津波と火山</span>
+        </button>
+        <button type="button" class="chip-btn" onclick="jumpToSection('geo-weather')">
+          03 · Typhoons &amp; Floods
+          <span class="ja-gloss ja-gloss--tight">台風・水害・土砂災害</span>
+        </button>
+        <button type="button" class="chip-btn" onclick="jumpToSection('geo-drR')">
+          04 · Hazard Maps &amp; Evacuation
+          <span class="ja-gloss ja-gloss--tight">ハザードマップ・警戒レベル</span>
+        </button>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" onclick="launchTargetedQuiz('geography')">
+        <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+        Drill Geography Questions · 地理テストへ
+      </button>
+    </div>
+
+    <!-- UNIT 2.1: TECTONICS & EARTHQUAKES -->
+    <article id="geo-tectonics" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Geography 01</span>
+          <span class="dossier-meta">Subduction Zones · Japan Trench &amp; Nankai Trough</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-geo_tect" onclick="toggleModuleReview('geo_tect')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            Plate Tectonics, Subduction &amp; Seismic Intensity
+            <span class="ja-gloss">日本のプレート境界（沈み込み帯）とマグニチュード・震度の違い</span>
+          </h2>
+          <p class="standfirst">
+            Why Japan experiences frequent earthquakes and volcanoes: locking along subducting plates, inland active faults, and why shaking differs from city to city.
+            <span class="ja-gloss ja-gloss--tight">日本海溝と南海トラフにおけるプレートの沈み込み、ひずみの蓄積、活断層、そして地震の規模と揺れの違いを学ぶ。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- SVG Subduction Cross Section -->
+        <div class="figure-card">
+          <span class="index-num">STRUCTURAL SCHEMATIC · SUBDUCTION ZONE</span>
+          <h3 class="subhead">
+            Subduction Cross-Section: Earthquakes, Tsunamis &amp; Volcanism
+            <span class="ja-gloss">海溝型地震・津波・火山列を生み出すプレート沈み込み断面図</span>
+          </h3>
+          <svg class="svg-diagram" viewBox="0 0 640 310" role="img" aria-label="Cross-section diagram of an oceanic plate subducting beneath Japan, forming a trench, locked fault zone, water-induced magma melting, and volcanic arc" style="margin-top: var(--space-sm);">
+            <!-- Sky & Ocean -->
+            <rect x="0" y="0" width="640" height="115" fill="var(--background)"/>
+            <rect x="330" y="75" width="310" height="55" fill="var(--secondary-soft)"/>
+            <!-- Continental Crust (Honshu) -->
+            <path d="M 0 115 L 260 115 L 360 135 L 320 175 L 0 175 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Mantle -->
+            <path d="M 0 175 L 320 175 L 185 310 L 0 310 Z" fill="var(--surface-container)" />
+            <!-- Subducting Oceanic Plate -->
+            <path d="M 640 130 L 365 130 L 185 310 L 235 310 L 395 162 L 640 162 Z" fill="var(--data-1)" opacity="0.88" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Volcano Cone -->
+            <path d="M 110 115 L 145 62 L 155 62 L 190 115 Z" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Magma Plume & Water release -->
+            <path d="M 148 220 Q 150 160 150 75" stroke="var(--data-4)" stroke-width="4" stroke-dasharray="5 4" fill="none"/>
+            <circle cx="150" cy="215" r="14" fill="var(--data-2)" opacity="0.85"/>
+            <!-- Locked Friction Zone -->
+            <circle cx="330" cy="155" r="11" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Motion Arrow -->
+            <path d="M 555 146 L 465 146" stroke="var(--on-primary)" stroke-width="2.5"/>
+            <polygon points="465,140 452,146 465,152" fill="var(--on-primary)"/>
+            <!-- Seafloor Uplift Arrow -->
+            <path d="M 358 118 L 358 84" stroke="var(--error)" stroke-width="2.5"/>
+            <polygon points="352,88 358,76 364,88" fill="var(--error)"/>
+            <!-- Labels -->
+            <text x="150" y="45" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">VOLCANIC ARC (Sakurajima / Mt. Fuji)</text>
+            <text x="365" y="65" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">SEAFLOOR UPLIFT → TSUNAMI</text>
+            <text x="515" y="102" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">OCEANIC PLATE (Pacific / Philippine Sea)</text>
+            <text x="330" y="192" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">LOCKED BOUNDARY (Stress builds)</text>
+            <text x="150" y="252" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)">H2O released melts mantle → MAGMA</text>
+            <text x="72" y="148" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">JAPAN ISLANDS</text>
+          </svg>
+          <p class="ja-gloss">
+            日本海溝では太平洋プレートが東北地方の下に、南海トラフではフィリピン海プレートが西南日本の下に沈み込む（Subduction）。境界の摩擦で岩盤にひずみ（stress）が蓄積し急激にずれると巨大地震や津波が発生。また、沈み込むプレートが放出する水がマントルの融点を下げてマグマを生成し、火山列を形成する。
+          </p>
+        </div>
+
+        <!-- Tectonic Concepts & Magnitude vs Intensity -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="figure-card">
+            <span class="index-num">01 · PLATE BOUNDARIES &amp; ACTIVE FAULTS</span>
+            <h3 class="subhead">
+              Why Earthquakes Strike Offshore &amp; Inland
+              <span class="ja-gloss">海溝型地震と内陸の活断層型地震</span>
+            </h3>
+            <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.2rem; display:grid; gap: var(--space-xs);">
+              <li><strong>Japan Trench (日本海溝):</strong> Pacific Plate subducts beneath northeastern Honshu (caused 2011 Tohoku earthquake).</li>
+              <li><strong>Nankai Trough (南海トラフ):</strong> Philippine Sea Plate subducts beneath southwestern Japan.</li>
+              <li><strong>Inland Active Faults (活断層):</strong> Crustal stress inside Japan also fractures inland faults, triggering shallow earthquakes directly beneath cities.</li>
+            </ul>
+            <p class="ja-gloss">プレートは年間数cmしか動かないが、境界が固着（ロック）されると数十年〜数百年かけて巨大なエネルギーが蓄積し、一気に破壊される。</p>
+          </div>
+
+          <div class="figure-card">
+            <span class="index-num">02 · MEASUREMENT COMPARISON</span>
+            <h3 class="subhead">
+              Magnitude (M) vs. Seismic Intensity (Shindo / 震度)
+              <span class="ja-gloss">マグニチュード（地震の規模）と震度（各地の揺れの強さ）の違い</span>
+            </h3>
+            <div class="two-col-grid" style="margin-top: var(--space-sm); gap: var(--space-sm);">
+              <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+                <span class="tag-slate">Magnitude (M)</span>
+                <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem;">
+                  Measures total <strong>energy released at the source</strong>. One earthquake has only <strong>one</strong> magnitude value.
+                  <span class="ja-gloss ja-gloss--tight">震源で放出されたエネルギー総量。1つの地震につき数値は1つ。</span>
+                </p>
+              </div>
+              <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+                <span class="tag-amber">Seismic Intensity (震度)</span>
+                <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem;">
+                  Measures <strong>ground shaking at a specific place</strong> (0 to 7 in Japan). Varies by distance, focal depth, and soft soil (e.g., Intensity 6 vs. 4).
+                  <span class="ja-gloss ja-gloss--tight">観測地点ごとの揺れの強さ。震源からの距離や軟弱地盤の有無により都市ごとに異なる。</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 2.2: TSUNAMI & VOLCANOES -->
+    <article id="geo-tsunami" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Geography 02</span>
+          <span class="dossier-meta">Tsunami Shoaling Physics &amp; Pacific Ring of Fire</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-geo_tsunami" onclick="toggleModuleReview('geo_tsunami')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            Tsunami Mechanics &amp; Japan’s Active Volcanoes
+            <span class="ja-gloss">津波の発生・浅水変形メカニズムと日本の活火山</span>
+          </h2>
+          <p class="standfirst">
+            Explore how seafloor displacement creates long waves that race across deep oceans at jet-plane speeds and amplify as they slow near the coast.
+            <span class="ja-gloss ja-gloss--tight">水深が浅くなるほど速度が落ち、波高が増大する「津波の浅水変形（Shoaling）」をシミュレーターで確認する。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- Interactive Tsunami Depth Simulator + Chart -->
+        <div class="figure-card">
+          <span class="index-num">INTERACTIVE SIMULATOR · TSUNAMI SHOALING</span>
+          <h3 class="subhead">
+            Water Depth vs. Wave Speed &amp; Coastal Amplification
+            <span class="ja-gloss">水深に応じた津波の伝播速度と波高増幅モデル</span>
+          </h3>
+
+          <div class="sim-grid" style="margin-top: var(--space-md);">
+            <div>
+              <label class="field-label" for="tsunami-depth-slider">
+                Ocean Depth Preset / Slider · 水深選択: <span id="depth-readout">5,000 m</span>
+              </label>
+              <input type="range" id="tsunami-depth-slider" class="range-input" min="10" max="5000" step="10" value="5000" oninput="updateTsunamiSim(this.value)">
+              <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; margin-top: var(--space-xs);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setTsunamiDepth(5000)">5,000 m (Deep Sea)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setTsunamiDepth(500)">500 m (Shelf)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setTsunamiDepth(10)">10 m (Coast)</button>
+              </div>
+              <div class="aside-box" style="margin-top: var(--space-md); padding: var(--space-sm) var(--space-md);">
+                <span class="label">Estimated Speed · 概算速度</span>
+                <span class="value" id="speed-readout" style="font-size:1.45rem;">800 km/h</span>
+                <span class="ja-gloss" id="shoaling-note">Deep ocean: travels at jet speed (~800 km/h) with small offshore wave height. / 外洋ではジェット機並みの速さで波高は小さい。</span>
+              </div>
+            </div>
+
+            <div class="chart-box" style="min-height: 230px;">
+              <canvas id="chart-tsunami-speed" aria-label="Tsunami wave speed across 5000m, 500m, and 10m water depths"></canvas>
+            </div>
+          </div>
+
+          <ul style="margin: var(--space-md) 0 0 0; padding-left: 1.2rem; display:grid; gap: var(--space-xs); font-size:0.92rem;">
+            <li><strong>Not all undersea earthquakes cause tsunamis:</strong> Sudden vertical seafloor displacement is required—not wind, and not magnitude alone.</li>
+            <li><strong>Multiple waves &amp; distant threats:</strong> Later waves arriving hours after the first can be higher; narrowing bays concentrate water; distant quakes can flood coasts with zero local shaking.</li>
+            <li><strong>Direct vs. Indirect Economic Impacts:</strong> Direct = floodwater ruining boats/sheds or carrying debris into a fish market; Indirect = delivery drivers losing income when fish shipments stop.</li>
+          </ul>
+          <p class="ja-gloss">第1波より第2波・第3波が高くなることがあり、リアス海岸などの狭い湾では水が集まり波高がさらに増す。また直接被害（船や倉庫の損壊）だけでなく、流通停止による配送業者の減収などの間接被害も生じる。</p>
+        </div>
+
+        <!-- Volcanoes Card -->
+        <div class="figure-card">
+          <span class="index-num">PACIFIC RING OF FIRE · VOLCANIC ARC</span>
+          <h3 class="subhead">
+            Active Volcanoes &amp; Living Near Hazards (e.g., Sakurajima)
+            <span class="ja-gloss">日本の活火山（桜島・富士山・有珠山）と火山地域での暮らし</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Above subduction zones, water released from the descending plate lowers the melting point of mantle rock, creating <strong>magma</strong>. Eruptions release volcanic gases, lava, wind-borne <strong>ashfall</strong>, pyroclastic flows (hot gas and rock), and volcanic <strong>mudflows</strong>.
+            <span class="ja-gloss">沈み込むプレートから放出された水がマントルを溶かしてマグマが発生。噴火時は溶岩・火山灰・火砕流・泥流などが住宅や農作物、道路に被害をもたらす。</span>
+          </p>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <span class="tag-amber">Why People Live Near Sakurajima · 共存の理由</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              Near Kagoshima City, residents adapt to frequent ashfall through ash-bag collection, shelters, and continuous JMA monitoring—staying for fertile volcanic soils, geothermal hot springs, tourism, and deep community ties.
+              <span class="ja-gloss ja-gloss--tight">鹿児島市近郊の桜島周辺では、降灰対策（克灰袋・避難施設・監視体制）を徹底しつつ、肥沃な土壌、温泉・地熱、観光資源、地域との結びつきから人々が暮らし続けている。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 2.3: TYPHOONS, FLOODING & LANDSLIDES -->
+    <article id="geo-weather" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Geography 03</span>
+          <span class="dossier-meta">Meteorological &amp; Hydrological Hazards in Japan</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-geo_weather" onclick="toggleModuleReview('geo_weather')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            Typhoons, River Flooding &amp; Landslides
+            <span class="ja-gloss">台風の発達メカニズムと河川氾濫・土砂災害（複合災害）</span>
+          </h2>
+          <p class="standfirst">
+            How warm North Pacific waters power typhoons and trigger cascading flood and slope disasters across Japan’s steep terrain.
+            <span class="ja-gloss ja-gloss--tight">暖かい海水が台風にエネルギーを供給し、急峻な地形と相まって洪水や土砂災害を引き起こす仕組み。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · TYPHOON GENESIS</span>
+          <h3 class="subhead">
+            Western North Pacific Typhoon Formation
+            <span class="ja-gloss">台風の発生・発達条件</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            <strong>Warm ocean water</strong> supplies moisture and latent heat energy to an organized, rotating <strong>low-pressure system</strong>. In contrast, cool ocean water reduces evaporation, and moving over land weakens the storm due to surface friction and lost moisture supply.
+            <span class="ja-gloss">暖かい海面からの大量の水蒸気供給と組織化された低気圧性循環が台風を発達させる。冷たい海水や陸上への上陸（摩擦・水蒸気遮断）は勢力を弱める。</span>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">02 · RIVER FLOODING</span>
+          <h3 class="subhead">
+            Steep Rivers, Levee Overtopping &amp; Storm Surge
+            <span class="ja-gloss">急流河川の氾濫（外水・内水氾濫）と高潮</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Japan’s short, steep rivers carry heavy typhoon rain rapidly into densely populated alluvial plains. Intense rainfall can overtop or breach river levees, overwhelm urban drainage (inland flooding), and combine with coastal storm surges driven by low air pressure and strong winds.
+            <span class="ja-gloss">日本の河川は勾配が急で短いため豪雨時に急激に増水し、堤防決壊・越水や都市部の内水氾濫を引き起こす。低気圧による吸い上げと強風による高潮も重なる。</span>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">03 · SLOPE HAZARDS</span>
+          <h3 class="subhead">
+            Landslides, Debris Flows &amp; Slope Saturation
+            <span class="ja-gloss">土砂災害（土石流・がけ崩れ・地すべり）</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Prolonged rainfall saturates mountainous soil, increasing pore water pressure and reducing friction so slopes fail suddenly—causing <strong>debris flows (土石流)</strong> in valleys, steep <strong>slope failures (がけ崩れ)</strong>, and slow <strong>landslides (地すべり)</strong>. Earthquakes can also destabilize slopes beforehand.
+            <span class="ja-gloss">長雨や局地的大雨で地盤に水が浸透すると摩擦力が低下し、谷沿いの土石流や急傾斜地のがけ崩れが発生。地震後の地盤緩みも危険性を高める。</span>
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 2.4: HAZARD MAPS, EXPOSURE VS VULNERABILITY & WARNING LEVELS -->
+    <article id="geo-drR" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Geography 04</span>
+          <span class="dossier-meta">Disaster Risk Reduction (DRR) · Hazard Maps &amp; Alert Levels</span>
+        </div>
+        <button type="button" class="review-toggle" id="rev-btn-geo_drr" onclick="toggleModuleReview('geo_drr')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>Mark Reviewed · 復習済みにする</span>
+        </button>
+      </div>
+
+      <div class="module-header">
+        <div>
+          <h2 class="section-title">
+            Hazard Maps, Exposure vs. Vulnerability &amp; Evacuation Levels
+            <span class="ja-gloss">ハザードマップの読解、曝露（Exposure）と脆弱性（Vulnerability）、5段階警戒レベル</span>
+          </h2>
+          <p class="standfirst">
+            Why identical hazards produce unequal losses, how to read hazard maps, and what action Japan’s 5-level evacuation warning system requires at each stage.
+            <span class="ja-gloss ja-gloss--tight">同じ規模の災害でも地域によって被害が異なる理由と、日本の警戒レベル1〜5における避難行動を整理する。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Exposure vs Vulnerability & Hazard Maps -->
+      <div class="two-col-grid">
+        <div class="figure-card">
+          <span class="index-num">RISK EQUATION · EXPOSURE VS. VULNERABILITY</span>
+          <h3 class="subhead">
+            Disaster Risk = Hazard × Exposure × Vulnerability
+            <span class="ja-gloss">災害リスクを決める「ハザード・曝露・脆弱性」の違い</span>
+          </h3>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.2rem; display:grid; gap: var(--space-xs);">
+            <li><strong>Exposure (曝露・ばくろ):</strong> People, homes, ports, or infrastructure physically located in hazard zones (e.g., coastal lowlands, river floodplains).</li>
+            <li><strong>Vulnerability (脆弱性・ぜいじゃくせい):</strong> Susceptibility to harm—shaped by building earthquake resistance, elderly/mobility needs, early warning access, and preparedness training.</li>
+            <li><strong>Key Exam Question:</strong> Why do two towns experiencing the same earthquake suffer very different damage? Because of differences in <strong>soil/ground type, building codes, warning access, and preparedness (vulnerability)</strong> as well as population/asset concentration (exposure).</li>
+          </ul>
+          <p class="ja-gloss">曝露は「危険区域内に人や資産がどれだけ存在するか」、脆弱性は「耐震性・高齢者比率・情報伝達・避難訓練など被害を受けやすさ」を指す。</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">SPATIAL PREPAREDNESS · HAZARD MAPS</span>
+          <h3 class="subhead">
+            Interpreting Hazard Maps &amp; Coastal Priorities
+            <span class="ja-gloss">ハザードマップの読み方と沿岸部地震発生時の優先行動</span>
+          </h3>
+          <p class="prose-body" style="margin-top: var(--space-sm);">
+            Municipal <strong>hazard maps</strong> display projected flood/tsunami inundation depths, landslide warning zones, and designated evacuation shelters/vertical evacuation buildings.
+          </p>
+          <div class="aside-box" style="margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md);">
+            <span class="tag-slate">3 Priority Coastal Actions During a Strong Quake · 沿岸部3原則</span>
+            <ol style="margin: var(--space-xs) 0 0 0; padding-left: 1.2rem; font-size:0.9rem;">
+              <li>Protect head &amp; body during shaking (Drop, Cover, Hold On).</li>
+              <li><strong>Evacuate immediately to high ground</strong> or a tsunami evacuation building without waiting for official sirens.</li>
+              <li><strong>Stay on high ground until officially cleared</strong>—later tsunami waves can be higher than the first.</li>
+            </ol>
+            <span class="ja-gloss">①揺れから身を守る → ②津波警報を待たず直ちに高台・避難ビルへ避難 → ③解除宣言が出るまで絶対に戻らない（後続波がより高い場合がある）。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Level Evacuation Warning System -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <span class="index-num">INTERACTIVE REFERENCE · JAPAN EVACUATION LEVELS</span>
+        <h3 class="subhead">
+          Japan’s 5-Level Disaster Warning System (警戒レベル 1–5)
+          <span class="ja-gloss">日本の5段階大雨・災害警戒レベル（クリックして各段階の行動を確認）</span>
+        </h3>
+        <div class="alert-levels" id="alert-levels-bar" style="margin-top: var(--space-md);"></div>
+        <div class="aside-box" id="alert-detail-panel" style="margin-top: var(--space-md);"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: DYNAMIC QUIZ ENGINE                                -->
+  <!-- ========================================================= -->
+  <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Assessment Engine</span>
+        <span class="dossier-meta">Dynamic Question Generator · Sequence, Direct Input, MC + Justification</span>
+      </div>
+    </div>
+
+    <!-- Generator Controls -->
+    <div class="quiz-config-panel">
+      <div>
+        <h2 class="section-title">
+          Interactive Practice &amp; Auto-Grading Exam Generator
+          <span class="ja-gloss">総合テスト・自動採点エンジン（シャッフル・動的出題・記述理由評価対応）</span>
+        </h2>
+        <p class="standfirst" style="margin-top: var(--space-xs);">
+          Configure your topic, question format, and shuffle settings, then generate a live practice set. Every format is auto-graded with bilingual feedback.
+          <span class="ja-gloss ja-gloss--tight">単元・出題形式・シャッフルを設定して問題セットを生成。並び替え・用語記述・理由付き選択問題も即座に自動採点されます。</span>
+        </p>
+      </div>
+
+      <div class="quiz-controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="quiz-topic-select">Topic Filter · 出題単元</label>
+          <select id="quiz-topic-select" class="select-input">
+            <option value="all">All Topics (History + Geography) · 全範囲</option>
+            <option value="history">All History · 歴史すべて</option>
+            <option value="geography">All Geography · 地理すべて</option>
+            <option value="industrial">History: Industrial Revolution · 産業革命</option>
+            <option value="meiji">History: Meiji Restoration · 明治維新</option>
+            <option value="asia">History: Post-Cold War Asia · 冷戦後のアジア</option>
+            <option value="tectonics">Geography: Plates &amp; Earthquakes · プレートと地震</option>
+            <option value="tsunami_volcano">Geography: Tsunamis &amp; Volcanoes · 津波と火山</option>
+            <option value="weather_drr">Geography: Typhoons, Maps &amp; Alerts · 気象災害と防災</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="quiz-format-select">Question Format · 問題形式</label>
+          <select id="quiz-format-select" class="select-input">
+            <option value="mixed">Dynamic Mixed Set (All 4 Formats) · 4形式ミックス</option>
+            <option value="sequence">Chronological / Process Sequence · 並び替え問題</option>
+            <option value="typing">Direct Text Input / Term ID · 用語・短答記述</option>
+            <option value="mc_justify">MC + Written Justification · 4択＋理由記述</option>
+            <option value="mc">Standard Multiple Choice · 4択問題</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="quiz-count-select">Question Count · 出題数</label>
+          <select id="quiz-count-select" class="select-input">
+            <option value="5">5 Questions (Quick Drill)</option>
+            <option value="8" selected>8 Questions (Balanced Set)</option>
+            <option value="12">12 Questions (Full Mock Test)</option>
+            <option value="99">All Matching Questions · 該当全問</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="quiz-shuffle-check">Shuffle Mode · ランダム化</label>
+          <label class="toggle-switch-row" for="quiz-shuffle-check">
+            <input type="checkbox" id="quiz-shuffle-check" checked>
+            <span>Shuffle Questions &amp; Choices · 問題・選択肢をシャッフル</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <button type="button" class="btn btn-primary" onclick="generateNewQuizSet()">
+            <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Generate Practice Set · 問題作成
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-validation-msg" class="inline-msg" aria-live="polite"></div>
+    </div>
+
+    <!-- Score Summary & Review Filter Bar (shown after grading or during active session) -->
+    <div id="quiz-summary-area" style="display:none;"></div>
+
+    <!-- Active Question List -->
+    <div id="quiz-questions-container" style="display:grid; gap: var(--space-lg);"></div>
+
+    <!-- Submit All Footer -->
+    <div id="quiz-footer-actions" style="display:flex; flex-wrap:wrap; gap: var(--space-md); align-items:center; justify-content:space-between; padding-top: var(--space-sm); border-top: var(--section-rule);">
+      <span class="dossier-meta" id="quiz-progress-label">Ready</span>
+      <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+        <button type="button" class="btn btn-secondary" onclick="gradeAllQuestions()">
+          <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Grade Entire Set &amp; Show Summary · 全問採点して結果を見る
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* =========================================================
+   DATA BANKS (100% Grounded in Sources, Backtick Strings)
+   ========================================================= */
+
+const RIDDLES_DATA = [
+  {
+    id: `r1`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `I changed the relationship between human labor, machines, and production.`,
+      `I encouraged the growth of factories and the decline of many traditional manufacturing methods.`,
+      `I began in Great Britain around 1760 and eventually transformed economies worldwide.`
+    ],
+    cluesJa: `人間の労働・機械・生産の関係を根本から変え、1760年頃にイギリスで始まり世界中へ広がった歴史的変革。`,
+    answer: `The Industrial Revolution`,
+    answerJa: `産業革命`,
+    explanation: `Mechanized spinning and steam power helped British mills produce far more cloth and drew workers into factories for wage labor.`,
+    explanationJa: `機械化された紡績機と蒸気動力によりイギリスの工場生産が急増し、賃金労働者が工場へ集まった。`
+  },
+  {
+    id: `r2`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `My geography gave manufacturers access to important natural resources and transport routes.`,
+      `My commercial networks, capital, and growing markets encouraged investment in new technologies.`,
+      `My cotton industry developed rapidly, making me the first industrial nation.`
+    ],
+    cluesJa: `豊富な石炭・鉄鉱石や運河・港湾、商業資本を背景に綿工業がいち早く発展した「最初の工業国家」。`,
+    answer: `Great Britain`,
+    answerJa: `イギリス（グレートブリテン）`,
+    explanation: `Coal and iron supported industry, while merchants financed mills around Manchester and used overseas trade routes to buy raw cotton and sell finished cloth.`,
+    explanationJa: `石炭と鉄が工業を支え、マンチェスター周辺の商人が綿工場に投資し海外貿易網で原料調達と製品輸出を行った。`
+  },
+  {
+    id: `r3`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `I changed traditional arrangements for using agricultural land.`,
+      `I consolidated landholdings, sometimes reducing rural people’s access to common resources.`,
+      `I supported commercial farming but also contributed to rural displacement.`
+    ],
+    cluesJa: `分散した農地を統合し共有地へのアクセスを減らした一方、商業的農業を促し農民の離村を生んだ土地制度の変化。`,
+    answer: `The Enclosure Movement`,
+    answerJa: `囲い込み運動（エンクロージャー）`,
+    explanation: `Landowners combined scattered plots into enclosed farms. Many villagers lost common grazing rights and moved toward factory towns.`,
+    explanationJa: `地主が散在農地を統合したため、多くの農民が共有地利用権を失い、都市の工場労働者へと流出した。`
+  },
+  {
+    id: `r4`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `In 1804, my steam locomotive hauled iron on rails at Penydarren in South Wales.`,
+      `I demonstrated that high-pressure steam power could move heavy freight on rails.`
+    ],
+    cluesJa: `1804年に南ウェールズのペニダレンで、蒸気機関車による鉄の鉄道輸送を成功させた人物。`,
+    answer: `Richard Trevithick`,
+    answerJa: `リチャード・トレビシック`,
+    explanation: `Trevithick’s 1804 locomotive proved steam could haul heavy freight on rails, laying groundwork for railway expansion.`,
+    explanationJa: `トレビシックの蒸気機関車は重い貨物をレール上で運べることを実証し、鉄道発展の礎を築いた。`
+  },
+  {
+    id: `r5`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `I occurred as people moved from rural areas toward industrial employment.`,
+      `I expanded towns while also creating problems involving housing, sanitation, and overcrowding.`,
+      `By 1851, more than half the population of England and Wales lived in cities.`
+    ],
+    cluesJa: `農村から工場雇用を求めて人口が移動し、住宅や衛生の問題を生みながら1851年までに過半数が都市住民となった人口変化。`,
+    answer: `Urbanization`,
+    answerJa: `都市化`,
+    explanation: `Factory jobs drew families into growing towns where clean water and housing lagged behind rapid population growth.`,
+    explanationJa: `工場雇用が家族を都市へ引き寄せ、急激な人口増加に対して上下水道や住宅の整備が追いつかなかった。`
+  },
+  {
+    id: `r6`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `I developed in response to concerns about working conditions and the exploitation of children.`,
+      `I restricted factory employment for young children and introduced government inspectors.`,
+      `The British Parliament passed me in 1833.`
+    ],
+    cluesJa: `児童労働の制限と政府監督官の設置を定め、1833年にイギリス議会で可決された法律。`,
+    answer: `Britain’s Factory Act of 1833`,
+    answerJa: `1833年工場法（イギリス）`,
+    explanation: `The 1833 Factory Act limited children’s work in textile mills and appointed government inspectors to enforce those limits.`,
+    explanationJa: `繊維工場での児童労働時間を制限し、政府の工場監督官を派遣して実効性を確保した。`
+  },
+  {
+    id: `r7`,
+    tag: `Industrial Revolution`,
+    clues: [
+      `Founded in 1900, I helped British trade unions and socialists elect workers’ representatives to Parliament.`,
+      `In 1906, I adopted a shorter, enduring political party name.`
+    ],
+    cluesJa: `1900年に労働組合と社会主義者が議会へ労働者代表を送るために設立し、1906年に「労働党」となった組織。`,
+    answer: `The Labour Representation Committee (Labour Party)`,
+    answerJa: `労働代表委員会（後のイギリス労働党）`,
+    explanation: `Founded in 1900, the committee gave British workers direct parliamentary representation and became the Labour Party in 1906.`,
+    explanationJa: `1900年に結成され労働者の政治参加を広げ、1906年に労働党（Labour Party）へ改称された。`
+  },
+  {
+    id: `r8`,
+    tag: `Meiji Japan`,
+    clues: [
+      `I ended over 250 years of military rule under the Tokugawa shogunate and regional daimyo.`,
+      `Beginning in 1868, I reorganized authority in the name of Emperor Mutsuhito and accelerated modernization.`
+    ],
+    cluesJa: `250年以上続いた徳川幕府の支配を終わらせ、1868年に天皇の名のもとに中央集権化と近代化を進めた政治変革。`,
+    answer: `The Meiji Restoration`,
+    answerJa: `明治維新`,
+    explanation: `In 1868, leaders governing in Emperor Meiji’s name displaced the shogunate and built a centralized reformist state.`,
+    explanationJa: `1868年に幕府に代わる中央政府が樹立され、軍事・行政・教育の近代化改革が一気に進められた。`
+  },
+  {
+    id: `r9`,
+    tag: `Meiji Japan`,
+    clues: [
+      `I reduced the independent political authority of regional feudal lords.`,
+      `In 1871, the Meiji government replaced the old domains with prefectures and appointed their governors.`
+    ],
+    cluesJa: `1871年に旧来の藩を廃止して県を置き、中央政府が知事を任命して地方統治権を掌握した改革。`,
+    answer: `Abolition of the Domains (Haihan Chiken)`,
+    answerJa: `廃藩置県`,
+    explanation: `Replacing feudal domains with centrally appointed prefectures brought local administration directly under Meiji control.`,
+    explanationJa: `封建的な藩を廃止し中央任命の府県知事制としたことで、全国的な行政統一が達成された。`
+  },
+  {
+    id: `r10`,
+    tag: `Meiji Japan`,
+    clues: [
+      `My delegation included senior Japanese officials led by Iwakura Tomomi.`,
+      `I departed Japan in 1871 to study political institutions, schools, and factories in the United States and Europe.`
+    ],
+    cluesJa: `1871年に岩倉具視を全権大使として欧米へ派遣され、政治制度・教育・産業技術を視察した使節団。`,
+    answer: `The Iwakura Mission`,
+    answerJa: `岩倉使節団`,
+    explanation: `The mission observed Western schools, factories, and governments, providing models for Japan’s domestic reforms.`,
+    explanationJa: `欧米の近代制度や工場を直接視察し、帰国後の国内改革の指針をもたらした。`
+  },
+  {
+    id: `r11`,
+    tag: `Meiji Japan`,
+    clues: [
+      `I established a formal constitutional framework and created an Imperial Diet to pass laws and approve budgets.`,
+      `While creating constitutional institutions, I preserved extensive authority for the emperor.`,
+      `I was promulgated in Japan in 1889.`
+    ],
+    cluesJa: `1889年に発布され、帝国議会を設けつつ天皇に強大な大権を残した日本の近代憲法。`,
+    answer: `The Meiji Constitution`,
+    answerJa: `大日本帝国憲法（明治憲法）`,
+    explanation: `Promulgated in 1889, the Meiji Constitution balanced an elected House within the Imperial Diet with broad imperial authority.`,
+    explanationJa: `帝国議会に立法・予算協賛権を認めつつ、統帥権を含む広範な大権を天皇に保持させた。`
+  },
+  {
+    id: `r12`,
+    tag: `Meiji Japan`,
+    clues: [
+      `I demonstrated the Meiji government’s commitment to mechanized manufacturing using imported technology.`,
+      `I employed women in modern silk production and opened in Gunma Prefecture in 1872.`
+    ],
+    cluesJa: `1872年に群馬県で操業を開始し、輸入技術と女性工員によって近代的な製糸業を象徴した官営模範工場。`,
+    answer: `Tomioka Silk Mill (Mechanized Silk Mill in Gunma)`,
+    answerJa: `富岡製糸場`,
+    explanation: `Opened in Gunma Prefecture in 1872, the modern silk mill used imported machinery and female labor, becoming an icon of Meiji industrialization.`,
+    explanationJa: `輸入機械を導入し全国各地の女性労働者が働いた富岡製糸場は、明治の殖産興業の象徴となった。`
+  }
+];
+
+const MEIJI_TIMELINE_DATA = [
+  {
+    year: `1853`,
+    title: `Perry’s Arrival`,
+    titleJa: `ペリー来航`,
+    summary: `Commodore Matthew Perry’s arrival intensified foreign pressure on the Tokugawa shogunate, exposing Japan’s military vulnerability and fueling internal opposition to feudal rule.`,
+    summaryJa: `ペリー艦隊の来航によって開国圧力が高まり、250年以上続いた徳川幕府の統治体制への国内外からの危機感が一気に強まった。`
+  },
+  {
+    year: `1868`,
+    title: `Meiji Restoration`,
+    titleJa: `明治維新`,
+    summary: `Reformist leaders governing in the name of Emperor Mutsuhito (Meiji) displaced the Tokugawa shogunate, centralized government, and began reorganizing Japan’s military and economy.`,
+    summaryJa: `睦仁親王（明治天皇）のもとで新政府が樹立され、幕府政治に終止符を打ち、中央集権国家への近代化改革が始動した。`
+  },
+  {
+    year: `1871`,
+    title: `Domains Abolished & Iwakura Mission`,
+    titleJa: `廃藩置県・岩倉使節団`,
+    summary: `Meiji leaders replaced semi-autonomous feudal domains with centrally governed prefectures. That same year, senior officials led by Iwakura Tomomi departed to study Western factories, schools, and constitutions.`,
+    summaryJa: `廃藩置県により全国を中央政府の統治下に置くとともに、岩倉使節団を欧米へ派遣して政治・教育・工業の実情を調査させた。`
+  },
+  {
+    year: `1872`,
+    title: `Gakusei, First Railway & Silk Mill`,
+    titleJa: `学制・鉄道開通・富岡製糸場`,
+    summary: `A milestone modernization year: Japan launched the Gakusei national education plan, opened the Shimbashi–Yokohama railway, and opened the mechanized silk mill in Gunma Prefecture employing women.`,
+    summaryJa: `国民皆学を目指す「学制」の発布、新橋〜横浜間の日本初鉄道開通、群馬県の官営模範製糸場（富岡製糸場）操業が同年に実現。`
+  },
+  {
+    year: `1889`,
+    title: `Meiji Constitution`,
+    titleJa: `大日本帝国憲法発布`,
+    summary: `Japan promulgated the Meiji Constitution, establishing an Imperial Diet with authority over budgets and laws while preserving extensive executive and military powers for the emperor.`,
+    summaryJa: `アジア初の近代的成文憲法として発布。帝国議会を設置して立憲制を整えつつ、天皇が広範な統治大権を保持する体制を確立した。`
+  },
+  {
+    year: `1910`,
+    title: `Annexation of Korea`,
+    titleJa: `韓国併合`,
+    summary: `Rapid industrialization and military expansion culminated in imperial dominance over neighboring Korea, which Japan formally annexed in 1910, stripping away Korean sovereignty.`,
+    summaryJa: `近代化と軍備拡張を通じた対外膨張の結果、1910年に大韓帝国を併合し、朝鮮半島の主権を奪った。`
+  }
+];
+
+const ASIA_MATRIX_DATA = [
+  {
+    region: `china`,
+    name: `China · 中国`,
+    turns: `1976 Mao dies → 1978 Four Modernizations → ~1979 One-Child Policy → 1989 Beijing protests suppressed → 2001 WTO entry → 2019 Hong Kong protests`,
+    turnsJa: `1976年毛沢東死去 → 1978年四つの近代化 → 1979年頃一人っ子政策 → 1989年天安門事件 → 2001年WTO加盟 → 2019年香港デモ`,
+    econ: `Farm families permitted to sell surplus crops (1980s), boosting rural incomes; 2001 WTO entry transformed China into a major global manufacturing exporter.`,
+    econJa: `農家への余剰作物販売許可で農村所得が増加。WTO加盟後は世界の工場として輸出が急拡大。`,
+    pol: `Modernized economically while maintaining strict Chinese Communist Party one-party rule and suppressing political dissent.`,
+    polJa: `経済の市場化・開放を進める一方、共産党による一党支配体制と政治統制を堅持。`
+  },
+  {
+    region: `japan`,
+    name: `Japan · 日本`,
+    turns: `1950s–80s Export Boom → Early 1990s Bubble Burst → 2011.3.11 Quake/Tsunami/Fukushima → 2013 Abenomics`,
+    turnsJa: `高度成長・輸出拡大 → 1990年代初頭バブル崩壊 → 2011年東日本大震災・福島原発事故 → 2013年アベノミクス`,
+    econ: `Shifted from auto/electronics boom to slow growth and deflation (sustained price decline), alongside rapid aging (65+ rose from 12.1% in 1990 to 28.6% in 2020). 2013 Abenomics used monetary easing, fiscal spending, and structural reform.`,
+    econJa: `デフレと少子高齢化（65歳以上が1990年12.1%→2020年28.6%）が課題に。2013年金融緩和・財政出動・構造改革を実施。`,
+    pol: `Stable parliamentary democracy managing disaster recovery, nuclear evacuations, and workforce reforms (helping more women enter the workforce).`,
+    polJa: `議会制民主主義のもとで震災復興や女性活躍推進などの構造改革に取り組んだ。`
+  },
+  {
+    region: `koreas`,
+    name: `North & South Korea · 南北朝鮮`,
+    turns: `1987 South Korea direct presidential elections resumed · 2014 NASA electricity gap (739 vs. 10,162 kWh/person)`,
+    turnsJa: `1987年韓国で直接大統領選挙復活 · 2014年NASA電力消費格差（北739 vs 南10,162 kWh/人）`,
+    econ: `South Korea became a high-income exporter of cars and electronics (10,162 kWh/person). North Korea suffered chronic food shortages and severe energy scarcity (739 kWh/person).`,
+    econJa: `韓国は自動車・電子機器の輸出大国へ発展。北朝鮮は経済停滞と深刻な食糧・電力不足に直面。`,
+    pol: `South Korea consolidated democratic presidential elections after 1987. North Korea remained under hereditary Kim family rule, pursuing nuclear programs amid international isolation.`,
+    polJa: `韓国は民主化を達成。北朝鮮は金一族の世襲支配下で核開発を進め国際的に孤立。`
+  },
+  {
+    region: `seasia`,
+    name: `Southeast Asia · 東南アジア`,
+    turns: `1992 ASEAN tariff reduction · 2014 Mindanao peace agreement · 2015 Myanmar election → 2021 military coup`,
+    turnsJa: `1992年ASEAN関税引き下げ合意 · 2014年ミンダナオ和平合意 · 2015年ミャンマー総選挙 → 2021年軍事クーデター`,
+    econ: `ASEAN (1992) lowered regional tariffs to expand trade even while political systems and territorial disputes persisted.`,
+    econJa: `ASEAN域内の関税引き下げにより、政治体制の違いや紛争を抱えながらも地域貿易が拡大。`,
+    pol: `Divergent political trajectories: Mindanao (Philippines) reached a 2014 peace path toward self-government, whereas Myanmar’s 2015 democratic opening was reversed by a 2021 military coup.`,
+    polJa: `フィリピン・ミンダナオでの自治和平合意など進展がある一方、ミャンマーでは2021年クーデターにより軍政へ逆戻りした。`
+  },
+  {
+    region: `sasia`,
+    name: `India & Pakistan · インドとパキスタン`,
+    turns: `1991 India eased foreign investment rules · 1999 Pakistan military coup · Ongoing Kashmir dispute`,
+    turnsJa: `1991年インドの外資規制緩和 · 1999年パキスタン軍事クーデター · カシミール領有権問題`,
+    econ: `India’s 1991 economic liberalization spurred rapid growth in software and outsourced business services (e.g., Bengaluru). Pakistan’s political instability discouraged investment.`,
+    econJa: `インドは1991年の自由化後、ベンガルールを中心にIT・ソフトウェア産業が急成長。パキスタンは政情不安が投資を阻害。`,
+    pol: `India maintained democratic governance, while Pakistan’s 1999 military coup entrenched military influence and militant violence. Both govern parts of Kashmir and claim the whole territory.`,
+    polJa: `インドは民主制を維持。パキスタンは1999年のクーデター以降、軍の影響力と武装勢力問題が継続。両国はカシミールの帰属をめぐり対立。`
+  }
+];
+
+const ALERT_LEVELS_DATA = [
+  {
+    level: `1`,
+    badge: `Level 1 · 警戒レベル1`,
+    title: `Early Caution / Monitor Forecast`,
+    titleJa: `心構えを高める段階`,
+    target: `All Residents · 全住民`,
+    action: `Meteorological risk may worsen. Check weather forecasts and keep emergency supplies ready.`,
+    actionJa: `今後の気象情報に注意し、災害への心構えを高める。非常持出品の点検など。`,
+    isLv5: false
+  },
+  {
+    level: `2`,
+    badge: `Level 2 · 警戒レベル2`,
+    title: `Confirm Evacuation Behavior`,
+    titleJa: `避難行動の確認`,
+    target: `All Residents · 全住民`,
+    action: `Check your municipal hazard map to confirm flood/landslide risk zones, evacuation routes, and shelter locations.`,
+    actionJa: `ハザードマップで自宅周辺の危険箇所、避難場所、避難経路を再確認する。`,
+    isLv5: false
+  },
+  {
+    level: `3`,
+    badge: `Level 3 · 警戒レベル3`,
+    title: `Evacuation of Elderly & Vulnerable`,
+    titleJa: `高齢者等避難`,
+    target: `Elderly, People with Disabilities, Caregivers · 避難に時間を要する方`,
+    action: `People who need extra time or assistance must begin evacuating from dangerous areas now. Others prepare to evacuate.`,
+    actionJa: `高齢者や障がいのある方、乳幼児連れなど避難に時間がかかる人は危険な場所から避難を開始。他の人も避難準備。`,
+    isLv5: false
+  },
+  {
+    level: `4`,
+    badge: `Level 4 · 警戒レベル4`,
+    title: `Evacuation Order (Everyone Evacuate)`,
+    titleJa: `避難指示（全員避難）`,
+    target: `Everyone in Danger Zones · 危険な場所にいる全員`,
+    action: `Mandatory evacuation timing: everyone in hazard-map danger areas must evacuate immediately to safe shelters or high ground before routes flood.`,
+    actionJa: `危険な場所から全員が直ちに避難するタイミング。避難経路が冠水する前に指定避難場所等へ速やかに移動する。`,
+    isLv5: false
+  },
+  {
+    level: `5`,
+    badge: `Level 5 · 警戒レベル5`,
+    title: `Emergency Safety Measures`,
+    titleJa: `緊急安全確保`,
+    target: `Life-Threatening Situation · 命の危険が迫っている状態`,
+    action: `Disaster is already occurring or imminent. If safe travel to a shelter is impossible, take immediate life-saving measures on site (move to upper floors away from cliffs).`,
+    actionJa: `すでに災害が発生・切迫している状態。避難所への移動が危険な場合は、自宅の上層階や崖から離れた部屋など、その場で命を守る最善の行動をとる。`,
+    isLv5: true
+  }
+];
+
+/* =========================================================
+   DYNAMIC QUIZ QUESTION BANK (4 FORMATS)
+   Formats: 'sequence', 'typing', 'mc_justify', 'mc'
+   ========================================================= */
+
+const QUESTION_BANK = [
+  /* --- SEQUENCE / CHRONOLOGICAL ORDERING QUESTIONS --- */
+  {
+    id: `seq_ind_rev`,
+    topic: `industrial`,
+    category: `history`,
+    format: `sequence`,
+    prompt: `Arrange these Industrial Revolution breakthroughs and reforms in chronological order (earliest at top, latest at bottom).`,
+    promptJa: `産業革命期における技術革新と社会改革を、年代の古い順（上が最初、下が最後）に並び替えなさい。`,
+    items: [
+      { id: `s1`, text: `1764: Hargreaves’s spinning jenny allows one worker to spin multiple threads`, ja: `1764年：ハーグリーヴズがジェニー紡績機を発明` },
+      { id: `s2`, text: `1804: Trevithick’s steam locomotive hauls iron on rails in South Wales`, ja: `1804年：トレビシックの蒸気機関車が鉄鉱石の鉄道輸送に成功` },
+      { id: `s3`, text: `1833: British Parliament passes the Factory Act limiting child labor`, ja: `1833年：イギリスで児童労働を制限する工場法が成立` },
+      { id: `s4`, text: `1848: Marx and Engels publish The Communist Manifesto`, ja: `1848年：マルクスとエンゲルスが『共産党宣言』を発表` },
+      { id: `s5`, text: `1900: Unions and socialists found the Labour Representation Committee`, ja: `1900年：労働代表委員会（後の労働党）が結成` }
+    ],
+    explanation: `Correct order: 1764 Spinning Jenny -> 1804 Trevithick’s Locomotive -> 1833 Factory Act -> 1848 Communist Manifesto -> 1900 Labour Representation Committee.`,
+    explanationJa: `正解の順：1764年ジェニー紡績機 → 1804年トレビシック蒸気機関車 → 1833年工場法 → 1848年共産党宣言 → 1900年労働代表委員会。`
+  },
+  {
+    id: `seq_meiji`,
+    topic: `meiji`,
+    category: `history`,
+    format: `sequence`,
+    prompt: `Order these events from the Rise of Modern Japan from earliest to latest.`,
+    promptJa: `近代日本の形成に関する以下の出来事を、古い順（上から下）に並び替えなさい。`,
+    items: [
+      { id: `m1`, text: `1853: Commodore Perry arrives, increasing pressure on the Tokugawa shogunate`, ja: `1853年：ペリー来航により幕府への開国圧力が高まる` },
+      { id: `m2`, text: `1868: Meiji Restoration displaces the shogunate and centralizes power`, ja: `1868年：明治維新により新政府が樹立` },
+      { id: `m3`, text: `1871: Abolition of the domains & departure of the Iwakura Mission`, ja: `1871年：廃藩置県と岩倉使節団の派遣` },
+      { id: `m4`, text: `1872: Gakusei school plan, Shimbashi–Yokohama railway, and Gunma silk mill open`, ja: `1872年：学制発布・新橋横浜間鉄道開通・富岡製糸場操業` },
+      { id: `m5`, text: `1889: Meiji Constitution establishes an Imperial Diet`, ja: `1889年：大日本帝国憲法が発布` },
+      { id: `m6`, text: `1910: Japan annexes Korea, stripping away its sovereignty`, ja: `1910年：日本が韓国を併合` }
+    ],
+    explanation: `Sequence: 1853 Perry -> 1868 Restoration -> 1871 Domains abolished & Iwakura Mission -> 1872 Gakusei/Railway/Silk Mill -> 1889 Meiji Constitution -> 1910 Annexation of Korea.`,
+    explanationJa: `1853年ペリー来航 → 1868年明治維新 → 1871年廃藩置県・岩倉使節団 → 1872年学制・鉄道・製糸場 → 1889年憲法発布 → 1910年韓国併合。`
+  },
+  {
+    id: `seq_china_postwar`,
+    topic: `asia`,
+    category: `history`,
+    format: `sequence`,
+    prompt: `Arrange these key turning points in modern China in chronological sequence.`,
+    promptJa: `現代中国の転換点となる出来事を年代順に並び替えなさい。`,
+    items: [
+      { id: `c1`, text: `1949: Mao Zedong founds Communist China`, ja: `1949年：毛沢東が中華人民共和国を建国` },
+      { id: `c2`, text: `1978: Deng Xiaoping launches the Four Modernizations`, ja: `1978年：鄧小平が「四つの近代化」を推進` },
+      { id: `c3`, text: `1989: Troops suppress pro-democracy protests in Beijing`, ja: `1989年：北京での抗議運動を武力鎮圧（天安門事件）` },
+      { id: `c4`, text: `2001: China joins the World Trade Organization (WTO)`, ja: `2001年：中国がWTO（世界貿易機関）に加盟` },
+      { id: `c5`, text: `2019: Mass protests in Hong Kong challenge a proposed law`, ja: `2019年：香港で法案に反対する大規模デモが発生` }
+    ],
+    explanation: `1949 Communist China founded -> 1978 Deng’s Four Modernizations (two years after Mao’s 1976 death) -> 1989 Beijing protests suppressed -> 2001 WTO accession -> 2019 Hong Kong protests.`,
+    explanationJa: `1949年建国 → 1978年四つの近代化 → 1989年北京抗議鎮圧 → 2001年WTO加盟 → 2019年香港大規模デモ。`
+  },
+  {
+    id: `seq_tsunami_physics`,
+    topic: `tsunami_volcano`,
+    category: `geography`,
+    format: `sequence`,
+    prompt: `Order the physical process of a subduction-zone tsunami from seafloor rupture to coastal impact.`,
+    promptJa: `海溝型地震による津波の発生から沿岸への到達までの物理的プロセスを正しい順序に並び替えなさい。`,
+    items: [
+      { id: `t1`, text: `Friction locks a subducting plate boundary, building rock stress over years`, ja: `プレート境界の固着（ロック）により岩盤にひずみが蓄積する` },
+      { id: `t2`, text: `Sudden seafloor rupture lifts or lowers a large area, displacing ocean water`, ja: `海底が急激に隆起・沈降し、その上の海水全体が押し上げられる` },
+      { id: `t3`, text: `Gravity pulls displaced water back and long waves race across deep ocean (~800 km/h)`, ja: `重力で海水が戻り、長波が外洋を時速約800kmで高速伝播する` },
+      { id: `t4`, text: `Entering shallower coastal water (~10 m), waves slow to ~36 km/h and grow taller (shoaling)`, ja: `浅海に入ると速度が時速約36kmへ落ち、波長が縮んで波高が増大する（浅水変形）` }
+    ],
+    explanation: `Stress buildup along locked boundary -> Sudden seafloor displacement -> Fast deep-water propagation (800 km/h) -> Shallow-water shoaling & wave height amplification (36 km/h).`,
+    explanationJa: `ひずみ蓄積 → 海底の急変位・海水押し上げ → 深海での高速伝播(800km/h) → 浅海での減速(36km/h)と波高増大。`
+  },
+  {
+    id: `seq_coastal_response`,
+    topic: `weather_drr`,
+    category: `geography`,
+    format: `sequence`,
+    prompt: `Order the correct personal disaster response sequence when visiting a coastal town during a strong earthquake.`,
+    promptJa: `沿岸の町を訪問中に強い地震が発生した際の、正しい防災行動の優先順位を並び替えなさい。`,
+    items: [
+      { id: `r1`, text: `Protect your head and body while intense ground shaking continues`, ja: `激しい揺れが収まるまで頭と身を守る` },
+      { id: `r2`, text: `Evacuate immediately to high ground or a tsunami building without waiting for a siren`, ja: `津波警報のサイレンを待たず、直ちに高台や津波避難ビルへ移動する` },
+      { id: `r3`, text: `Remain on high ground even after the first wave recedes because later waves can be taller`, ja: `第1波が引いた後も、より高い後続波が来る恐れがあるため高台に留まる` },
+      { id: `r4`, text: `Return to coastal areas only after authorities issue an official all-clear`, ja: `自治体や気象庁から津波警報の正式な解除が発表されてから戻る` }
+    ],
+    explanation: `First protect yourself from shaking -> Evacuate immediately before waiting for official alerts -> Stay on high ground during multiple wave arrivals -> Wait for official all-clear.`,
+    explanationJa: `揺れから身を守る → 警報を待たず直ちに高台へ避難 → 後続波に備え高台待機 → 正式な解除後に戻る。`
+  },
+  {
+    id: `seq_alert_levels`,
+    topic: `weather_drr`,
+    category: `geography`,
+    format: `sequence`,
+    prompt: `Order Japan’s evacuation warning stages from earliest preparation (Level 2) to life-threatening emergency (Level 5).`,
+    promptJa: `日本の防災警戒レベルを、事前確認の段階（レベル2）から命の危険が迫る段階（レベル5）の順に並び替えなさい。`,
+    items: [
+      { id: `a1`, text: `Level 2: Confirm evacuation routes and danger zones on the hazard map`, ja: `警戒レベル2：ハザードマップで危険箇所と避難経路を確認` },
+      { id: `a2`, text: `Level 3: Elderly residents and those needing assistance begin evacuating`, ja: `警戒レベル3：高齢者や避難に時間を要する人が避難開始` },
+      { id: `a3`, text: `Level 4: Evacuation Order — everyone in danger areas must evacuate immediately`, ja: `警戒レベル4：避難指示 — 危険区域の全員が直ちに避難` },
+      { id: `a4`, text: `Level 5: Emergency Safety Measures — disaster occurring; protect life on site`, ja: `警戒レベル5：緊急安全確保 — すでに災害発生・その場で命を守る行動` }
+    ],
+    explanation: `Level 2 (Confirm hazard map) -> Level 3 (Elderly evacuate) -> Level 4 (Everyone evacuate) -> Level 5 (Emergency safety measures on site).`,
+    explanationJa: `レベル2（避難行動確認）→ レベル3（高齢者等避難）→ レベル4（避難指示・全員避難）→ レベル5（緊急安全確保）。`
+  },
+
+  /* --- TYPING / DIRECT TEXT-INPUT QUESTIONS --- */
+  {
+    id: `typ_enclosure`,
+    topic: `industrial`,
+    category: `history`,
+    format: `typing`,
+    prompt: `Name the agricultural process in Britain where landowners combined scattered plots into fenced commercial farms, often displacing villagers who lost common grazing rights.`,
+    promptJa: `イギリスで地主が分散した農地を統合・囲い込み、共有地を失った農民の離村と都市流出を招いた農業上の変革を何というか。（英語または日本語で入力）`,
+    accepted: [`enclosure movement`, `the enclosure movement`, `enclosure`, `囲い込み運動`, `囲い込み`, `エンクロージャー`],
+    modelAnswer: `The enclosure movement (囲い込み運動 / エンクロージャー)`,
+    explanation: `The enclosure movement consolidated scattered plots into enclosed farms, supporting commercial agriculture while displacing rural laborers toward factory towns.`,
+    explanationJa: `囲い込み運動（Enclosure movement）により商業的農業が進んだ一方、共有地利用権を失った農村住民が都市の工場労働力となった。`
+  },
+  {
+    id: `typ_factory_act`,
+    topic: `industrial`,
+    category: `history`,
+    format: `typing`,
+    prompt: `Which 1833 British law limited child labor in textile mills and appointed government inspectors to enforce those limits?`,
+    promptJa: `1833年にイギリス議会が制定し、繊維工場での児童労働を制限して政府監督官を置いた法律の名称は何か。（英語または日本語で入力）`,
+    accepted: [`factory act of 1833`, `the factory act of 1833`, `1833 factory act`, `britain's factory act of 1833`, `factory act`, `1833年工場法`, `工場法`],
+    modelAnswer: `Britain’s Factory Act of 1833 (1833年工場法)`,
+    explanation: `Passed in 1833, Britain’s Factory Act restricted child labor in textile mills and created an inspection system for enforcement.`,
+    explanationJa: `1833年工場法（Factory Act of 1833）は繊維工場での年少者労働を制限し、監督官による取り締まりを導入した。`
+  },
+  {
+    id: `typ_proletariat`,
+    topic: `industrial`,
+    category: `history`,
+    format: `typing`,
+    prompt: `In Karl Marx and Friedrich Engels’s critique of capitalism, what term refers to the industrial working class (as opposed to the bourgeoisie factory owners)?`,
+    promptJa: `マルクスとエンゲルスが資本主義批判の中で用いた、工場所有者（ブルジョワジー）に対置される「賃金労働者階級」を指す用語は何か。`,
+    accepted: [`proletariat`, `the proletariat`, `プロレタリアート`, `無産階級`],
+    modelAnswer: `Proletariat (プロレタリアート)`,
+    explanation: `Marx and Engels argued capitalism creates class conflict between the wealthy factory-owning bourgeoisie and the wage-earning proletariat.`,
+    explanationJa: `工場や資本を所有するブルジョワジーに対し、労働力を売って生活する労働者階級をプロレタリアートと呼んだ。`
+  },
+  {
+    id: `typ_gakusei`,
+    topic: `meiji`,
+    category: `history`,
+    format: `typing`,
+    prompt: `What was the name of Japan’s 1872 national education plan that laid out a nationwide framework for elementary schooling?`,
+    promptJa: `1872年に明治政府が導入し、全国的な小学校網の整備を目指した教育制度改革の名称は何か。（ローマ字または漢字で入力）`,
+    accepted: [`gakusei`, `the gakusei`, `gakusei of 1872`, `学制`],
+    modelAnswer: `The Gakusei of 1872 (学制)`,
+    explanation: `Introduced in 1872, the Gakusei established Japan’s national framework for elementary schools to build an educated citizenry for a modern state.`,
+    explanationJa: `1872年の学制（Gakusei）は近代国家を支える国民育成のため全国的な学校制度を定めた（実際の普及は段階的だった）。`
+  },
+  {
+    id: `typ_deflation`,
+    topic: `asia`,
+    category: `history`,
+    format: `typing`,
+    prompt: `What economic term describes the sustained fall in prices that Japan experienced from the late 1990s onward after its asset bubble burst?`,
+    promptJa: `1990年代のバブル崩壊以降、日本経済が直面した「持続的な物価の下落」を指す経済用語は何か。`,
+    accepted: [`deflation`, `デフレ`, `デフレーション`],
+    modelAnswer: `Deflation (デフレ / デフレーション)`,
+    explanation: `After stock and land prices fell in the early 1990s, Japan experienced slow growth and deflation—a sustained fall in general price levels.`,
+    explanationJa: `1990年代初頭の株価・地価急落後、日本は低成長と持続的な物価下落であるデフレーション（Deflation）に陥った。`
+  },
+  {
+    id: `typ_subduction`,
+    topic: `tectonics`,
+    category: `geography`,
+    format: `typing`,
+    prompt: `What geological process occurs at the Japan Trench and Nankai Trough when an oceanic tectonic plate descends beneath Japan?`,
+    promptJa: `日本海溝や南海トラフで、海洋プレートが日本列島の下へと潜り込む地質学的現象を何というか。（英語または日本語で入力）`,
+    accepted: [`subduction`, `沈み込み`, `サブダクション`],
+    modelAnswer: `Subduction (沈み込み)`,
+    explanation: `Subduction—where the Pacific Plate descends at the Japan Trench and the Philippine Sea Plate descends at the Nankai Trough—drives Japan’s major earthquakes and volcanic arcs.`,
+    explanationJa: `日本海溝での太平洋プレート、南海トラフでのフィリピン海プレートの「沈み込み（Subduction）」が巨大地震や火山列の原因となる。`
+  },
+  {
+    id: `typ_shoaling`,
+    topic: `tsunami_volcano`,
+    category: `geography`,
+    format: `typing`,
+    prompt: `What phenomenon occurs when long tsunami waves enter shallower water near the coast, slowing from ~800 km/h to ~36 km/h while growing much taller?`,
+    promptJa: `津波が沿岸の浅い海に入るにつれて速度が落ち、波長が縮んで波高が急激に高くなる現象を何というか。`,
+    accepted: [`tsunami shoaling`, `shoaling`, `浅水変形`, `wave shoaling`],
+    modelAnswer: `Tsunami shoaling (浅水変形)`,
+    explanation: `During tsunami shoaling, decreasing water depth slows the wave front while the rear catches up, compressing wavelength and amplifying coastal wave height.`,
+    explanationJa: `津波の浅水変形（Tsunami shoaling）により、水深が浅くなるほど速度が低下し（5000mで800km/h → 10mで36km/h）、波高が大幅に増す。`
+  },
+  {
+    id: `typ_exposure`,
+    topic: `weather_drr`,
+    category: `geography`,
+    format: `typing`,
+    prompt: `In disaster risk analysis, which term refers to people, homes, or infrastructure physically located in hazard-prone areas (as distinct from their vulnerability)?`,
+    promptJa: `災害リスク評価において、脆弱性（Vulnerability）と区別され、「危険区域内に人や建物・インフラが物理的に存在していること」を指す用語は何か。`,
+    accepted: [`exposure`, `曝露`, `ばくろ`],
+    modelAnswer: `Exposure (曝露 / ばくろ)`,
+    explanation: `Exposure measures what is situated in a hazard zone (e.g., coastal ports or floodplains), whereas vulnerability measures how susceptible those people or structures are to harm.`,
+    explanationJa: `曝露（Exposure）は危険地域に人や資産が位置すること自体を指し、建物の耐震性や避難能力などの被害の受けやすさ（脆弱性）と組み合わせてリスクを評価する。`
+  },
+
+  /* --- MULTIPLE-CHOICE WITH WRITTEN JUSTIFICATION --- */
+  {
+    id: `mcj_china_path`,
+    topic: `asia`,
+    category: `history`,
+    format: `mc_justify`,
+    prompt: `Which statement best explains China’s development after Mao Zedong’s death in 1976?`,
+    promptJa: `1976年の毛沢東死去後における中国の発展を最も適切に説明している選択肢を選び、その理由を具体的に記述しなさい。`,
+    options: [
+      `A. China adopted multi-party democracy before opening its economy.`,
+      `B. China modernized economically through market reforms and WTO trade while maintaining Communist Party rule.`,
+      `C. China ended all state control and dismantled the Communist Party in 1978.`,
+      `D. China’s economic growth resulted solely from the One-Child Policy.`
+    ],
+    correctIndex: 1,
+    rubricKeywords: [
+      [`deng`, `four modernizations`, `surplus`, `wto`, `trade`, `reform`, `market`, `経済`, `改革`, `鄧小平`, `WTO`, `貿易`, `近代化`],
+      [`communist`, `one-party`, `control`, `1989`, `beijing`, `hong kong`, `authoritarian`, `共産党`, `一党`, `鎮圧`, `維持`, `統制`]
+    ],
+    modelReasoning: `Choice B is correct because Deng Xiaoping introduced the Four Modernizations (1978), allowed farm families to sell surplus crops, and later joined the WTO (2001) to expand trade—yet the Communist Party kept strict political control, suppressing 1989 Beijing protests and confronting 2019 Hong Kong protests.`,
+    modelReasoningJa: `Bが正解。鄧小平が四つの近代化(1978)や農家余剰作物の販売許可、2001年のWTO加盟で経済近代化・貿易拡大を進める一方、1989年の北京抗議鎮圧などにみられる共産党の一党支配を維持したため。`
+  },
+  {
+    id: `mcj_postcoldwar_conclusion`,
+    topic: `asia`,
+    category: `history`,
+    format: `mc_justify`,
+    prompt: `What is the best overall conclusion about Asia and the Pacific after the Cold War (post-1989)?`,
+    promptJa: `冷戦後（1989年以降）のアジア・太平洋地域に関する最も妥当な結論を選び、具体的な国・地域の事例を挙げて理由を記述しなさい。`,
+    options: [
+      `A. All countries in the region became multi-party democracies.`,
+      `B. Economic growth followed the exact same model in every country.`,
+      `C. Neighboring countries followed very different political and economic paths.`,
+      `D. Armed conflict and territorial disputes disappeared across Asia.`
+    ],
+    correctIndex: 2,
+    rubricKeywords: [
+      [`different`, `divergent`, `political`, `system`, `different paths`, `異なる`, `多様`, `格差`, `対比`],
+      [`china`, `japan`, `korea`, `india`, `pakistan`, `myanmar`, `asean`, `中国`, `日本`, `韓国`, `北朝鮮`, `インド`, `パキスタン`, `ミャンマー`]
+    ],
+    modelReasoning: `Choice C is correct: after 1989, countries diverged sharply based on political systems and policies—China expanded trade under one-party rule, South Korea combined elections with high-tech exports (10,162 kWh) while North Korea stayed isolated (739 kWh), India eased foreign investment (1991) while Pakistan faced a 1999 coup, and Myanmar experienced a 2021 military coup despite ASEAN trade.`,
+    modelReasoningJa: `Cが正解。中国（一党支配と貿易拡大）、韓国と北朝鮮（民主化・輸出成長と孤立の電力格差）、インドとパキスタン（投資開放と軍事クーデター）など、隣国同士でも政治・経済の歩みが大きく異なったため。`
+  },
+  {
+    id: `mcj_volcano_magma`,
+    topic: `tsunami_volcano`,
+    category: `geography`,
+    format: `mc_justify`,
+    prompt: `Why do chains of active volcanoes (such as Mt. Fuji and Sakurajima) form above subduction zones in Japan?`,
+    promptJa: `日本の沈み込み帯の上方に、富士山や桜島のような活火山の列が形成される理由として正しいものを選び、その仕組みを記述しなさい。`,
+    options: [
+      `A. Oceanic plates pull apart at trenches, leaving open gaps for lava to rise.`,
+      `B. Water released by the descending oceanic plate helps hot mantle rock above it melt into magma.`,
+      `C. Friction along shallow inland faults melts almost all of the upper crust.`,
+      `D. Wind-blown volcanic ash builds up until underlying surface rocks melt.`
+    ],
+    correctIndex: 1,
+    rubricKeywords: [
+      [`water`, `h2o`, `release`, `descending`, `subduct`, `plate`, `水`, `沈み込む`, `プレート`],
+      [`melt`, `mantle`, `magma`, `melting point`, `マントル`, `溶け`, `マグマ`, `融点`]
+    ],
+    modelReasoning: `Choice B is correct because as the oceanic plate descends into the hot mantle at a subduction zone, it releases water; that water lowers the melting point of the overlying mantle rock, generating magma that rises to form volcanic arcs.`,
+    modelReasoningJa: `Bが正解。沈み込む海洋プレートから放出された水が、その上にある高温のマントル岩石の融点を下げて溶融を促し、発生したマグマが上昇して火山列をつくるため。`
+  },
+  {
+    id: `mcj_intensity_diff`,
+    topic: `tectonics`,
+    category: `geography`,
+    format: `mc_justify`,
+    prompt: `Why can the exact same earthquake produce Seismic Intensity 6 in one city and Seismic Intensity 4 in another city, and why might two towns with similar shaking suffer very different levels of damage?`,
+    promptJa: `同じ地震でも都市によって震度（例：震度6と震度4）が異なる理由、または同じ揺れでも被害程度に差が出る理由を最もよく説明する選択肢を選び、根拠を述べなさい。`,
+    options: [
+      `A. Each city assigns its own separate Magnitude score to the earthquake.`,
+      `B. Distance from the epicenter, local soil/ground conditions, and differences in building resilience and vulnerability change shaking and damage.`,
+      `C. Earthquakes only damage coastal towns and never affect inland cities.`,
+      `D. Wind-driven ocean waves determine inland seismic intensity.`
+    ],
+    correctIndex: 1,
+    rubricKeywords: [
+      [`distance`, `soil`, `ground`, `depth`, `shaking`, `intensity`, `距離`, `地盤`, `深さ`, `震度`],
+      [`building`, `vulnerability`, `preparedness`, `exposure`, `damage`, `耐震`, `脆弱性`, `建物`, `防災`]
+    ],
+    modelReasoning: `Choice B is correct: Magnitude is one fixed energy number at the source, whereas local seismic intensity depends on distance, depth, and soft soil amplification. Furthermore, actual damage depends on vulnerability—such as building earthquake resistance, age demographics, and preparedness.`,
+    modelReasoningJa: `Bが正解。マグニチュードは1つでも、各地の震度は震源からの距離・深さや地盤の軟弱さによって変わる。さらに被害の大きさは耐震性や防災体制などの脆弱性（Vulnerability）の差に左右されるため。`
+  },
+  {
+    id: `mcj_tsunami_indirect`,
+    topic: `tsunami_volcano`,
+    category: `geography`,
+    format: `mc_justify`,
+    prompt: `A tsunami floods a fishing port. Which example represents an INDIRECT economic impact of the flooding, and why?`,
+    promptJa: `津波が漁港を浸水させた際、「間接的な経済被害（Indirect economic impact）」にあたる例を選び、直接被害との違いを記述しなさい。`,
+    options: [
+      `A. Floodwater carries debris directly into the fish market.`,
+      `B. Coastal seawalls and storage sheds collapse under wave impact.`,
+      `C. Fishing boats are overturned inside the harbor.`,
+      `D. Truck drivers lose income because fish deliveries stop.`
+    ],
+    correctIndex: 3,
+    rubricKeywords: [
+      [`indirect`, `supply chain`, `deliver`, `disruption`, `income`, `not directly`, `間接`, `流通`, `停止`, `収入`, `減収`],
+      [`direct`, `water`, `physical`, `boats`, `market`, `sheds`, `直接`, `浸水`, `損壊`, `物理的`]
+    ],
+    modelReasoning: `Choice D is correct: debris in the market, damaged sheds, and overturned boats are direct physical damage caused by floodwater, whereas drivers losing income happens indirectly through supply-chain and business disruption after fishing halts.`,
+    modelReasoningJa: `Dが正解。市場への瓦礫流入や倉庫・漁船の損壊は津波の水が直接引き起こした「直接被害」であるのに対し、水揚げ停止に伴う配送業者の収入減はサプライチェーンの寸断による「間接的な経済被害」であるため。`
+  },
+
+  /* --- STANDARD MULTIPLE CHOICE QUESTIONS --- */
+  {
+    id: `mc_freud_note`,
+    topic: `industrial`,
+    category: `history`,
+    format: `mc`,
+    prompt: `Which thinker belongs to late-19th/early-20th-century modernism and psychoanalysis (The Interpretation of Dreams, 1900), rather than early technological industrialization?`,
+    promptJa: `初期の技術的な産業革命ではなく、19世紀末〜20世紀初頭のモダニズム・大衆社会の精神分析（『夢判断』1900年）に位置づけられる人物は誰か。`,
+    options: [
+      `A. James Watt`,
+      `B. Richard Trevithick`,
+      `C. Sigmund Freud`,
+      `D. James Hargreaves`
+    ],
+    correctIndex: 2,
+    explanation: `Sigmund Freud (1856–1939) founded psychoanalysis and studied the unconscious mind in 1900, belonging to intellectual modernism and mass society rather than early industrial machines.`,
+    explanationJa: `ジークムント・フロイトは精神分析を創始し1900年に『夢判断』を著した人物で、初期の蒸気・紡績技術革新ではなく大衆社会とモダニズムの思想史に属する。`
+  },
+  {
+    id: `mc_abenomics`,
+    topic: `asia`,
+    category: `history`,
+    format: `mc`,
+    prompt: `Which set correctly identifies the "Three Arrows" of Prime Minister Shinzo Abe’s 2013 Abenomics strategy?`,
+    promptJa: `2013年に安倍晋三首相が掲げた「アベノミクス」の「三本の矢」を正しく組み合わせているものはどれか。`,
+    options: [
+      `A. Monetary easing, fiscal policy (public spending), and structural reform (e.g., supporting women in the workforce)`,
+      `B. Tariff increases, collectivized farms, and the One-Child Policy`,
+      `C. Abolition of domains, national elementary schooling, and railway nationalization`,
+      `D. Price caps, military rule, and nuclear isolation`
+    ],
+    correctIndex: 0,
+    explanation: `Abenomics combined (1) monetary easing to make borrowing easier, (2) fiscal public spending to support demand, and (3) structural reforms such as helping more women enter the workforce.`,
+    explanationJa: `アベノミクスの三本の矢は、①大胆な金融緩和、②機動的な財政出動（公共支出）、③民間投資を喚起する成長戦略・構造改革（女性活躍推進など）である。`
+  },
+  {
+    id: `mc_typhoon_cond`,
+    topic: `weather_drr`,
+    category: `geography`,
+    format: `mc`,
+    prompt: `Which conditions help a tropical disturbance over the western North Pacific develop into a typhoon?`,
+    promptJa: `北西太平洋上で熱帯低気圧が台風へと発達するために必要な条件はどれか。`,
+    options: [
+      `A. Warm ocean water supplies moisture and energy to an organized, rotating low-pressure system.`,
+      `B. Cool ocean water reduces evaporation and strengthens rising air.`,
+      `C. Dry air sinks into a high-pressure center and builds rain clouds.`,
+      `D. Moving over rugged land increases friction and fuels storm rotation.`
+    ],
+    correctIndex: 0,
+    explanation: `Typhoons draw moisture and latent heat energy from warm ocean surfaces into an organized rotating low-pressure system. Cool water or land friction weakens them.`,
+    explanationJa: `暖かい海面から供給される豊富な水蒸気と熱エネルギーが、組織化された低気圧性循環を強めて台風へと発達させる。冷たい海や陸上への上陸は勢力を弱める。`
+  },
+  {
+    id: `mc_korea_gap`,
+    topic: `asia`,
+    category: `history`,
+    format: `mc`,
+    prompt: `According to 2014 NASA figures, how did per-capita electricity consumption compare between North and South Korea, reflecting their divergent post-Cold War paths?`,
+    promptJa: `2014年のNASAデータに基づく南北朝鮮の1人あたり電力消費量と、冷戦後の発展の違いとして正しいものはどれか。`,
+    options: [
+      `A. Both Koreas consumed roughly 5,000 kWh per person under joint trade agreements.`,
+      `B. North Korea consumed 739 kWh per person (isolated under Kim family rule) vs. South Korea’s 10,162 kWh per person (democratic elections resumed in 1987, major auto/electronics exporter).`,
+      `C. North Korea led in electricity exports due to WTO accession in 2001.`,
+      `D. South Korea stopped direct presidential elections in 1987 while North Korea industrialized.`
+    ],
+    correctIndex: 1,
+    explanation: `NASA’s 2014 data shows 739 kWh/person in North Korea (isolated, nuclear focus, food shortages) versus 10,162 kWh/person in South Korea (1987 direct presidential elections, export-driven growth).`,
+    explanationJa: `北朝鮮は739 kWh/人（孤立・食糧難・世襲体制）であるのに対し、韓国は10,162 kWh/人（1987年直接大統領選復活・自動車や電子製品輸出）と大きな格差がある。`
+  },
+  {
+    id: `mc_nankai_trough`,
+    topic: `tectonics`,
+    category: `geography`,
+    format: `mc`,
+    prompt: `Which plate subduction explains frequent earthquakes along the Nankai Trough off southwestern Japan (in contrast to the Japan Trench off northeastern Honshu)?`,
+    promptJa: `東北地方沖の日本海溝（太平洋プレート）に対し、西南日本沖の「南海トラフ」で地震が頻発する原因となっているプレートの動きはどれか。`,
+    options: [
+      `A. The Pacific Plate pulls away from southwestern Japan.`,
+      `B. The Philippine Sea Plate descends beneath southwestern Japan.`,
+      `C. Southwestern Japan sinks vertically beneath the Eurasian Plate.`,
+      `D. The North American Plate collides directly with Australia.`
+    ],
+    correctIndex: 1,
+    explanation: `At the Nankai Trough, the Philippine Sea Plate subducts beneath southwestern Japan; at the Japan Trench, the Pacific Plate subducts beneath northeastern Honshu.`,
+    explanationJa: `南海トラフではフィリピン海プレートが西南日本の下へ沈み込んでおり、日本海溝（太平洋プレートが東北日本の下へ沈み込む）と並ぶ巨大地震発生帯となっている。`
+  }
+];
+
+/* =========================================================
+   STATE MANAGEMENT (notebookAppApi + Defaults)
+   ========================================================= */
+
+let appState = {
+  activeTab: `history`,
+  reviewedModules: {},
+  solvedRiddles: [],
+  currentRiddleIdx: 0,
+  selectedMeijiIdx: 0,
+  selectedAlertLevel: `4`,
+  asiaFilter: `all`,
+  tsunamiDepth: 5000,
+  quizAttempts: 0,
+  totalPointsEarned: 0,
+  lastScorePercent: null,
+  lastScoreSummaryText: `No graded set yet · 未受験`
+};
+
+let activeQuizQuestions = [];
+let quizUserResponses = {}; // keyed by q.id
+let quizGradedResults = {}; // keyed by q.id
+let quizReviewFilter = `all`;
+let quizHasBeenSubmitted = false;
+
+let chartAgingInstance = null;
+let chartKoreaInstance = null;
+let chartTsunamiInstance = null;
+
+/* =========================================================
+   INITIALIZATION & PERSISTENCE
+   ========================================================= */
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (err) {
+    // Fallback cleanly to default state if unavailable
+  }
+
+  renderAllStudyViews();
+  generateNewQuizSet(false);
+  updateTelemetryDisplay();
+
+  if (appState.activeTab) {
+    switchMainTab(appState.activeTab, false);
+  }
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+async function persistAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Ignore transient persistence errors cleanly
+  }
+}
+
+/* =========================================================
+   TAB SWITCHING & NAVIGATION
+   ========================================================= */
+
+function switchMainTab(tabName, shouldPersist = true) {
+  const tabs = [`history`, `geography`, `quiz`];
+  tabs.forEach((t) => {
+    const btn = document.getElementById(`tab-btn-${t}`);
+    const panel = document.getElementById(`panel-${t}`);
+    const isMatch = t === tabName;
+    if (btn) btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+    if (panel) panel.classList.toggle(`active`, isMatch);
+  });
+  appState.activeTab = tabName;
+  if (shouldPersist) persistAppState();
+
+  // Resize charts when panel becomes visible
+  setTimeout(() => {
+    if (tabName === `history`) {
+      renderHistoryCharts();
+    } else if (tabName === `geography`) {
+      renderTsunamiChart();
+    }
+  }, 60);
+}
+
+function jumpToSection(sectionId) {
+  const el = document.getElementById(sectionId);
+  if (el) {
+    el.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function launchTargetedQuiz(topicVal) {
+  const topicSelect = document.getElementById(`quiz-topic-select`);
+  if (topicSelect) topicSelect.value = topicVal;
+  switchMainTab(`quiz`);
+  generateNewQuizSet();
+}
+
+/* =========================================================
+   TELEMETRY & MODULE REVIEW TRACKER
+   ========================================================= */
+
+function toggleModuleReview(modId) {
+  appState.reviewedModules[modId] = !appState.reviewedModules[modId];
+  updateModuleReviewButtons();
+  updateTelemetryDisplay();
+  persistAppState();
+}
+
+function updateModuleReviewButtons() {
+  const allIds = [`hist_ind`, `hist_meiji`, `hist_asia`, `geo_tect`, `geo_tsunami`, `geo_weather`, `geo_drr`];
+  allIds.forEach((id) => {
+    const btn = document.getElementById(`rev-btn-${id}`);
+    if (!btn) return;
+    const done = Boolean(appState.reviewedModules[id]);
+    btn.classList.toggle(`is-done`, done);
+    const span = btn.querySelector(`span`);
+    if (span) {
+      span.textContent = done ? `Reviewed ✓ · 復習完了` : `Mark Reviewed · 復習済みにする`;
+    }
+  });
+}
+
+function updateTelemetryDisplay() {
+  const allIds = [`hist_ind`, `hist_meiji`, `hist_asia`, `geo_tect`, `geo_tsunami`, `geo_weather`, `geo_drr`];
+  const doneCount = allIds.filter((id) => Boolean(appState.reviewedModules[id])).length;
+
+  const modEl = document.getElementById(`stat-modules`);
+  if (modEl) modEl.textContent = `${doneCount} / ${allIds.length}`;
+
+  const ridEl = document.getElementById(`stat-riddles`);
+  if (ridEl) ridEl.textContent = `${appState.solvedRiddles.length} / ${RIDDLES_DATA.length}`;
+
+  const scoreEl = document.getElementById(`stat-quiz-score`);
+  if (scoreEl) scoreEl.textContent = appState.lastScorePercent !== null ? `${appState.lastScorePercent}%` : `—`;
+
+  const subEl = document.getElementById(`stat-quiz-sub`);
+  if (subEl) subEl.textContent = appState.lastScoreSummaryText;
+
+  const ptsEl = document.getElementById(`stat-total-pts`);
+  if (ptsEl) ptsEl.textContent = `${Number(appState.totalPointsEarned).toFixed(1).replace(/\.0$/, ``)}`;
+
+  const attEl = document.getElementById(`stat-attempts`);
+  if (attEl) attEl.textContent = `${appState.quizAttempts} sets completed · 演習回数`;
+}
+
+/* =========================================================
+   STUDY VIEWS RENDERING (RIDDLES, MEIJI, ASIA, ALERTS, CHARTS)
+   ========================================================= */
+
+function renderAllStudyViews() {
+  updateModuleReviewButtons();
+  renderRiddleDeck();
+  renderMeijiTimeline();
+  renderAsiaTable(appState.asiaFilter || `all`);
+  renderAlertLevels();
+  setTsunamiDepth(appState.tsunamiDepth || 5000, false);
+  renderHistoryCharts();
+  renderTsunamiChart();
+}
+
+function renderRiddleDeck() {
+  const container = document.getElementById(`riddle-body`);
+  const counter = document.getElementById(`riddle-counter`);
+  if (!container) return;
+
+  const idx = Math.max(0, Math.min(appState.currentRiddleIdx, RIDDLES_DATA.length - 1));
+  appState.currentRiddleIdx = idx;
+  const r = RIDDLES_DATA[idx];
+  const isRevealed = appState.solvedRiddles.includes(r.id);
+
+  if (counter) {
+    counter.textContent = `Riddle ${idx + 1} of ${RIDDLES_DATA.length} · ${r.tag}`;
+  }
+
+  const cluesHtml = r.clues.map((c) => `<li>${escapeHtml(c)}</li>`).join(``);
+
+  container.innerHTML = `
+    <ul class="riddle-clues">${cluesHtml}</ul>
+    <span class="ja-gloss">${escapeHtml(r.cluesJa)}</span>
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="revealCurrentRiddle()">
+        ${isRevealed ? `Answer Revealed ✓ · 解答表示中` : `Reveal Answer & Explanation · 答えを見る`}
+      </button>
+    </div>
+    ${isRevealed ? `
+      <div class="riddle-answer-box">
+        <span class="tag-slate">${escapeHtml(r.tag)}</span>
+        <div class="subhead" style="margin-top: var(--space-xs);">${escapeHtml(r.answer)}
+          <span class="ja-gloss ja-gloss--tight">${escapeHtml(r.answerJa)}</span>
+        </div>
+        <p style="margin: var(--space-xs) 0 0 0; font-size:0.92rem;">${escapeHtml(r.explanation)}</p>
+        <span class="ja-gloss">${escapeHtml(r.explanationJa)}</span>
+      </div>
+    ` : ``}
+  `;
+}
+
+function revealCurrentRiddle() {
+  const r = RIDDLES_DATA[appState.currentRiddleIdx];
+  if (r && !appState.solvedRiddles.includes(r.id)) {
+    appState.solvedRiddles.push(r.id);
+    updateTelemetryDisplay();
+    persistAppState();
+  }
+  renderRiddleDeck();
+}
+
+function prevRiddle() {
+  appState.currentRiddleIdx = (appState.currentRiddleIdx - 1 + RIDDLES_DATA.length) % RIDDLES_DATA.length;
+  renderRiddleDeck();
+  persistAppState();
+}
+
+function nextRiddle() {
+  appState.currentRiddleIdx = (appState.currentRiddleIdx + 1) % RIDDLES_DATA.length;
+  renderRiddleDeck();
+  persistAppState();
+}
+
+function renderMeijiTimeline() {
+  const strip = document.getElementById(`meiji-timeline`);
+  const detail = document.getElementById(`meiji-detail-box`);
+  if (!strip || !detail) return;
+
+  const sel = Math.max(0, Math.min(appState.selectedMeijiIdx, MEIJI_TIMELINE_DATA.length - 1));
+  appState.selectedMeijiIdx = sel;
+
+  strip.innerHTML = MEIJI_TIMELINE_DATA.map((item, i) => `
+    <button type="button" class="timeline-node ${i === sel ? `is-selected` : ``}" onclick="selectMeijiMilestone(${i})" role="tab" aria-selected="${i === sel ? `true` : `false`}">
+      <span class="timeline-year">${escapeHtml(item.year)}</span>
+      <strong style="font-size:0.9rem;">${escapeHtml(item.title)}</strong>
+      <span class="ja-gloss ja-gloss--tight">${escapeHtml(item.titleJa)}</span>
+    </button>
+  `).join(``);
+
+  const cur = MEIJI_TIMELINE_DATA[sel];
+  detail.innerHTML = `
+    <span class="index-num">${escapeHtml(cur.year)} · MEIJI MODERNIZATION</span>
+    <h3 class="subhead">${escapeHtml(cur.title)}
+      <span class="ja-gloss">${escapeHtml(cur.titleJa)}</span>
+    </h3>
+    <p class="prose-body" style="margin-top: var(--space-sm);">${escapeHtml(cur.summary)}</p>
+    <span class="ja-gloss">${escapeHtml(cur.summaryJa)}</span>
+  `;
+}
+
+function selectMeijiMilestone(idx) {
+  appState.selectedMeijiIdx = idx;
+  renderMeijiTimeline();
+  persistAppState();
+}
+
+function renderAsiaTable(filterVal) {
+  const tbody = document.getElementById(`asia-table-body`);
+  if (!tbody) return;
+  const rows = filterVal === `all`
+    ? ASIA_MATRIX_DATA
+    : ASIA_MATRIX_DATA.filter((row) => row.region === filterVal);
+
+  tbody.innerHTML = rows.map((row) => `
+    <tr>
+      <td><strong>${escapeHtml(row.name)}</strong></td>
+      <td>${escapeHtml(row.turns)}<span class="ja-gloss">${escapeHtml(row.turnsJa)}</span></td>
+      <td>${escapeHtml(row.econ)}<span class="ja-gloss">${escapeHtml(row.econJa)}</span></td>
+      <td>${escapeHtml(row.pol)}<span class="ja-gloss">${escapeHtml(row.polJa)}</span></td>
+    </tr>
+  `).join(``);
+}
+
+function filterAsiaTable(region, btnEl) {
+  appState.asiaFilter = region;
+  const wrap = document.getElementById(`asia-filter-btns`);
+  if (wrap) {
+    wrap.querySelectorAll(`.chip-btn`).forEach((b) => b.classList.remove(`is-active`));
+  }
+  if (btnEl) btnEl.classList.add(`is-active`);
+  renderAsiaTable(region);
+  persistAppState();
+}
+
+function renderAlertLevels() {
+  const bar = document.getElementById(`alert-levels-bar`);
+  const panel = document.getElementById(`alert-detail-panel`);
+  if (!bar || !panel) return;
+
+  const activeLv = appState.selectedAlertLevel || `4`;
+  bar.innerHTML = ALERT_LEVELS_DATA.map((a) => `
+    <button type="button" class="alert-btn ${a.isLv5 ? `alert-btn--lv5` : ``} ${a.level === activeLv ? `is-active` : ``}" onclick="selectAlertLevel('${a.level}')">
+      <span class="timeline-year" style="${a.isLv5 ? `color: var(--error);` : ``}">${escapeHtml(a.badge)}</span>
+      <strong style="font-size:0.86rem; display:block;">${escapeHtml(a.title)}</strong>
+      <span class="ja-gloss ja-gloss--tight">${escapeHtml(a.titleJa)}</span>
+    </button>
+  `).join(``);
+
+  const cur = ALERT_LEVELS_DATA.find((a) => a.level === activeLv) || ALERT_LEVELS_DATA[3];
+  panel.innerHTML = `
+    <span class="${cur.isLv5 ? `tag-amber` : `tag-slate`}" style="${cur.isLv5 ? `background: var(--error-soft); color: var(--error);` : ``}">
+      ${escapeHtml(cur.badge)} · Target: ${escapeHtml(cur.target)}
+    </span>
+    <h4 class="subhead" style="margin-top: var(--space-xs);">${escapeHtml(cur.title)} — ${escapeHtml(cur.titleJa)}</h4>
+    <p class="prose-body" style="margin-top: var(--space-xs);">${escapeHtml(cur.action)}</p>
+    <span class="ja-gloss">${escapeHtml(cur.actionJa)}</span>
+  `;
+}
+
+function selectAlertLevel(lv) {
+  appState.selectedAlertLevel = lv;
+  renderAlertLevels();
+  persistAppState();
+}
+
+/* Tsunami Depth Simulator (v = sqrt(g * h) converted to km/h, matching source anchors) */
+function computeTsunamiSpeedKmh(depthMeters) {
+  const g = 9.81;
+  const speedMs = Math.sqrt(g * Number(depthMeters));
+  const kmh = speedMs * 3.6;
+  return Math.round(kmh);
+}
+
+function updateTsunamiSim(val) {
+  const d = Math.max(10, Math.min(5000, Number(val) || 5000));
+  appState.tsunamiDepth = d;
+  const speed = computeTsunamiSpeedKmh(d);
+  const depthEl = document.getElementById(`depth-readout`);
+  const speedEl = document.getElementById(`speed-readout`);
+  const noteEl = document.getElementById(`shoaling-note`);
+
+  if (depthEl) depthEl.textContent = `${d.toLocaleString()} m`;
+  if (speedEl) speedEl.textContent = `~${speed} km/h`;
+  if (noteEl) {
+    if (d >= 3000) {
+      noteEl.textContent = `Deep ocean: moves at jet-plane speed (~800 km/h at 5,000 m) while offshore wave height remains small. / 外洋ではジェット機並みの速さで波高は小さい。`;
+    } else if (d >= 200) {
+      noteEl.textContent = `Continental slope / shelf: wave slows significantly (~250 km/h at 500 m) and wavelength begins compressing. / 大陸棚に近づくと減速し始め波長が縮む。`;
+    } else {
+      noteEl.textContent = `Shallow coast (shoaling): speed drops sharply (~36 km/h at 10 m) as rear water catches up, amplifying wave height! / 浅瀬では急減速して後続の水が追いつき、波高が急激に増大する（浅水変形）。`;
+    }
+  }
+}
+
+function setTsunamiDepth(depthVal, shouldPersist = true) {
+  const slider = document.getElementById(`tsunami-depth-slider`);
+  if (slider) slider.value = depthVal;
+  updateTsunamiSim(depthVal);
+  if (shouldPersist) persistAppState();
+}
+
+/* =========================================================
+   CHARTS (Reading Colors from :root CSS Tokens)
+   ========================================================= */
+
+function getCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function renderHistoryCharts() {
+  if (typeof Chart === `undefined`) return;
+
+  const c1 = getCssToken(`--data-1`);
+  const c2 = getCssToken(`--data-2`);
+  const c4 = getCssToken(`--data-4`);
+  const ink = getCssToken(`--on-surface`);
+  const gridCol = getCssToken(`--outline-variant`);
+
+  const agingCanvas = document.getElementById(`chart-japan-aging`);
+  if (agingCanvas) {
+    if (chartAgingInstance) chartAgingInstance.destroy();
+    chartAgingInstance = new Chart(agingCanvas.getContext(`2d`), {
+      type: `bar`,
+      data: {
+        labels: [`1990`, `2000`, `2010`, `2020`],
+        datasets: [{
+          label: `Aged 65+ (%) · 65歳以上比率`,
+          data: [12.1, 17.4, 23.0, 28.6],
+          backgroundColor: [c1, c1, c1, c2],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 35,
+            ticks: { color: ink, callback: (v) => `${v}%` },
+            grid: { color: gridCol }
+          },
+          x: {
+            ticks: { color: ink },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  const koreaCanvas = document.getElementById(`chart-korea-kwh`);
+  if (koreaCanvas) {
+    if (chartKoreaInstance) chartKoreaInstance.destroy();
+    chartKoreaInstance = new Chart(koreaCanvas.getContext(`2d`), {
+      type: `bar`,
+      data: {
+        labels: [`North Korea (北朝鮮)`, `South Korea (韓国)`],
+        datasets: [{
+          label: `kWh per person (NASA 2014)`,
+          data: [739, 10162],
+          backgroundColor: [c4, c1],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: ink },
+            grid: { color: gridCol }
+          },
+          x: {
+            ticks: { color: ink },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+}
+
+function renderTsunamiChart() {
+  if (typeof Chart === `undefined`) return;
+  const tsunamiCanvas = document.getElementById(`chart-tsunami-speed`);
+  if (!tsunamiCanvas) return;
+
+  const c1 = getCssToken(`--data-1`);
+  const c2 = getCssToken(`--data-2`);
+  const c4 = getCssToken(`--data-4`);
+  const ink = getCssToken(`--on-surface`);
+  const gridCol = getCssToken(`--outline-variant`);
+
+  if (chartTsunamiInstance) chartTsunamiInstance.destroy();
+  chartTsunamiInstance = new Chart(tsunamiCanvas.getContext(`2d`), {
+    type: `bar`,
+    data: {
+      labels: [`5,000 m (Deep)`, `500 m (Shelf)`, `10 m (Coast)`],
+      datasets: [{
+        label: `Approx. Wave Speed (km/h)`,
+        data: [800, 250, 36],
+        backgroundColor: [c1, c2, c4],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 900,
+          ticks: { color: ink, callback: (v) => `${v} km/h` },
+          grid: { color: gridCol }
+        },
+        x: {
+          ticks: { color: ink },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+/* =========================================================
+   DYNAMIC QUIZ ENGINE (GENERATOR, SHUFFLE, AUTO-GRADING)
+   ========================================================= */
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function generateNewQuizSet(scrollIntoView = false) {
+  const topicSel = document.getElementById(`quiz-topic-select`);
+  const formatSel = document.getElementById(`quiz-format-select`);
+  const countSel = document.getElementById(`quiz-count-select`);
+  const shuffleChk = document.getElementById(`quiz-shuffle-check`);
+  const msgEl = document.getElementById(`quiz-validation-msg`);
+
+  const topicVal = topicSel ? topicSel.value : `all`;
+  const formatVal = formatSel ? formatSel.value : `mixed`;
+  const countVal = countSel ? Number(countSel.value) : 8;
+  const doShuffle = shuffleChk ? shuffleChk.checked : true;
+
+  if (msgEl) msgEl.textContent = ``;
+
+  let pool = QUESTION_BANK.filter((q) => {
+    if (topicVal === `all`) return true;
+    if (topicVal === `history` || topicVal === `geography`) return q.category === topicVal;
+    return q.topic === topicVal;
+  });
+
+  if (formatVal !== `mixed`) {
+    pool = pool.filter((q) => q.format === formatVal);
+  }
+
+  if (pool.length === 0) {
+    if (msgEl) {
+      msgEl.textContent = `No questions match that exact topic + format combination. Try selecting "All Topics" or "Dynamic Mixed Set".`;
+    }
+    return;
+  }
+
+  let selected = [];
+  if (formatVal === `mixed` && countVal < pool.length) {
+    // Dynamic balanced selection across all 4 formats
+    const formats = [`sequence`, `typing`, `mc_justify`, `mc`];
+    const usedIds = new Set();
+    let round = 0;
+    while (selected.length < countVal && round < 10) {
+      for (let f of formats) {
+        if (selected.length >= countVal) break;
+        const candidates = pool.filter((q) => q.format === f && !usedIds.has(q.id));
+        if (candidates.length > 0) {
+          const pick = doShuffle
+            ? candidates[Math.floor(Math.random() * candidates.length)]
+            : candidates[0];
+          selected.push(pick);
+          usedIds.add(pick.id);
+        }
+      }
+      round++;
+    }
+    if (doShuffle) selected = shuffleArray(selected);
+  } else {
+    selected = doShuffle ? shuffleArray(pool) : pool.slice();
+    if (countVal < selected.length) {
+      selected = selected.slice(0, countVal);
+    }
+  }
+
+  // Deep clone and initialize per-question response structures (and shuffle sequence items / MC options if enabled)
+  activeQuizQuestions = selected.map((q) => {
+    const clone = JSON.parse(JSON.stringify(q));
+    if (clone.format === `sequence`) {
+      clone.correctOrderIds = clone.items.map((it) => it.id);
+      if (doShuffle) {
+        let shuffled = shuffleArray(clone.items);
+        // Ensure it doesn't accidentally stay 100% in solved order
+        if (shuffled.every((it, idx) => it.id === clone.correctOrderIds[idx]) && shuffled.length > 1) {
+          const first = shuffled.shift();
+          shuffled.push(first);
+        }
+        clone.items = shuffled;
+      }
+    } else if ((clone.format === `mc` || clone.format === `mc_justify`) && doShuffle) {
+      const tagged = clone.options.map((opt, idx) => ({
+        text: opt.replace(/^[A-D]\.\s*/, ``),
+        isCorrect: idx === clone.correctIndex
+      }));
+      const shuffledOpts = shuffleArray(tagged);
+      const letters = [`A`, `B`, `C`, `D`];
+      clone.options = shuffledOpts.map((o, i) => `${letters[i]}. ${o.text}`);
+      clone.correctIndex = shuffledOpts.findIndex((o) => o.isCorrect);
+    }
+    return clone;
+  });
+
+  quizUserResponses = {};
+  quizGradedResults = {};
+  quizReviewFilter = `all`;
+  quizHasBeenSubmitted = false;
+
+  activeQuizQuestions.forEach((q) => {
+    if (q.format === `sequence`) {
+      quizUserResponses[q.id] = { order: q.items.map((it) => it.id) };
+    } else if (q.format === `typing`) {
+      quizUserResponses[q.id] = { text: `` };
+    } else if (q.format === `mc_justify`) {
+      quizUserResponses[q.id] = { choice: null, rationale: `` };
+    } else {
+      quizUserResponses[q.id] = { choice: null };
+    }
+  });
+
+  const sumArea = document.getElementById(`quiz-summary-area`);
+  if (sumArea) sumArea.style.display = `none`;
+
+  renderQuizQuestions();
+  if (scrollIntoView) {
+    jumpToSection(`quiz-questions-container`);
+  }
+}
+
+function getFormatBadgeLabel(fmt) {
+  if (fmt === `sequence`) return `Sequence / Chronology · 並び替え`;
+  if (fmt === `typing`) return `Direct Text Input · 用語記述`;
+  if (fmt === `mc_justify`) return `MC + Written Justification · 4択＋理由記述`;
+  return `Multiple Choice · 4択問題`;
+}
+
+function renderQuizQuestions() {
+  const container = document.getElementById(`quiz-questions-container`);
+  const progressLbl = document.getElementById(`quiz-progress-label`);
+  if (!container) return;
+
+  const visibleQuestions = activeQuizQuestions.filter((q) => {
+    if (quizReviewFilter === `all`) return true;
+    const res = quizGradedResults[q.id];
+    if (!res) return quizReviewFilter === `incorrect`;
+    if (quizReviewFilter === `incorrect`) return res.earned < res.max;
+    if (quizReviewFilter === `correct`) return res.earned === res.max;
+    return true;
+  });
+
+  if (progressLbl) {
+    const gradedCount = Object.keys(quizGradedResults).length;
+    progressLbl.textContent = `${activeQuizQuestions.length} Questions Loaded · ${gradedCount} Checked`;
+  }
+
+  if (visibleQuestions.length === 0) {
+    container.innerHTML = `
+      <div class="figure-card">
+        <p class="prose-body">No questions match this review filter. Select "Show All" to view the full set.
+        <span class="ja-gloss">このフィルターに該当する問題はありません。「全て表示」に戻してください。</span></p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = visibleQuestions.map((q, visualIdx) => {
+    const origIndex = activeQuizQuestions.findIndex((item) => item.id === q.id);
+    const resp = quizUserResponses[q.id];
+    const graded = quizGradedResults[q.id];
+
+    let cardStatusClass = ``;
+    if (graded) {
+      if (graded.earned === graded.max) cardStatusClass = `is-correct`;
+      else if (graded.earned > 0) cardStatusClass = `is-partial`;
+      else cardStatusClass = `is-incorrect`;
+    }
+
+    let bodyHtml = ``;
+
+    if (q.format === `sequence`) {
+      const orderIds = resp.order;
+      bodyHtml = `
+        <div class="seq-list" id="seq-list-${q.id}">
+          ${orderIds.map((itemId, pos) => {
+            const itemObj = q.items.find((it) => it.id === itemId);
+            let itemClass = ``;
+            if (graded) {
+              itemClass = (q.correctOrderIds[pos] === itemId) ? `seq-correct` : `seq-wrong`;
+            }
+            return `
+              <div class="seq-item ${itemClass}" draggable="true" ondragstart="onSeqDragStart(event, '${q.id}', ${pos})" ondragover="onSeqDragOver(event)" ondrop="onSeqDrop(event, '${q.id}', ${pos})">
+                <div class="seq-item-content">
+                  <span class="seq-num">${pos + 1}</span>
+                  <div>
+                    <div>${escapeHtml(itemObj.text)}</div>
+                    <span class="ja-gloss ja-gloss--tight">${escapeHtml(itemObj.ja)}</span>
+                  </div>
+                </div>
+                <div class="seq-arrows">
+                  <button type="button" class="seq-move-btn" aria-label="Move step up" ${pos === 0 ? `disabled` : ``} onclick="moveSeqItem('${q.id}', ${pos}, -1)">↑</button>
+                  <button type="button" class="seq-move-btn" aria-label="Move step down" ${pos === orderIds.length - 1 ? `disabled` : ``} onclick="moveSeqItem('${q.id}', ${pos}, 1)">↓</button>
+                </div>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    } else if (q.format === `typing`) {
+      bodyHtml = `
+        <div class="field-group">
+          <label class="field-label" for="input-type-${q.id}">Your Answer (English or Japanese) · 解答入力</label>
+          <input type="text" id="input-type-${q.id}" class="text-input" value="${escapeHtml(resp.text)}" oninput="setTypingResponse('${q.id}', this.value)" placeholder="Type term or concept name…">
+        </div>
+      `;
+    } else if (q.format === `mc_justify`) {
+      bodyHtml = `
+        <div class="mc-options" role="radiogroup" aria-label="Answer choices for question ${origIndex + 1}">
+          ${q.options.map((opt, optIdx) => {
+            const isChecked = resp.choice === optIdx;
+            let optCls = ``;
+            if (graded) {
+              if (optIdx === q.correctIndex) optCls = `option-correct`;
+              else if (isChecked && optIdx !== q.correctIndex) optCls = `option-wrong`;
+            }
+            return `
+              <label class="mc-option ${optCls}">
+                <input type="radio" name="mc-${q.id}" ${isChecked ? `checked` : ``} onchange="setMcChoice('${q.id}', ${optIdx})">
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `;
+          }).join(``)}
+        </div>
+        <div class="field-group" style="margin-top: var(--space-xs);">
+          <label class="field-label" for="just-${q.id}">Written Justification (Required: explain WHY your choice is correct) · 選択理由の記述</label>
+          <textarea id="just-${q.id}" class="textarea-input" oninput="setJustificationText('${q.id}', this.value)" placeholder="Explain the historical or geographic mechanism supporting your choice (English or 日本語)…">${escapeHtml(resp.rationale)}</textarea>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="mc-options" role="radiogroup" aria-label="Answer choices for question ${origIndex + 1}">
+          ${q.options.map((opt, optIdx) => {
+            const isChecked = resp.choice === optIdx;
+            let optCls = ``;
+            if (graded) {
+              if (optIdx === q.correctIndex) optCls = `option-correct`;
+              else if (isChecked && optIdx !== q.correctIndex) optCls = `option-wrong`;
+            }
+            return `
+              <label class="mc-option ${optCls}">
+                <input type="radio" name="mc-${q.id}" ${isChecked ? `checked` : ``} onchange="setMcChoice('${q.id}', ${optIdx})">
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    const feedbackHtml = graded ? renderFeedbackBox(q, graded) : ``;
+
+    return `
+      <div class="quiz-question-card ${cardStatusClass}" id="qcard-${q.id}">
+        <div class="q-header">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">
+            <span class="index-num">Q${origIndex + 1}</span>
+            <span class="tag-slate">${escapeHtml(getFormatBadgeLabel(q.format))}</span>
+            <span class="tag-amber">${escapeHtml(q.category.toUpperCase())}</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="gradeSingleQuestion('${q.id}')">
+            Check &amp; Explain · 採点する
+          </button>
+        </div>
+
+        <div>
+          <h3 class="subhead">${escapeHtml(q.prompt)}</h3>
+          <span class="ja-gloss">${escapeHtml(q.promptJa)}</span>
+        </div>
+
+        ${bodyHtml}
+        ${feedbackHtml}
+      </div>
+    `;
+  }).join(``);
+}
+
+function renderFeedbackBox(q, graded) {
+  let cls = `is-incorrect`;
+  if (graded.earned === graded.max) cls = `is-correct`;
+  else if (graded.earned > 0) cls = `is-partial`;
+
+  return `
+    <div class="feedback-panel ${cls}">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-xs);">
+        <strong>${escapeHtml(graded.verdict)}</strong>
+        <span class="tabular-num"><strong>Score: ${graded.earned} / ${graded.max}</strong></span>
+      </div>
+      <div style="font-size:0.92rem;">${graded.detailHtml}</div>
+    </div>
+  `;
+}
+
+/* Input Handlers */
+function moveSeqItem(qId, pos, delta) {
+  const resp = quizUserResponses[qId];
+  if (!resp) return;
+  const target = pos + delta;
+  if (target < 0 || target >= resp.order.length) return;
+  const tmp = resp.order[pos];
+  resp.order[pos] = resp.order[target];
+  resp.order[target] = tmp;
+  renderQuizQuestions();
+}
+
+let dragSourceInfo = null;
+function onSeqDragStart(ev, qId, pos) {
+  dragSourceInfo = { qId, pos };
+  if (ev.dataTransfer) {
+    ev.dataTransfer.effectAllowed = `move`;
+    ev.dataTransfer.setData(`text/plain`, `${qId}:${pos}`);
+  }
+}
+function onSeqDragOver(ev) {
+  ev.preventDefault();
+}
+function onSeqDrop(ev, qId, targetPos) {
+  ev.preventDefault();
+  if (!dragSourceInfo || dragSourceInfo.qId !== qId) return;
+  const resp = quizUserResponses[qId];
+  if (!resp) return;
+  const fromPos = dragSourceInfo.pos;
+  if (fromPos === targetPos) return;
+  const [moved] = resp.order.splice(fromPos, 1);
+  resp.order.splice(targetPos, 0, moved);
+  dragSourceInfo = null;
+  renderQuizQuestions();
+}
+
+function setTypingResponse(qId, val) {
+  if (quizUserResponses[qId]) quizUserResponses[qId].text = val;
+}
+function setMcChoice(qId, optIdx) {
+  if (quizUserResponses[qId]) quizUserResponses[qId].choice = optIdx;
+}
+function setJustificationText(qId, val) {
+  if (quizUserResponses[qId]) quizUserResponses[qId].rationale = val;
+}
+
+/* =========================================================
+   AUTO-GRADING ALGORITHMS
+   ========================================================= */
+
+function normalizeTextForEval(str) {
+  return String(str || ``)
+    .toLowerCase()
+    .trim()
+    .replace(/['’".,!?;:()\-]/g, ` `)
+    .replace(/\b(the|a|an)\b/g, ` `)
+    .replace(/\s+/g, ` `)
+    .trim();
+}
+
+function levenshtein(a, b) {
+  const m = a.length;
+  const n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function evaluateQuestion(q) {
+  const resp = quizUserResponses[q.id];
+  if (!resp) return { earned: 0, max: 1, verdict: `Unanswered`, detailHtml: `` };
+
+  if (q.format === `sequence`) {
+    const total = q.correctOrderIds.length;
+    let exactMatches = 0;
+    resp.order.forEach((id, idx) => {
+      if (q.correctOrderIds[idx] === id) exactMatches++;
+    });
+    const earned = exactMatches === total ? 1 : Number((exactMatches / total).toFixed(2));
+    const verdict = exactMatches === total
+      ? `Correct Sequence! (${exactMatches}/${total} steps matched) · 正解！`
+      : `Partial / Misordered (${exactMatches}/${total} steps in exact position) · 一部修正が必要`;
+    const detailHtml = `
+      <div>${escapeHtml(q.explanation)}</div>
+      <span class="ja-gloss">${escapeHtml(q.explanationJa)}</span>
+    `;
+    return { earned, max: 1, verdict, detailHtml };
+  }
+
+  if (q.format === `typing`) {
+    const userNorm = normalizeTextForEval(resp.text);
+    if (!userNorm) {
+      return {
+        earned: 0,
+        max: 1,
+        verdict: `No Answer Entered · 未入力`,
+        detailHtml: `<div><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div><div>${escapeHtml(q.explanation)}</div><span class="ja-gloss">${escapeHtml(q.explanationJa)}</span>`
+      };
+    }
+
+    let isMatch = false;
+    let closeTypo = false;
+    for (const acc of q.accepted) {
+      const accNorm = normalizeTextForEval(acc);
+      if (userNorm === accNorm || userNorm.includes(accNorm)) {
+        isMatch = true;
+        break;
+      }
+      if (accNorm.length >= 6 && levenshtein(userNorm, accNorm) <= 2) {
+        isMatch = true;
+        closeTypo = true;
+        break;
+      }
+    }
+
+    const earned = isMatch ? 1 : 0;
+    const verdict = isMatch
+      ? (closeTypo ? `Accepted (Minor Spelling Variance) · 正解（表記揺れ許容）` : `Correct! · 正解！`)
+      : `Incorrect · 不正解`;
+    const detailHtml = `
+      <div><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div>
+      <div style="margin-top: var(--space-xs);">${escapeHtml(q.explanation)}</div>
+      <span class="ja-gloss">${escapeHtml(q.explanationJa)}</span>
+    `;
+    return { earned, max: 1, verdict, detailHtml };
+  }
+
+  if (q.format === `mc_justify`) {
+    const choiceCorrect = resp.choice === q.correctIndex;
+    const choicePts = choiceCorrect ? 1 : 0;
+
+    const ratText = String(resp.rationale || ``).toLowerCase();
+    const matchedGroups = q.rubricKeywords.filter((group) =>
+      group.some((kw) => ratText.includes(kw.toLowerCase()))
+    ).length;
+
+    let ratPts = 0;
+    let ratMsg = `No justification provided.`;
+    if (ratText.trim().length >= 8) {
+      if (matchedGroups >= 2 && choiceCorrect) {
+        ratPts = 1;
+        ratMsg = `Strong reasoning (${matchedGroups}/${q.rubricKeywords.length} key causal concepts identified).`;
+      } else if (matchedGroups >= 1) {
+        ratPts = 0.5;
+        ratMsg = `Partial reasoning (${matchedGroups}/${q.rubricKeywords.length} key concepts identified—include both cause and mechanism).`;
+      } else {
+        ratPts = 0;
+        ratMsg = `Written rationale missed key source mechanisms. Compare with the model reasoning below.`;
+      }
+    }
+
+    const earned = choicePts + ratPts;
+    const max = 2;
+    let verdict = `Needs Review (0 / 2 pts) · 要復習`;
+    if (earned === 2) verdict = `Full Credit! Choice + Justification (2 / 2 pts) · 満点！`;
+    else if (earned > 0) verdict = `Partial Credit (${earned} / 2 pts) · 部分点`;
+
+    const detailHtml = `
+      <div><strong>Choice Check:</strong> ${choiceCorrect ? `Correct option selected (+1.0)` : `Incorrect option (+0.0)`} · <strong>Rationale Rubric:</strong> ${escapeHtml(ratMsg)} (+${ratPts})</div>
+      <div style="margin-top: var(--space-xs);"><strong>Model Reasoning (模範解答):</strong> ${escapeHtml(q.modelReasoning)}</div>
+      <span class="ja-gloss">${escapeHtml(q.modelReasoningJa)}</span>
+    `;
+    return { earned, max, verdict, detailHtml };
+  }
+
+  // Standard MC
+  const isRight = resp.choice === q.correctIndex;
+  const earned = isRight ? 1 : 0;
+  const verdict = isRight ? `Correct! · 正解！` : `Incorrect · 不正解`;
+  const detailHtml = `
+    <div><strong>Correct Option:</strong> ${escapeHtml(q.options[q.correctIndex])}</div>
+    <div style="margin-top: var(--space-xs);">${escapeHtml(q.explanation)}</div>
+    <span class="ja-gloss">${escapeHtml(q.explanationJa)}</span>
+  `;
+  return { earned, max: 1, verdict, detailHtml };
+}
+
+function gradeSingleQuestion(qId) {
+  const q = activeQuizQuestions.find((item) => item.id === qId);
+  if (!q) return;
+  quizGradedResults[qId] = evaluateQuestion(q);
+  renderQuizQuestions();
+  updateQuizSummaryIfVisible();
+}
+
+function gradeAllQuestions() {
+  if (activeQuizQuestions.length === 0) return;
+
+  let totalEarned = 0;
+  let totalMax = 0;
+  activeQuizQuestions.forEach((q) => {
+    const res = evaluateQuestion(q);
+    quizGradedResults[q.id] = res;
+    totalEarned += res.earned;
+    totalMax += res.max;
+  });
+
+  quizHasBeenSubmitted = true;
+  const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+
+  appState.quizAttempts += 1;
+  appState.totalPointsEarned = Number((appState.totalPointsEarned + totalEarned).toFixed(2));
+  appState.lastScorePercent = pct;
+  appState.lastScoreSummaryText = `${totalEarned.toFixed(1).replace(/\.0$/, ``)} / ${totalMax} pts (${activeQuizQuestions.length} Qs)`;
+
+  updateTelemetryDisplay();
+  persistAppState();
+  renderQuizSummaryPanel();
+  renderQuizQuestions();
+  jumpToSection(`quiz-summary-area`);
+}
+
+function updateQuizSummaryIfVisible() {
+  if (quizHasBeenSubmitted) {
+    renderQuizSummaryPanel();
+  }
+}
+
+function renderQuizSummaryPanel() {
+  const area = document.getElementById(`quiz-summary-area`);
+  if (!area) return;
+
+  let totalEarned = 0;
+  let totalMax = 0;
+  let histEarned = 0, histMax = 0;
+  let geoEarned = 0, geoMax = 0;
+  let needsReviewCount = 0;
+
+  activeQuizQuestions.forEach((q) => {
+    const r = quizGradedResults[q.id];
+    if (!r) return;
+    totalEarned += r.earned;
+    totalMax += r.max;
+    if (r.earned < r.max) needsReviewCount++;
+    if (q.category === `history`) {
+      histEarned += r.earned;
+      histMax += r.max;
+    } else {
+      geoEarned += r.earned;
+      geoMax += r.max;
+    }
+  });
+
+  const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+  const histStr = histMax > 0 ? `${Math.round((histEarned / histMax) * 100)}% (${histEarned}/${histMax})` : `N/A`;
+  const geoStr = geoMax > 0 ? `${Math.round((geoEarned / geoMax) * 100)}% (${geoEarned}/${geoMax})` : `N/A`;
+
+  area.style.display = `block`;
+  area.innerHTML = `
+    <div class="score-summary-card">
+      <div class="dossier-bar" style="margin-bottom:0;">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Graded Summary</span>
+          <span class="dossier-meta">Auto-Graded Score &amp; Topic Breakdown · 採点結果サマリー</span>
+        </div>
+        <span class="tabular-num" style="font-size:1.25rem; font-weight:700; color: var(--secondary);">${pct}% (${totalEarned.toFixed(1).replace(/\.0$/, ``)} / ${totalMax} pts)</span>
+      </div>
+
+      <div class="telemetry-strip" style="margin-top:0;">
+        <div class="figure-card figure-card--compact">
+          <span class="label">History Mastery · 歴史</span>
+          <span class="value" style="font-size:1.25rem;">${escapeHtml(histStr)}</span>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <span class="label">Geography Mastery · 地理</span>
+          <span class="value" style="font-size:1.25rem;">${escapeHtml(geoStr)}</span>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <span class="label">Needs Review · 要復習</span>
+          <span class="value" style="font-size:1.25rem;">${needsReviewCount} Questions</span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; justify-content:space-between;">
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+          <button type="button" class="chip-btn ${quizReviewFilter === `all` ? `is-active` : ``}" onclick="setQuizReviewFilter('all')">Show All · 全て表示</button>
+          <button type="button" class="chip-btn ${quizReviewFilter === `incorrect` ? `is-active` : ``}" onclick="setQuizReviewFilter('incorrect')">Needs Review (${needsReviewCount}) · 不正解・部分点のみ</button>
+          <button type="button" class="chip-btn ${quizReviewFilter === `correct` ? `is-active` : ``}" onclick="setQuizReviewFilter('correct')">Full Credit · 満点のみ</button>
+        </div>
+        ${needsReviewCount > 0 ? `
+          <button type="button" class="btn btn-gold btn-sm" onclick="retryIncorrectOnly()">
+            Retry Incorrect Only · 間違えた問題だけ再挑戦
+          </button>
+        ` : ``}
+      </div>
+    </div>
+  `;
+}
+
+function setQuizReviewFilter(filterVal) {
+  quizReviewFilter = filterVal;
+  renderQuizSummaryPanel();
+  renderQuizQuestions();
+}
+
+function retryIncorrectOnly() {
+  const missed = activeQuizQuestions.filter((q) => {
+    const r = quizGradedResults[q.id];
+    return !r || r.earned < r.max;
+  });
+  if (missed.length === 0) return;
+
+  activeQuizQuestions = missed.map((q) => {
+    const clone = JSON.parse(JSON.stringify(q));
+    if (clone.format === `sequence`) {
+      clone.items = shuffleArray(clone.items);
+    }
+    return clone;
+  });
+
+  quizUserResponses = {};
+  quizGradedResults = {};
+  quizReviewFilter = `all`;
+  quizHasBeenSubmitted = false;
+
+  activeQuizQuestions.forEach((q) => {
+    if (q.format === `sequence`) {
+      quizUserResponses[q.id] = { order: q.items.map((it) => it.id) };
+    } else if (q.format === `typing`) {
+      quizUserResponses[q.id] = { text: `` };
+    } else if (q.format === `mc_justify`) {
+      quizUserResponses[q.id] = { choice: null, rationale: `` };
+    } else {
+      quizUserResponses[q.id] = { choice: null };
+    }
+  });
+
+  const sumArea = document.getElementById(`quiz-summary-area`);
+  if (sumArea) sumArea.style.display = `none`;
+  renderQuizQuestions();
+}
+
+/* =========================================================
+   UTILITIES: RESET & EXPORT
+   ========================================================= */
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> Reset Progress`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }, 4000);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> Reset Progress`;
+  if (window.lucide) window.lucide.createIcons();
+
+  appState = {
+    activeTab: appState.activeTab,
+    reviewedModules: {},
+    solvedRiddles: [],
+    currentRiddleIdx: 0,
+    selectedMeijiIdx: 0,
+    selectedAlertLevel: `4`,
+    asiaFilter: `all`,
+    tsunamiDepth: 5000,
+    quizAttempts: 0,
+    totalPointsEarned: 0,
+    lastScorePercent: null,
+    lastScoreSummaryText: `No graded set yet · 未受験`
+  };
+  persistAppState();
+  renderAllStudyViews();
+  updateTelemetryDisplay();
+}
+
+function exportProgressCSV() {
+  const rows = [
+    [`Metric`, `Value`],
+    [`Modules Reviewed`, Object.keys(appState.reviewedModules).filter((k) => appState.reviewedModules[k]).join(`; `) || `None`],
+    [`Riddles Solved`, `${appState.solvedRiddles.length} / ${RIDDLES_DATA.length}`],
+    [`Quiz Sets Completed`, String(appState.quizAttempts)],
+    [`Latest Quiz Score (%)`, appState.lastScorePercent !== null ? String(appState.lastScorePercent) : `N/A`],
+    [`Total Points Earned`, String(appState.totalPointsEarned)]
+  ];
+  const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, `""`)}"`).join(`,`)).join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csv,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `achievement_prep_study_log.csv`
+    });
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || ``)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+window.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
