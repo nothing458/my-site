@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Biology Term 2 Final Exam Prep — Unit 4 &amp; Unit 5 Interactive Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals style) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b6470;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic containers (pre-mixed tokens to avoid inline hex/rgb in body) */
+      --positive: #2e7d4f;
+      --positive-container: #e4f2ea;
+      --positive-band: rgba(46, 125, 79, 0.12);
+      --warning: #b86e00;
+      --warning-container: #fdf3e1;
+      --warning-text: #7a4800;
+      --error-container: #fae9e8;
+      --focus: #0f7c8a;
+      --focus-shadow: 0 0 0 3px rgba(15, 124, 138, 0.25);
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgba(27, 43, 51, 0.05), 0 6px 16px rgba(27, 43, 51, 0.05);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      background-color: var(--surface-container-low);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .lede {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Header block */
+    .hero-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .anchor-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    .anchor-link:hover {
+      background: var(--surface-container);
+      text-decoration-thickness: 2.5px;
+    }
+
+    /* Status cards & Chips (Vitals treatments) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+    .kpi-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill[data-status="ok"] { background: var(--tertiary); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons & Controls */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-neutral:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Quiz Toolbar */
+    .quiz-toolbar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .select-input:focus-visible {
+      border-color: var(--primary);
+      box-shadow: var(--focus-shadow);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Question Navigator Map */
+    .q-map-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .q-map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .q-map-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .q-pill {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .q-pill[data-active="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-pill[data-grade="correct"] {
+      background: var(--positive-container);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .q-pill[data-grade="partial"] {
+      background: var(--warning-container);
+      color: var(--warning-text);
+      border-color: var(--warning);
+    }
+    .q-pill[data-grade="wrong"] {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .q-pill[data-draft="true"]:not([data-grade="correct"]):not([data-grade="partial"]):not([data-grade="wrong"]) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Question Cards */
+    .quiz-stage {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .question-card[data-grade="correct"] { border-left-color: var(--tertiary); }
+    .question-card[data-grade="partial"] { border-left-color: var(--warning); }
+    .question-card[data-grade="wrong"] { border-left-color: var(--error); }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-number-label {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scenario-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .scenario-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+    }
+    .scenario-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .chart-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .svg-responsive {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .q-prompt {
+      font-size: 1.09375rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-instruction {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    /* Answer Options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-md);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .option-btn[data-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn[data-state="correct-selected"],
+    .option-btn[data-state="correct-missed"] {
+      background: var(--positive-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .option-btn[data-state="wrong-selected"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-top: 1px;
+    }
+    .option-btn[data-selected="true"] .option-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn[data-state="correct-selected"] .option-key,
+    .option-btn[data-state="correct-missed"] .option-key {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn[data-state="wrong-selected"] .option-key {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .option-text {
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+    .option-status-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    /* Short Answer Input */
+    .short-answer-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sa-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .sa-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .sa-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .sa-textarea {
+      width: 100%;
+      min-height: 132px;
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .sa-textarea:focus-visible {
+      border-color: var(--primary);
+      box-shadow: var(--focus-shadow);
+    }
+    .sa-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Card Action Row & Navigation */
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .q-actions-left,
+    .q-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-notice {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--error);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--error-container);
+      border-radius: var(--rounded);
+    }
+
+    /* Feedback & Step-by-Step Explanation */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .feedback-panel[data-grade="correct"] {
+      border-left-color: var(--tertiary);
+      background: var(--positive-container);
+    }
+    .feedback-panel[data-grade="partial"] {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .feedback-panel[data-grade="wrong"] {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .rubric-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .rubric-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .rubric-badge[data-hit="true"] {
+      background: var(--positive-container);
+      color: var(--secondary);
+    }
+    .rubric-badge[data-hit="false"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .explanation-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explanation-steps {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .explanation-steps li {
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Study Notes & Pathway Reference Section */
+    .study-section {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .unit-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .unit-header {
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Pathway Stepper */
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stepper-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stepper-tab:hover {
+      background: var(--surface-container);
+    }
+    .stepper-tab[data-active="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pathway-chain {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .pathway-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .pathway-step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+    }
+    .pathway-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .pathway-step-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .notes-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .note-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .note-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+    .note-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .note-list li {
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .study-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1.5px solid var(--outline);
+    }
+    .study-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .study-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .footer-source-note {
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container query example on question-card wrapper */
+    .quiz-container-wrap {
+      container-type: inline-size;
+    }
+    @container (max-width: 520px) {
+      .q-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .q-actions-left, .q-actions-right {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .q-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-header,
+      .quiz-toolbar,
+      .question-card,
+      .unit-panel {
+        padding: var(--space-md);
+      }
+      .quiz-toolbar {
+        align-items: stretch;
+      }
+      .filter-group,
+      .action-group {
+        width: 100%;
+      }
+      .field-stack {
+        flex: 1 1 100%;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HEADER -->
+      <header class="hero-header">
+        <div>
+          <div class="kicker">Year 4 Biology · Term 2 Final Exam Preparation</div>
+          <h1 class="title">Unit 4 &amp; Unit 5 Exam Studio and Pathway Reference</h1>
+          <p class="lede">
+            Master A-Type evidence recognition and B-Type cause-and-effect explanations across Homeostasis, Nervous &amp; Endocrine Regulation, Coagulation, Innate Defence, and Acquired Immunity.
+          </p>
+        </div>
+        <nav class="anchor-nav" aria-label="Page sections">
+          <a class="anchor-link" href="#quiz-engine">Interactive Quiz Engine (22 Questions)</a>
+          <a class="anchor-link" href="#unit4-notes">Unit 4 Study Notes &amp; Feedback Explorer</a>
+          <a class="anchor-link" href="#unit5-notes">Unit 5 Study Notes &amp; Defence Sequence</a>
+          <a class="anchor-link" href="#command-terms">B-Type Command Terms Guide</a>
+        </nav>
+      </header>
+
+      <!-- LIVE SCORE & PROGRESS SUMMARY -->
+      <section aria-label="Live exam readiness summary">
+        <div class="kpi-grid">
+          <div class="status-card" id="kpi-card-score" data-status="info">
+            <span class="kpi-label">Total Quiz Score</span>
+            <span class="kpi-value" id="kpi-score-val">0.0 / 22 pts</span>
+            <span class="kpi-caption" id="kpi-score-cap">0% accuracy · Ready to start</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="kpi-score-bar"></div>
+            </div>
+          </div>
+
+          <div class="status-card" id="kpi-card-progress" data-status="info">
+            <span class="kpi-label">Questions Graded</span>
+            <span class="kpi-value" id="kpi-graded-val">0 / 22</span>
+            <span class="kpi-caption" id="kpi-graded-cap">0 multiple-choice · 0 multi · 0 written</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="kpi-graded-bar"></div>
+            </div>
+          </div>
+
+          <div class="status-card" id="kpi-card-u4" data-status="info">
+            <span class="kpi-label">Unit 4 · Homeostasis</span>
+            <span class="kpi-value" id="kpi-u4-val">0.0 / 11 pts</span>
+            <span class="kpi-caption" id="kpi-u4-cap">Nervous, endocrine, glucose &amp; thermoregulation</span>
+          </div>
+
+          <div class="status-card" id="kpi-card-u5" data-status="info">
+            <span class="kpi-label">Unit 5 · Immunity &amp; Clotting</span>
+            <span class="kpi-value" id="kpi-u5-val">0.0 / 11 pts</span>
+            <span class="kpi-caption" id="kpi-u5-cap">Coagulation, innate, B/T memory &amp; medicine</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE QUIZ ENGINE -->
+      <section id="quiz-engine" class="study-section" aria-label="Interactive Quiz Engine">
+        <div class="quiz-toolbar">
+          <div class="filter-group">
+            <div class="field-stack">
+              <label class="field-label" for="filter-unit">Topic Scope</label>
+              <select class="select-input" id="filter-unit" onchange="applyFilters()">
+                <option value="all">All Units (22 Questions)</option>
+                <option value="unit4">Unit 4: Homeostasis &amp; Systems (11)</option>
+                <option value="unit5">Unit 5: Coagulation &amp; Immunity (11)</option>
+              </select>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="filter-type">Question Format</label>
+              <select class="select-input" id="filter-type" onchange="applyFilters()">
+                <option value="all">All Formats</option>
+                <option value="mc">Multiple Choice (Single)</option>
+                <option value="multi">Multi-Select (Check All)</option>
+                <option value="short">Short Answer (B-Type)</option>
+              </select>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="view-mode">Display Mode</label>
+              <select class="select-input" id="view-mode" onchange="changeViewMode(this.value)">
+                <option value="single">One Question at a Time</option>
+                <option value="all">All Filtered Questions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <button type="button" class="btn btn-secondary" onclick="shuffleQuiz()">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+              Shuffle Questions &amp; Options
+            </button>
+            <button type="button" class="btn btn-primary" onclick="gradeAllVisible()">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Grade All Answered
+            </button>
+            <button type="button" class="btn btn-danger" id="reset-quiz-btn" onclick="resetQuiz(this)">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Map -->
+        <div class="q-map-panel">
+          <div class="q-map-header">
+            <span class="field-label" id="q-map-summary">Question Navigator</span>
+            <div class="q-map-legend">
+              <span class="chip" data-status="info">Active</span>
+              <span class="chip">Correct</span>
+              <span class="chip" data-status="warn">Partial</span>
+              <span class="chip" data-status="alert">Incorrect</span>
+            </div>
+          </div>
+          <div class="q-map-grid" id="q-map-grid" role="navigation" aria-label="Question number selector"></div>
+        </div>
+
+        <!-- Active Quiz Stage -->
+        <div class="quiz-container-wrap">
+          <div class="quiz-stage" id="quiz-stage" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- STUDY NOTES & REFERENCE SECTION -->
+      <section class="study-section" aria-label="Exam Study Notes and Pathway Reference">
+
+        <!-- UNIT 4 STUDY NOTES -->
+        <article id="unit4-notes" class="unit-panel">
+          <div class="unit-header">
+            <div>
+              <div class="kicker">Unit 4 Reference · Scope Sections 4.1–4.8</div>
+              <h2 class="section-title">Homeostasis, Nervous &amp; Endocrine Regulation</h2>
+              <p class="lede">Homeostasis maintains optimal internal conditions (glucose, temperature, water) so enzymes work efficiently and cells function properly.</p>
+            </div>
+            <span class="chip" data-status="info">Negative Feedback Core</span>
+          </div>
+
+          <!-- Interactive Homeostatic Pathway Explorer -->
+          <div>
+            <div class="kicker">Interactive Pathway Explorer — Select a Regulatory Scenario</div>
+            <div class="stepper-controls" role="tablist" aria-label="Unit 4 regulatory pathways">
+              <button type="button" class="stepper-tab" id="u4-tab-high-glucose" data-active="true" onclick="selectU4Pathway('high-glucose')">High Blood Glucose (After Meal)</button>
+              <button type="button" class="stepper-tab" id="u4-tab-low-glucose" data-active="false" onclick="selectU4Pathway('low-glucose')">Low Blood Glucose (Fasting)</button>
+              <button type="button" class="stepper-tab" id="u4-tab-heat" data-active="false" onclick="selectU4Pathway('heat')">Body Temperature Too High</button>
+              <button type="button" class="stepper-tab" id="u4-tab-cold" data-active="false" onclick="selectU4Pathway('cold')">Body Temperature Too Low</button>
+            </div>
+            <div class="pathway-chain" id="u4-pathway-chain" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <!-- Nervous vs Endocrine Comparison Table + Blood Glucose SVG -->
+          <div class="notes-two-col">
+            <div class="note-card">
+              <h3>Nervous vs. Endocrine Signalling</h3>
+              <div class="table-scroll">
+                <table class="study-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Nervous System</th>
+                      <th>Endocrine System</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Signal type</strong></td>
+                      <td>Electrical impulses along neurons + neurotransmitters at synapses</td>
+                      <td>Chemical messengers (hormones) secreted by glands into bloodstream</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Speed</strong></td>
+                      <td>Very fast, direct to target organs</td>
+                      <td>Slower onset (travels via blood circulation)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Duration</strong></td>
+                      <td>Short-lived, rapid adjustment</td>
+                      <td>Longer-lasting physiological effects</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Specificity</strong></td>
+                      <td>Direct anatomical neuron connections</td>
+                      <td>Only target cells with the matching receptor respond</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Divisions &amp; Coordination</strong></td>
+                      <td>CNS (brain, spinal cord) + PNS (sensory/motor; somatic vs autonomic: sympathetic = stress/activity, parasympathetic = rest/recovery)</td>
+                      <td>Hypothalamus links nervous &amp; endocrine control (Hypothalamus &rarr; Pituitary &rarr; Endocrine gland &rarr; Target tissue + negative feedback)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="note-card">
+              <h3>Blood Glucose &amp; Diabetes Reference Curve</h3>
+              <p class="scenario-text">Compare how blood glucose responds after a standard glucose intake in a healthy individual versus Type 1 and Type 2 diabetes.</p>
+              <div class="chart-frame" id="ref-glucose-chart-wrap">
+                <div class="chart-caption">Blood Glucose Concentration After Oral Glucose Load</div>
+                <div id="ref-glucose-svg-slot"></div>
+              </div>
+              <ul class="note-list">
+                <li><strong>Type 1 Diabetes:</strong> Too little or no insulin produced by the pancreas (low blood insulin + high blood glucose).</li>
+                <li><strong>Type 2 Diabetes:</strong> Pancreas secretes insulin, but target cells respond poorly (insulin resistance &rarr; poor glucose uptake &amp; glycogen storage).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- UNIT 5 STUDY NOTES -->
+        <article id="unit5-notes" class="unit-panel">
+          <div class="unit-header">
+            <div>
+              <div class="kicker">Unit 5 Reference · Scope Sections 5.1–5.8</div>
+              <h2 class="section-title">Coagulation, Biological Defence &amp; Acquired Immunity</h2>
+              <p class="lede">Follow the connected story: vessel damage triggers coagulation and rapid innate defence, which primes slower, antigen-specific acquired immunity and long-term memory.</p>
+            </div>
+            <span class="chip">Connected 5-Stage Sequence</span>
+          </div>
+
+          <!-- Interactive Unit 5 Connected Sequence -->
+          <div>
+            <div class="kicker">Connected Defence Sequence — Click Each Stage to Trace the Mechanism</div>
+            <div class="stepper-controls" role="tablist" aria-label="Unit 5 connected defence sequence">
+              <button type="button" class="stepper-tab" id="u5-tab-stage1" data-active="true" onclick="selectU5Stage('stage1')">1. Coagulation Cascade</button>
+              <button type="button" class="stepper-tab" id="u5-tab-stage2" data-active="false" onclick="selectU5Stage('stage2')">2. Barriers &amp; Inflammation</button>
+              <button type="button" class="stepper-tab" id="u5-tab-stage3" data-active="false" onclick="selectU5Stage('stage3')">3. Antigen Presentation</button>
+              <button type="button" class="stepper-tab" id="u5-tab-stage4" data-active="false" onclick="selectU5Stage('stage4')">4. B Cells &amp; T Cells</button>
+              <button type="button" class="stepper-tab" id="u5-tab-stage5" data-active="false" onclick="selectU5Stage('stage5')">5. Memory, Disorders &amp; Vaccines</button>
+            </div>
+            <div class="pathway-chain" id="u5-pathway-chain" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <!-- Innate vs Acquired & Antibody Graph -->
+          <div class="notes-two-col">
+            <div class="note-card">
+              <h3>Innate vs. Acquired &amp; Active vs. Passive Immunity</h3>
+              <div class="table-scroll">
+                <table class="study-table">
+                  <thead>
+                    <tr>
+                      <th>Comparison</th>
+                      <th>Innate Immunity</th>
+                      <th>Acquired Immunity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Recognition</strong></td>
+                      <td>Common danger signals (barriers, phagocytes, NK cells)</td>
+                      <td>Highly specific antigens via matching B &amp; T cell receptors</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Speed</strong></td>
+                      <td>Immediate (minutes to hours); present from birth</td>
+                      <td>Slower on first exposure (days for clonal selection &amp; multiplication)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Memory</strong></td>
+                      <td>No immune memory</td>
+                      <td>Forms memory B &amp; T cells for faster, stronger secondary response</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Active vs. Passive</strong></td>
+                      <td colspan="2"><strong>Active (infection / vaccine / mRNA):</strong> body produces own antibodies &amp; memory (slower start, long-lasting). <strong>Passive (antiserum / antibody medicine):</strong> ready-made antibodies given (immediate protection, short-lived, no memory).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Immune Disorders</strong></td>
+                      <td colspan="2"><strong>Autoimmune:</strong> attacks body&rsquo;s own tissues. <strong>Allergy:</strong> excessive response to harmless foreign substance. <strong>Immunodeficiency:</strong> response too weak or incomplete.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="note-card">
+              <h3>Primary vs. Secondary Antibody Response</h3>
+              <p class="scenario-text">Second exposure to Antigen A triggers memory B cells to produce a shorter lag, faster rise, and higher antibody peak, while first exposure to Antigen B still follows a slow primary curve.</p>
+              <div class="chart-frame" id="ref-antibody-chart-wrap">
+                <div class="chart-caption">Serum Antibody Concentration Over Time (Antigen A vs. Antigen B)</div>
+                <div id="ref-antibody-svg-slot"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMMAND TERMS & EXTENDED RESPONSE GUIDE -->
+        <article id="command-terms" class="unit-panel">
+          <div class="unit-header">
+            <div>
+              <div class="kicker">Exam Technique · B-Type Extended Responses</div>
+              <h2 class="section-title">Command Terms &amp; Cause-and-Effect Chain</h2>
+              <p class="lede">Structure longer answers as: <strong>Event / Change &rarr; Detection / Control &rarr; Cells or Molecules Involved &rarr; Response &rarr; Effect on the Body</strong>.</p>
+            </div>
+            <span class="chip" data-status="info">Use Evidence Directly</span>
+          </div>
+          <div class="table-scroll">
+            <table class="study-table">
+              <thead>
+                <tr>
+                  <th>Command Term</th>
+                  <th>What Your Answer Must Do</th>
+                  <th>Exam Tip</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Identify / Name / State</strong></td>
+                  <td>Give the specific biological term, structure, cell, molecule, or concise fact.</td>
+                  <td>No extended explanation needed; be exact.</td>
+                </tr>
+                <tr>
+                  <td><strong>Describe</strong></td>
+                  <td>Give the relevant characteristics, pattern, or sequence of events.</td>
+                  <td>For graphs, state the trend and cite values first.</td>
+                </tr>
+                <tr>
+                  <td><strong>Explain</strong></td>
+                  <td>Say how or why something happens by linking cause to effect.</td>
+                  <td>Connect receptor/signal &rarr; effector &rarr; physiological result.</td>
+                </tr>
+                <tr>
+                  <td><strong>Compare / Distinguish</strong></td>
+                  <td>Show relevant similarities and/or differences between both sides.</td>
+                  <td>Always make an explicit statement about <em>both</em> items.</td>
+                </tr>
+                <tr>
+                  <td><strong>Predict</strong></td>
+                  <td>Use the scenario and mechanism to state what is likely to happen next.</td>
+                  <td>Trace what breaks when one step is missing or overactive.</td>
+                </tr>
+                <tr>
+                  <td><strong>Justify / Evaluate</strong></td>
+                  <td>Give reasons using specific evidence from the case, graph, or diagram.</td>
+                  <td>Cite numbers or observed symptoms rather than a memorised list.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+
+      <footer class="footer-source-note">
+        Content grounded in Year 4 Biology Unit 4 &amp; Unit 5 Scope and Sequence, Homeostasis &amp; Systems Study Guide, Coagulation, Biological Defence and Immunity Study Guide, Endocrine System, Blood &amp; Coagulation, Nervous System, and Immune Response unit materials.
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // SVG GENERATORS (Charts & Pathway Diagrams using CSS design tokens)
+    // =========================================================================
+
+    function buildGlucoseChartSVG(variant) {
+      // variant: 'reference' or 'quiz-diabetes'
+      const xLabels = ['0', '30', '60', '90', '120', '180'];
+      const mapX = function(min) { return 64 + (min / 180) * 460; };
+      const mapY = function(val) { return 188 - ((val - 2) / 14) * 150; };
+
+      const healthyPts = [
+        [0, 4.8], [30, 7.2], [60, 6.4], [90, 5.4], [120, 4.9], [180, 4.7]
+      ].map(function(p) { return mapX(p[0]).toFixed(1) + ',' + mapY(p[1]).toFixed(1); }).join(' ');
+
+      const t2Pts = [
+        [0, 7.6], [30, 12.2], [60, 14.1], [90, 13.4], [120, 12.1], [180, 10.4]
+      ].map(function(p) { return mapX(p[0]).toFixed(1) + ',' + mapY(p[1]).toFixed(1); }).join(' ');
+
+      const t1Pts = [
+        [0, 8.2], [30, 13.1], [60, 15.0], [90, 14.8], [120, 14.2], [180, 13.3]
+      ].map(function(p) { return mapX(p[0]).toFixed(1) + ',' + mapY(p[1]).toFixed(1); }).join(' ');
+
+      const normalTopY = mapY(6.0).toFixed(1);
+      const normalBottomY = mapY(4.0).toFixed(1);
+      const bandHeight = (parseFloat(normalBottomY) - parseFloat(normalTopY)).toFixed(1);
+
+      const labelH = variant === 'quiz-diabetes' ? 'Healthy Control' : 'Healthy (Normal Insulin)';
+      const labelT2 = variant === 'quiz-diabetes' ? 'Patient B (Blood Insulin: High)' : 'Type 2 (Poor Target Response)';
+      const labelT1 = variant === 'quiz-diabetes' ? 'Patient A (Blood Insulin: Near Zero)' : 'Type 1 (Little / No Insulin)';
+
+      let gridLines = '';
+      [4, 6, 8, 10, 12, 14, 16].forEach(function(v) {
+        const y = mapY(v).toFixed(1);
+        gridLines += `<line x1="64" y1="${y}" x2="524" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" />`;
+        gridLines += `<text x="54" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${v}</text>`;
+      });
+
+      let xTicks = '';
+      xLabels.forEach(function(lbl) {
+        const m = parseInt(lbl, 10);
+        const x = mapX(m).toFixed(1);
+        xTicks += `<text x="${x}" y="208" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${lbl}</text>`;
+      });
+
+      return `
+        <svg class="svg-responsive" viewBox="0 0 680 232" role="img" aria-label="Blood glucose concentration over 180 minutes comparing healthy control, Patient A, and Patient B">
+          <rect x="64" y="${normalTopY}" width="460" height="${bandHeight}" fill="var(--tertiary)" fill-opacity="0.14" />
+          <text x="70" y="${(parseFloat(normalTopY) + 13).toFixed(1)}" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="700">Normal range (4.0–6.0 mmol/L)</text>
+          ${gridLines}
+          <line x1="64" y1="30" x2="64" y2="188" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="64" y1="188" x2="524" y2="188" stroke="var(--outline)" stroke-width="1.5" />
+          ${xTicks}
+          <text x="294" y="226" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">Time after glucose drink (minutes)</text>
+          <text x="18" y="110" text-anchor="middle" transform="rotate(-90 18 110)" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">Blood Glucose (mmol/L)</text>
+
+          <polyline fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${t1Pts}" />
+          <polyline fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" points="${t2Pts}" />
+          <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${healthyPts}" />
+
+          <circle cx="${mapX(180).toFixed(1)}" cy="${mapY(13.3).toFixed(1)}" r="4" fill="var(--error)" />
+          <circle cx="${mapX(180).toFixed(1)}" cy="${mapY(10.4).toFixed(1)}" r="4" fill="var(--data-3)" />
+          <circle cx="${mapX(180).toFixed(1)}" cy="${mapY(4.7).toFixed(1)}" r="4" fill="var(--data-1)" />
+
+          <text x="532" y="${(mapY(13.3) + 4).toFixed(1)}" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="700">${labelT1}</text>
+          <text x="532" y="${(mapY(10.4) + 4).toFixed(1)}" fill="var(--warning-text)" font-family="var(--font-label)" font-size="11" font-weight="700">${labelT2}</text>
+          <text x="532" y="${(mapY(4.7) + 4).toFixed(1)}" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">${labelH}</text>
+        </svg>
+      `;
+    }
+
+    function buildAntibodyChartSVG() {
+      const mapX = function(day) { return 64 + (day / 49) * 510; };
+      const mapY = function(val) { return 188 - (val / 100) * 150; };
+
+      const antA = [
+        [0, 2], [4, 2], [7, 8], [10, 24], [14, 34], [21, 18], [28, 12], [30, 32], [33, 76], [36, 94], [42, 86], [49, 74]
+      ].map(function(p) { return mapX(p[0]).toFixed(1) + ',' + mapY(p[1]).toFixed(1); }).join(' ');
+
+      const antB = [
+        [28, 2], [32, 2], [35, 9], [38, 22], [42, 32], [49, 19]
+      ].map(function(p) { return mapX(p[0]).toFixed(1) + ',' + mapY(p[1]).toFixed(1); }).join(' ');
+
+      let gridLines = '';
+      [25, 50, 75, 100].forEach(function(v) {
+        const y = mapY(v).toFixed(1);
+        gridLines += `<line x1="64" y1="${y}" x2="574" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" />`;
+        gridLines += `<text x="54" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${v}</text>`;
+      });
+
+      let xTicks = '';
+      [0, 7, 14, 21, 28, 35, 42, 49].forEach(function(d) {
+        const x = mapX(d).toFixed(1);
+        xTicks += `<text x="${x}" y="208" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${d}</text>`;
+      });
+
+      const d0x = mapX(0).toFixed(1);
+      const d28x = mapX(28).toFixed(1);
+
+      return `
+        <svg class="svg-responsive" viewBox="0 0 680 236" role="img" aria-label="Primary and secondary antibody response graph for Antigen A and first exposure to Antigen B">
+          ${gridLines}
+          <line x1="${d28x}" y1="30" x2="${d28x}" y2="188" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 4" />
+          <line x1="64" y1="30" x2="64" y2="188" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="64" y1="188" x2="574" y2="188" stroke="var(--outline)" stroke-width="1.5" />
+          ${xTicks}
+
+          <text x="319" y="228" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">Days after first exposure</text>
+          <text x="18" y="110" text-anchor="middle" transform="rotate(-90 18 110)" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">Antibody Level (arb. units)</text>
+
+          <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${antA}" />
+          <polyline fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" points="${antB}" />
+
+          <circle cx="${mapX(14).toFixed(1)}" cy="${mapY(34).toFixed(1)}" r="4" fill="var(--data-1)" />
+          <circle cx="${mapX(36).toFixed(1)}" cy="${mapY(94).toFixed(1)}" r="4.5" fill="var(--data-1)" />
+          <circle cx="${mapX(42).toFixed(1)}" cy="${mapY(32).toFixed(1)}" r="4" fill="var(--data-3)" />
+
+          <text x="${(parseFloat(d0x) + 6).toFixed(1)}" y="24" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Day 0: Exposure to Antigen A</text>
+          <text x="${(parseFloat(d28x) + 6).toFixed(1)}" y="24" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10.5" font-weight="700">Day 28: Antigen A + Antigen B</text>
+
+          <text x="${mapX(14).toFixed(1)}" y="${(mapY(34) - 10).toFixed(1)}" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">Primary A</text>
+          <text x="${mapX(36).toFixed(1)}" y="${(mapY(94) - 10).toFixed(1)}" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">Secondary A (Memory)</text>
+          <text x="582" y="${(mapY(19) + 4).toFixed(1)}" fill="var(--warning-text)" font-family="var(--font-label)" font-size="11" font-weight="700">Primary B</text>
+          <text x="582" y="${(mapY(74) + 4).toFixed(1)}" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">Anti-A Ig</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // QUESTION BANK (22 Exam-Aligned Questions across Unit 4 & Unit 5)
+    // =========================================================================
+
+    const QUESTION_BANK = [
+      // --- UNIT 4 (11 Questions) ---
+      {
+        id: `q1`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.1 Negative Feedback`,
+        type: `mc`,
+        commandTerm: `Identify`,
+        scenarioTitle: `Homeostasis Mechanism`,
+        scenario: `During a laboratory experiment, an internal variable drifts above its normal set point. A receptor detects this change and sends a signal to a control centre, which activates an effector to lower the variable back toward normal.`,
+        prompt: `Why does the effector response gradually decrease once the internal variable moves back into its normal range?`,
+        options: [
+          { id: `a`, text: `Negative feedback detects that the variable is returning to the set point, reducing the stimulus driving the control centre.` },
+          { id: `b`, text: `Effector cells permanently lose their receptors after responding once and must regenerate.` },
+          { id: `c`, text: `Positive feedback amplifies the response until the variable drops far below the normal range.` },
+          { id: `d`, text: `The nervous system shuts down all endocrine glands permanently after every correction.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Detection: Receptors monitor the internal condition and signal the control centre whenever it deviates from the set point.`,
+          `2. Opposition: The effector produces a response that opposes the original change (lowering the elevated variable).`,
+          `3. Self-limiting loop: Once the variable returns toward the normal range, the deviation disappears, so negative feedback reduces the signal to the effector and prevents overshooting.`
+        ]
+      },
+      {
+        id: `q2`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.2 Nervous System Divisions`,
+        type: `mc`,
+        commandTerm: `Identify`,
+        scenarioTitle: `Autonomic Response Scenario`,
+        scenario: `A student suddenly hears a loud fire alarm during an exam. Their heart rate and breathing rate increase immediately without conscious effort. Ten minutes later, after learning it was a false alarm, they sit calmly and their heart rate slows while digestion resumes.`,
+        prompt: `Which sequence correctly identifies the nervous system divisions responsible for the initial surge and the later recovery?`,
+        options: [
+          { id: `a`, text: `Sympathetic autonomic division during the alarm, followed by parasympathetic autonomic division during recovery.` },
+          { id: `b`, text: `Somatic nervous system during the alarm, followed by sympathetic autonomic division during recovery.` },
+          { id: `c`, text: `Parasympathetic autonomic division during the alarm, followed by somatic nervous system during recovery.` },
+          { id: `d`, text: `Sensory peripheral nerves during the alarm, followed by central spinal reflexes during recovery.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Involuntary control: Heart rate, breathing, and digestion are controlled involuntarily by the autonomic nervous system (not the voluntary somatic system).`,
+          `2. Stress/Activity: The sympathetic division prepares the body for sudden stress or activity (raising heart and breathing rates).`,
+          `3. Rest/Recovery: The parasympathetic division dominates during calm rest and recovery, slowing heart rate and promoting digestion.`
+        ]
+      },
+      {
+        id: `q3`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.3 Nervous vs. Endocrine`,
+        type: `multi`,
+        commandTerm: `Compare`,
+        scenarioTitle: `Internal Signalling Systems`,
+        scenario: `The nervous system and endocrine system both coordinate internal regulation, often linked through the hypothalamus.`,
+        prompt: `Select ALL statements that accurately compare nervous and endocrine signalling.`,
+        options: [
+          { id: `a`, text: `Nervous signals travel rapidly as electrical impulses along neurons and act directly on specific target organs.` },
+          { id: `b`, text: `Hormones are secreted into the bloodstream, act more slowly, and typically produce longer-lasting effects than nerve impulses.` },
+          { id: `c`, text: `Even though many hormones circulate throughout the blood, target cells only respond to hormones that match their specific receptors.` },
+          { id: `d`, text: `Endocrine hormones travel strictly inside nerve axons rather than entering blood plasma.` },
+          { id: `e`, text: `Nervous system effects always last for several days, whereas endocrine hormone responses end in milliseconds.` }
+        ],
+        correct: [`a`, `b`, `c`],
+        explanationSteps: [
+          `1. Speed & Route: Nervous signalling uses rapid electrical impulses along neurons (and neurotransmitters across synapses) directly to targets.`,
+          `2. Hormonal Transport: Endocrine glands secrete hormones into blood plasma; they travel widely, act more slowly, and last longer.`,
+          `3. Specificity: Only cells carrying the complementary receptor respond to a given hormone. Hormones do not travel inside axons.`
+        ]
+      },
+      {
+        id: `q4`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.4 Endocrine Pathways`,
+        type: `mc`,
+        commandTerm: `Predict`,
+        scenarioTitle: `Endocrine Feedback Loop`,
+        scenario: `In a hormone pathway: Hypothalamus releases Hormone X -> Pituitary releases Hormone Y -> Thyroid-like Gland Z releases Hormone Z -> Target body cells increase metabolic activity -> High Hormone Z feeds back negatively to inhibit the hypothalamus and pituitary.`,
+        prompt: `Suppose a genetic mutation damages the Hormone Z receptors on target body cells so they can no longer respond, even though Gland Z is completely healthy. What is the most likely outcome?`,
+        options: [
+          { id: `a`, text: `Hormone Z is present in the blood, but target cells fail to increase metabolic activity.` },
+          { id: `b`, text: `Target body cells will double their metabolic activity because Hormone Z builds up outside the cells.` },
+          { id: `c`, text: `Hormone X and Hormone Y immediately drop to zero because Gland Z stops receiving blood.` },
+          { id: `d`, text: `The nervous system converts neurotransmitters into Hormone Z inside the liver.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Receptor Requirement: A hormone can circulate widely in the blood, yet fail to trigger a physiological effect if target cells lack functional receptors.`,
+          `2. Pathway Check: Since Gland Z is healthy, it still secretes Hormone Z, so blood levels remain present—but target cells cannot detect it and metabolic activity fails to rise.`
+        ]
+      },
+      {
+        id: `q5`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.6 Blood Glucose Data`,
+        type: `mc`,
+        commandTerm: `Justify`,
+        chart: `glucose-quiz`,
+        scenarioTitle: `Clinical Evidence — Glucose Tolerance Test`,
+        scenario: `Three individuals drank an identical glucose solution at 0 minutes. Blood glucose was tracked for 180 minutes (shown below), and blood insulin was measured at 60 minutes: Healthy Control = normal insulin rise; Patient A = insulin near zero; Patient B = elevated insulin.`,
+        prompt: `Which conclusion is best supported by the graph and insulin measurements?`,
+        options: [
+          { id: `a`, text: `Patient A has Type 1 diabetes (too little insulin produced), whereas Patient B has Type 2 diabetes (insulin is present, but target cells respond poorly).` },
+          { id: `b`, text: `Patient A has Type 2 diabetes because their glucose stays highest, whereas Patient B has Type 1 diabetes.` },
+          { id: `c`, text: `Both Patient A and Patient B lack glucagon, preventing their livers from breaking down glycogen.` },
+          { id: `d`, text: `Patient B shows normal negative feedback because their glucose drops back into the 4.0–6.0 mmol/L range by 120 minutes.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Describe the data: Both Patient A (15.0 mmol/L peak, 13.3 at 180 min) and Patient B (14.1 mmol/L peak, 10.4 at 180 min) fail to return to the 4.0–6.0 mmol/L normal band.`,
+          `2. Match insulin evidence: Patient A has near-zero insulin -> pancreas fails to produce enough insulin -> Type 1 diabetes.`,
+          `3. Distinguish Patient B: Patient B has high insulin yet glucose stays elevated -> target liver and body cells respond poorly to insulin (reduced uptake/storage) -> Type 2 diabetes.`
+        ]
+      },
+      {
+        id: `q6`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.5 Blood Glucose Regulation`,
+        type: `multi`,
+        commandTerm: `Explain`,
+        scenarioTitle: `Post-Meal Homeostasis`,
+        scenario: `Twenty minutes after eating a lunch high in carbohydrates, a healthy person's blood glucose rises above the normal set point.`,
+        prompt: `Select ALL biological events that occur to restore normal blood glucose concentration.`,
+        options: [
+          { id: `a`, text: `The pancreas detects elevated blood glucose and secretes insulin into the bloodstream.` },
+          { id: `b`, text: `Liver and body cells increase glucose uptake from the blood.` },
+          { id: `c`, text: `Liver cells convert excess glucose into glycogen for storage.` },
+          { id: `d`, text: `The pancreas secretes glucagon to stimulate rapid glycogen breakdown in the liver.` },
+          { id: `e`, text: `Insulin secretion continues at maximum speed indefinitely even after blood glucose falls below normal.` }
+        ],
+        correct: [`a`, `b`, `c`],
+        explanationSteps: [
+          `1. Sensor & Signal: Rising blood glucose stimulates the pancreas to release insulin into the blood.`,
+          `2. Effectors: Insulin binds receptors on liver and body cells, increasing glucose uptake and promoting glycogen storage.`,
+          `3. Why distractors fail: Glucagon acts when blood glucose is TOO LOW (stimulating glycogen breakdown), and negative feedback reduces insulin release once glucose normalizes.`
+        ]
+      },
+      {
+        id: `q7`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.7 Thermoregulation`,
+        type: `mc`,
+        commandTerm: `Explain`,
+        scenarioTitle: `Cold Environment Exposure`,
+        scenario: `A hiker steps outside in freezing wind without a heavy coat. Within minutes, their skin looks pale and they begin shivering.`,
+        prompt: `How do these two responses help maintain core body temperature?`,
+        options: [
+          { id: `a`, text: `Skin blood vessels constrict to reduce heat loss at the body surface, while shivering skeletal muscles generate heat through rapid contractions.` },
+          { id: `b`, text: `Skin blood vessels dilate to pull cold air away from the skin, while sweat glands release warm sweat.` },
+          { id: `c`, text: `Skin blood vessels constrict to absorb heat from the cold air, while shivering pushes blood out of the core.` },
+          { id: `d`, text: `Shivering reduces metabolic rate to save energy, while vasodilation traps heat inside the epidermis.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Detection: Thermoreceptors and the hypothalamus detect falling temperature.`,
+          `2. Heat conservation: Autonomic nerves cause skin blood vessels to constrict (vasoconstriction), reducing warm blood flow near the cool surface and minimizing heat loss.`,
+          `3. Heat generation: Motor signals trigger rapid, involuntary skeletal muscle contractions (shivering), releasing metabolic heat to warm the core.`
+        ]
+      },
+      {
+        id: `q8`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.8 Systems Working Together`,
+        type: `multi`,
+        commandTerm: `Apply`,
+        scenarioTitle: `Integrated Exercise Physiology`,
+        scenario: `A basketball player sprints continuously for 25 minutes in a warm indoor gym without eating beforehand.`,
+        prompt: `Select ALL physiological responses that actively coordinate together during this scenario.`,
+        options: [
+          { id: `a`, text: `The hypothalamus triggers skin vasodilation and sweating so evaporation removes excess metabolic heat.` },
+          { id: `b`, text: `Sympathetic autonomic nerves rapidly increase heart rate and blood flow to working skeletal muscles.` },
+          { id: `c`, text: `As muscle cells consume glucose, glucagon stimulates liver glycogen breakdown to maintain blood glucose supply.` },
+          { id: `d`, text: `The parasympathetic division slows heart rate and shifts blood away from muscles toward the stomach.` }
+        ],
+        correct: [`a`, `b`, `c`],
+        explanationSteps: [
+          `1. Rapid autonomic adjustment: Sympathetic signals elevate heart rate and redirect blood to active muscles (not parasympathetic rest/digest).`,
+          `2. Thermoregulation: Exercise generates heat, so the hypothalamus stimulates skin vasodilation and sweat production for evaporative cooling.`,
+          `3. Fuel balance: Because the athlete has not eaten, glycogen breakdown in the liver supplies glucose to keep blood glucose usable for muscles.`
+        ]
+      },
+      {
+        id: `q9`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.3 & 4.4 Target Receptors`,
+        type: `short`,
+        commandTerm: `Explain & Predict`,
+        scenarioTitle: `B-Type Extended Response — Hormone Specificity`,
+        scenario: `Endocrine glands release hormones directly into the bloodstream, allowing them to travel throughout the entire body.`,
+        prompt: `Explain why a circulating hormone affects only specific target organs, and predict what happens if target-cell receptors malfunction despite normal hormone secretion.`,
+        rubric: [
+          { label: `Wide blood transport`, keywords: [`blood`, `bloodstream`, `circulat`] },
+          { label: `Specific matching receptors`, keywords: [`receptor`, `specific`, `match`, `lock`, `bind`] },
+          { label: `Non-target cells lack receptor`, keywords: [`other cell`, `non-target`, `lack`, `only target`, `without the receptor`, `correct receptor`] },
+          { label: `Receptor failure stops response despite normal hormone`, keywords: [`fail`, `no response`, `cannot respond`, `respond poorly`, `normal hormone`, `present`, `high`] }
+        ],
+        modelAnswer: [
+          `1. Wide circulation: Endocrine glands secrete hormones directly into the bloodstream, so each hormone reaches almost all tissues in the body.`,
+          `2. Receptor specificity: Only target cells carrying the complementary receptor protein for that specific hormone can bind it and trigger an internal cellular response; non-target cells lack that receptor and ignore the signal.`,
+          `3. Prediction on receptor failure: Even when the endocrine gland secretes normal or elevated amounts of the hormone into the blood, damaged or unresponsive receptors prevent target cells from detecting the message, so the physiological response fails (and negative feedback may be disrupted).`
+        ]
+      },
+      {
+        id: `q10`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.5 & 4.6 Diabetes Evidence`,
+        type: `short`,
+        commandTerm: `Compare & Explain`,
+        scenarioTitle: `B-Type Extended Response — Blood Glucose Failures`,
+        scenario: `Two patients both show chronically high blood glucose after meals, but lab tests show very low blood insulin in Patient 1 and normal-to-high blood insulin in Patient 2.`,
+        prompt: `Distinguish the biological cause of high blood glucose in Type 1 vs. Type 2 diabetes and explain how each failure affects glucose uptake and glycogen storage.`,
+        rubric: [
+          { label: `Type 1: too little / no insulin produced by pancreas`, keywords: [`type 1`, `pancreas`, `little insulin`, `no insulin`, `low insulin`, `not produce`, `lack of insulin`] },
+          { label: `Type 2: insulin present but target cells respond poorly`, keywords: [`type 2`, `respond poorly`, `resistance`, `unresponsive`, `receptor`, `target cell`] },
+          { label: `Reduced glucose uptake by liver/body cells`, keywords: [`uptake`, `enter cell`, `absorb`, `take up`] },
+          { label: `Reduced glycogen storage leaves blood glucose high`, keywords: [`glycogen`, `storage`, `store`, `remains high`, `elevated`] }
+        ],
+        modelAnswer: [
+          `1. Type 1 Diabetes (Signal Production Failure): The pancreas produces too little or no insulin, so insufficient hormonal signal enters the blood after eating.`,
+          `2. Type 2 Diabetes (Target-Cell Failure): The pancreas still produces insulin (often normal or elevated), but liver and body target cells respond poorly to the hormone.`,
+          `3. Shared Effect on Body: In both cases, body and liver cells fail to take up glucose efficiently from the blood and convert it into stored glycogen, causing blood glucose concentration to remain dangerously elevated.`
+        ]
+      },
+      {
+        id: `q11`,
+        unit: `unit4`,
+        topicTag: `Unit 4 · 4.7 Thermoregulation Chain`,
+        type: `short`,
+        commandTerm: `Explain`,
+        scenarioTitle: `B-Type Extended Response — Cooling Mechanism`,
+        scenario: `On a hot summer afternoon, a cyclist's core body temperature begins to rise above 37°C.`,
+        prompt: `Explain, using a clear cause-and-effect sequence, how the nervous system, skin blood vessels, and sweat glands restore core temperature toward normal.`,
+        rubric: [
+          { label: `Hypothalamus detects rise & acts as control centre`, keywords: [`hypothalamus`, `detect`, `sensor`, `receptor`, `control centre`] },
+          { label: `Skin blood vessels dilate (vasodilation) for heat loss`, keywords: [`dilat`, `widen`, `vasodilation`, `blood vessel`, `surface`, `radiat`] },
+          { label: `Sweat glands secrete sweat / evaporation cools body`, keywords: [`sweat`, `evaporat`, `cool`] },
+          { label: `Negative feedback opposes rise & restores normal range`, keywords: [`oppose`, `negative feedback`, `return`, `normal`, `set point`, `lower`] }
+        ],
+        modelAnswer: [
+          `1. Change & Control: Temperature receptors and the hypothalamus detect that core temperature has risen above the set point.`,
+          `2. Autonomic Signals & Effectors: The hypothalamus sends nerve impulses to skin arterioles causing vasodilation (widening blood vessels near the skin surface so more heat radiates/transfers to the air) and stimulates sweat glands to secrete sweat.`,
+          `3. Evaporative Cooling & Negative Feedback: As sweat evaporates from the skin, it removes heat energy from the body. Once core temperature falls back toward the normal range, negative feedback reduces the cooling response.`
+        ]
+      },
+
+      // --- UNIT 5 (11 Questions) ---
+      {
+        id: `q12`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.1 Coagulation Cascade`,
+        type: `mc`,
+        commandTerm: `Describe`,
+        scenarioTitle: `Controlling Bleeding After Vessel Damage`,
+        scenario: `A sharp paper cut damages small blood vessels in the skin. Within minutes, bleeding stops and a firm scab begins to seal the wound.`,
+        prompt: `Which sequence accurately describes how blood components form a stable clot?`,
+        options: [
+          { id: `a`, text: `Platelets adhere to the damaged vessel and release signals -> clotting factors activate -> soluble proteins convert into insoluble fibrin threads that trap blood cells.` },
+          { id: `b`, text: `Fibrin threads dissolve red blood cells -> antibodies seal the vessel wall -> platelets remove the clot immediately.` },
+          { id: `c`, text: `Plasma proteins destroy platelets -> killer T cells weave collagen fibres -> red blood cells turn into plasma.` },
+          { id: `d`, text: `Dendritic cells form a temporary plug -> clotting factors travel to lymph nodes -> B cells secrete fibrin.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Primary plug: When a blood vessel is damaged, platelets stick to the injury site and release chemical signals.`,
+          `2. Cascade: Circulating clotting factors in blood plasma activate in a chain reaction.`,
+          `3. Stable mesh: Clotting factors convert soluble fibrinogen into insoluble fibrin strands that trap blood cells, sealing the breach to reduce blood loss and block pathogens until repair and clot removal occur.`
+        ]
+      },
+      {
+        id: `q13`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.1 Coagulation Failure`,
+        type: `mc`,
+        commandTerm: `Predict`,
+        scenarioTitle: `Clotting in the Wrong Place`,
+        scenario: `During a 12-hour bus ride or prolonged stay in an evacuation shelter, a healthy person sits immobile for hours, causing blood flow in leg veins to become very slow.`,
+        prompt: `Why can prolonged slow venous blood flow become life-threatening even in an otherwise healthy person?`,
+        options: [
+          { id: `a`, text: `A clot may form inside a deep vein, dislodge into the bloodstream, and block blood vessels in the lungs (pulmonary embolism).` },
+          { id: `b`, text: `Slow blood flow permanently destroys all bone marrow platelets within two hours.` },
+          { id: `c`, text: `Plasma turns into solid fibrin throughout the arteries, triggering an allergic shock.` },
+          { id: `d`, text: `Red blood cells engulf the vein walls via phagocytosis, causing internal bleeding.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Stasis trigger: When blood moves too slowly in veins for a long period, clotting factors accumulate locally and can trigger an unwanted clot (thrombus).`,
+          `2. Embolism risk: If that clot breaks free (dislodges), it travels through the venous circulation to the heart and gets trapped in narrow pulmonary vessels in the lungs, blocking gas exchange (pulmonary embolism).`
+        ]
+      },
+      {
+        id: `q14`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.2 Innate Inflammation`,
+        type: `multi`,
+        commandTerm: `Explain`,
+        scenarioTitle: `Breach of Skin Barrier`,
+        scenario: `A gardener gets a splinter in their finger. Within an hour, the skin around the splinter becomes red, warm, swollen, and painful.`,
+        prompt: `Select ALL reasons why these inflammatory changes are biologically useful in fighting infection.`,
+        options: [
+          { id: `a`, text: `Local blood vessel dilation increases blood flow (causing redness and warmth), rapidly delivering white blood cells and soluble defence factors.` },
+          { id: `b`, text: `Increased vessel permeability allows fluid and phagocytes to leave the bloodstream and enter the damaged tissue (causing swelling).` },
+          { id: `c`, text: `Swelling and chemical mediators stimulate pain nerves, encouraging the person to protect and rest the injured tissue.` },
+          { id: `d`, text: `Inflammation permanently shuts down capillary blood flow so no immune cells can reach the splinter.` },
+          { id: `e`, text: `Pain directly triggers plasma cells to secrete fibrin threads around the skin.` }
+        ],
+        correct: [`a`, `b`, `c`],
+        explanationSteps: [
+          `1. Redness & Heat: Vasodilation brings more warm blood to the site, increasing immune cell arrival and enzyme/cell activity.`,
+          `2. Swelling: Leaky capillaries allow plasma defence proteins and phagocytes (like neutrophils) to enter tissues and engulf microbes.`,
+          `3. Pain: Acts as a protective warning signal to prevent further tissue damage.`
+        ]
+      },
+      {
+        id: `q15`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.3 Innate Immune Cells`,
+        type: `mc`,
+        commandTerm: `Identify`,
+        scenarioTitle: `Comparing Innate Defenders`,
+        scenario: `A patient's respiratory tract is infected by a novel virus. Two early innate cell types respond rapidly before antibodies appear: Cell Type X engulfs free viral debris and migrates to lymph nodes to display viral fragments, while Cell Type Y directly destroys virus-infected host cells.`,
+        prompt: `Which pair correctly identifies Cell Type X and Cell Type Y?`,
+        options: [
+          { id: `a`, text: `Cell Type X = Dendritic cell; Cell Type Y = Natural killer (NK) cell.` },
+          { id: `b`, text: `Cell Type X = Plasma cell; Cell Type Y = Platelet.` },
+          { id: `c`, text: `Cell Type X = Killer T cell; Cell Type Y = Neutrophil.` },
+          { id: `d`, text: `Cell Type X = Red blood cell; Cell Type Y = Memory B cell.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Cell Type X (Dendritic cell): Samples pathogens at the site of infection and migrates to lymph nodes to present antigens, bridging innate and acquired immunity.`,
+          `2. Cell Type Y (NK cell): An innate lymphocyte that recognizes and kills virus-infected or abnormal host cells quickly without needing prior antigen-specific activation.`
+        ]
+      },
+      {
+        id: `q16`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.4 Linking Innate to Acquired`,
+        type: `mc`,
+        commandTerm: `Explain`,
+        scenarioTitle: `Why Primary Acquired Immunity Takes Days`,
+        scenario: `On Day 1 of a bacterial infection, innate phagocytes attack immediately. However, a strong antigen-specific antibody and T-cell response does not peak until Days 7–14.`,
+        prompt: `What primarily explains why the first acquired immune response takes several days to build strength?`,
+        options: [
+          { id: `a`, text: `Dendritic cells must travel to lymph nodes to present the antigen, and only the rare matching B and T lymphocytes must be selected and multiplied.` },
+          { id: `b`, text: `Bone marrow cannot produce any white blood cells until fever reaches 40°C.` },
+          { id: `c`, text: `Platelets must first dissolve all mucus barriers before lymphocytes can leave blood vessels.` },
+          { id: `d`, text: `Helper T cells must convert neutrophils into memory B cells through phagocytosis.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Transport & Presentation: Dendritic cells capture pathogen antigens in infected tissue and migrate to lymph nodes.`,
+          `2. Clonal Selection & Expansion: Only a tiny fraction of naive B and T cells have receptors matching that specific antigen; they must be located, activated, and multiplied into a large army before the response becomes strong.`
+        ]
+      },
+      {
+        id: `q17`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.5 B Cells & T Cells`,
+        type: `multi`,
+        commandTerm: `Compare`,
+        scenarioTitle: `Humoral vs. Cellular Acquired Pathways`,
+        scenario: `Both humoral (antibody-based) and cellular (cell-based) acquired immunity rely on careful coordination after antigen presentation.`,
+        prompt: `Select ALL statements that accurately describe how lymphocytes carry out acquired immunity.`,
+        options: [
+          { id: `a`, text: `Helper T cells coordinate acquired immunity by supporting the activation of both B cells and killer T cells.` },
+          { id: `b`, text: `Activated B cells multiply and differentiate into plasma cells that secrete antibodies into body fluids.` },
+          { id: `c`, text: `Killer T cells recognize and destroy the body's own cells that have become infected by intracellular pathogens such as viruses.` },
+          { id: `d`, text: `Antibodies enter the nucleus of healthy host cells to rewrite their DNA into antigens.` },
+          { id: `e`, text: `Killer T cells secrete clotting factors to seal open skin wounds.` }
+        ],
+        correct: [`a`, `b`, `c`],
+        explanationSteps: [
+          `1. Central Coordinator: Helper T cells activate both branches of acquired immunity.`,
+          `2. Humoral Branch: B cells -> plasma cells -> antibodies targeting extracellular pathogens and toxins.`,
+          `3. Cellular Branch: Killer (cytotoxic) T cells eliminate infected host cells harboring viruses inside them.`
+        ]
+      },
+      {
+        id: `q18`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.5 Immune Memory Graph`,
+        type: `mc`,
+        commandTerm: `Justify`,
+        chart: `antibody-quiz`,
+        scenarioTitle: `Primary vs. Secondary Antibody Response`,
+        scenario: `An animal is injected with Antigen A on Day 0. On Day 28, it is injected with both Antigen A (second exposure) and a new Antigen B (first exposure).`,
+        prompt: `Using evidence from the graph, why does Antigen A trigger a peak of 94 units by Day 36 while Antigen B reaches only 32 units by Day 42?`,
+        options: [
+          { id: `a`, text: `Memory cells specific to Antigen A were formed during the primary response and reactivate rapidly on Day 28, whereas Antigen B requires a slower primary selection of naive lymphocytes.` },
+          { id: `b`, text: `Antigen A antibodies are non-specific and bind equally well to Antigen B, using up all Antigen B.` },
+          { id: `c`, text: `Innate neutrophils produce the 94-unit antibody surge for Antigen A, while B cells respond only to Antigen B.` },
+          { id: `d`, text: `The immune system suppresses responses to any second antigen injected after Day 21.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Describe the pattern: Secondary Antigen A has a much shorter lag (~2 days vs ~6 days), steeper rise, and nearly 3x higher peak (94 vs 34 units) compared with Primary A and Primary B.`,
+          `2. Mechanism & Specificity: Memory B and T cells created after Day 0 recognize Antigen A immediately on Day 28. Because immune memory is antigen-specific, those memory cells do not recognize Antigen B, which must start from a slower primary response.`
+        ]
+      },
+      {
+        id: `q19`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.6 Immune Disorders`,
+        type: `mc`,
+        commandTerm: `Distinguish`,
+        scenarioTitle: `Three Clinical Cases`,
+        scenario: `Case 1: A patient's killer T cells and antibodies destroy their own pancreatic insulin-producing cells. Case 2: A teenager develops hives and airway swelling minutes after eating peanuts. Case 3: A child suffers repeated severe infections because their body cannot produce functional B or T cells.`,
+        prompt: `Which option correctly classifies Cases 1, 2, and 3?`,
+        options: [
+          { id: `a`, text: `Case 1 = Autoimmune disease; Case 2 = Allergy; Case 3 = Immunodeficiency.` },
+          { id: `b`, text: `Case 1 = Allergy; Case 2 = Immunodeficiency; Case 3 = Autoimmune disease.` },
+          { id: `c`, text: `Case 1 = Immunodeficiency; Case 2 = Autoimmune disease; Case 3 = Allergy.` },
+          { id: `d`, text: `Case 1 = Passive immunity; Case 2 = Active immunity; Case 3 = Inflammation.` }
+        ],
+        correct: [`a`],
+        explanationSteps: [
+          `1. Target = Self: Attacking the body's own tissues (Case 1) is an autoimmune disease.`,
+          `2. Strength = Excessive to harmless foreign antigen: Overreacting to peanut proteins (Case 2) is an allergy.`,
+          `3. Strength = Too weak / incomplete: Missing functional B/T cells causing frequent infections (Case 3) is immunodeficiency.`
+        ]
+      },
+      {
+        id: `q20`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.7 Immunity & Medicine`,
+        type: `multi`,
+        commandTerm: `Compare`,
+        scenarioTitle: `Vaccines, mRNA & Antibody Medicines`,
+        scenario: `Modern medicine uses both active immunisation (including mRNA vaccines) and passive antibody therapies (antiserum / monoclonal antibodies) to protect patients.`,
+        prompt: `Select ALL accurate statements about medical immunity.`,
+        options: [
+          { id: `a`, text: `An mRNA vaccine delivers genetic instructions so host cells temporarily make a harmless viral protein, stimulating a primary response and memory cells.` },
+          { id: `b`, text: `Passive immunity (such as antiserum) provides immediate protection because ready-made antibodies are transferred directly into the patient.` },
+          { id: `c`, text: `Passive antibody treatments are temporary and do not create long-term immune memory because the patient's own B and T cells were not activated to make memory cells.` },
+          { id: `d`, text: `Vaccines work by injecting live fibrin threads that physically block viruses from entering the bloodstream.` },
+          { id: `e`, text: `Active vaccination always provides instant full-strength antibody protection within 10 minutes of the very first dose.` }
+        ],
+        correct: [`a`, `b`, `c`],
+        explanationSteps: [
+          `1. mRNA & Active Vaccines: Train the body's own acquired immune system through a safe primary exposure, building memory cells over days/weeks for long-term readiness.`,
+          `2. Passive Antiserum: Supplies external ready-made antibodies for immediate defense (useful after acute toxin or urgent exposure), but wears off as those antibodies break down, leaving no memory.`
+        ]
+      },
+      {
+        id: `q21`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.4 & 5.5 Cellular + Humoral Link`,
+        type: `short`,
+        commandTerm: `Explain`,
+        scenarioTitle: `B-Type Extended Response — Coordinating Acquired Immunity`,
+        scenario: `A virus enters respiratory tissue, infects host epithelial cells, and releases new viral particles into tissue fluid.`,
+        prompt: `Explain how dendritic cells and helper T cells coordinate BOTH plasma cells (humoral immunity) and killer T cells (cellular immunity) to clear the infection.`,
+        rubric: [
+          { label: `Dendritic cell captures & presents antigen in lymph node`, keywords: [`dendritic`, `present`, `lymph node`, `antigen`] },
+          { label: `Helper T cell activated & coordinates both pathways`, keywords: [`helper t`, `coordinat`, `activat`] },
+          { label: `B cells -> plasma cells -> antibodies neutralize free virus`, keywords: [`b cell`, `plasma cell`, `antibod`] },
+          { label: `Killer T cells destroy virus-infected host cells`, keywords: [`killer t`, `cytotoxic`, `infected`, `destroy`, `host cell`] }
+        ],
+        modelAnswer: [
+          `1. Innate-to-Acquired Bridge: Dendritic cells capture viral antigens at the infection site, travel to lymph nodes, and present the antigen to matching naive lymphocytes.`,
+          `2. Helper T-Cell Coordination: Activated helper T cells multiply and release signals that activate matching B cells and killer T cells.`,
+          `3. Dual Effector Action: Activated B cells become plasma cells that secrete antibodies to bind and neutralize free viral particles in fluids (humoral immunity), while killer T cells locate and destroy virus-infected host cells to halt viral replication (cellular immunity).`
+        ]
+      },
+      {
+        id: `q22`,
+        unit: `unit5`,
+        topicTag: `Unit 5 · 5.7 & 5.8 Vaccines vs. Antiserum`,
+        type: `short`,
+        commandTerm: `Explain & Compare`,
+        scenarioTitle: `B-Type Extended Response — Medical Immunity`,
+        scenario: `A traveller receives a routine vaccination weeks before departing, whereas an unvaccinated patient bitten by a venomous snake receives immediate antiserum (antibody medicine) in the emergency room.`,
+        prompt: `Explain how vaccination prepares the body for future exposure without simply saying it "prevents disease", and compare active vaccination with passive antiserum in terms of source, speed, duration, and memory.`,
+        rubric: [
+          { label: `Vaccine triggers primary response & forms memory cells`, keywords: [`primary`, `memory`, `harmless`, `antigen`, `mrna`, `prepar`] },
+          { label: `Future exposure triggers faster/stronger secondary response`, keywords: [`secondary`, `faster`, `stronger`, `later exposure`, `future`] },
+          { label: `Source & Speed (active = own antibodies/slower; passive = outside/immediate)`, keywords: [`own`, `outside`, `ready-made`, `immediate`, `slower`, `instant`] },
+          { label: `Duration & Memory (active = long/memory; passive = short/no memory)`, keywords: [`long`, `short`, `temporary`, `no memory`, `without memory`] }
+        ],
+        modelAnswer: [
+          `1. How Vaccination Works: A vaccine introduces a harmless antigen (or mRNA instruction) that triggers a safe primary immune response, generating antigen-specific memory B and T cells without causing the full disease. If the real pathogen enters later, memory cells launch a rapid, high-magnitude secondary response.`,
+          `2. Source & Speed Comparison: Active vaccination stimulates the body to produce its own antibodies and T cells, so initial protection takes days to weeks to build; passive antiserum supplies ready-made antibodies from an external source, providing immediate protection.`,
+          `3. Duration & Memory Comparison: Active vaccination provides long-lasting protection because immune memory persists, whereas passive antiserum is short-lived (antibodies are gradually cleared) and produces no immune memory.`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STUDY NOTES PATHWAY DATA (Unit 4 & Unit 5 Interactive Explorers)
+    // =========================================================================
+
+    const U4_PATHWAYS = {
+      'high-glucose': [
+        { step: `Step 1 · Change`, title: `Blood Glucose Rises`, desc: `After eating carbohydrates, glucose is absorbed into the bloodstream above the normal set point.` },
+        { step: `Step 2 · Sensor & Control`, title: `Pancreas Detects Rise`, desc: `Cells in the pancreas sense elevated blood glucose and act as the control centre.` },
+        { step: `Step 3 · Signal`, title: `Insulin Secreted`, desc: `The pancreas releases the hormone insulin directly into the bloodstream.` },
+        { step: `Step 4 · Effectors`, title: `Uptake & Glycogen Storage`, desc: `Insulin binds target receptors on liver and body cells, increasing glucose uptake and converting glucose into stored glycogen.` },
+        { step: `Step 5 · Result`, title: `Normal Range Restored`, desc: `Blood glucose falls back to the normal range; negative feedback reduces insulin secretion.` }
+      ],
+      'low-glucose': [
+        { step: `Step 1 · Change`, title: `Blood Glucose Falls`, desc: `During fasting or prolonged exercise, cells consume glucose and blood glucose drops below normal.` },
+        { step: `Step 2 · Sensor & Control`, title: `Pancreas Detects Drop`, desc: `Pancreatic sensor cells detect low circulating glucose.` },
+        { step: `Step 3 · Signal`, title: `Glucagon Secreted`, desc: `The pancreas secretes the hormone glucagon into the bloodstream.` },
+        { step: `Step 4 · Effectors`, title: `Glycogen Breakdown`, desc: `Glucagon stimulates liver cells to break down stored glycogen and release glucose into the blood.` },
+        { step: `Step 5 · Result`, title: `Normal Range Restored`, desc: `Blood glucose rises back into the usable range; negative feedback reduces glucagon secretion.` }
+      ],
+      'heat': [
+        { step: `Step 1 · Change`, title: `Core Temperature Rises`, desc: `Hot environment or exercise pushes core temperature above ~37°C.` },
+        { step: `Step 2 · Control Centre`, title: `Hypothalamus Coordinates`, desc: `Thermoreceptors and the hypothalamus detect the rise and send autonomic motor signals.` },
+        { step: `Step 3 · Vascular Effector`, title: `Skin Vasodilation`, desc: `Skin blood vessels widen, bringing more warm blood near the body surface to increase heat loss.` },
+        { step: `Step 4 · Gland Effector`, title: `Sweating & Evaporation`, desc: `Sweat glands secrete sweat onto the skin; evaporation removes heat energy from the surface.` },
+        { step: `Step 5 · Result`, title: `Core Temperature Drops`, desc: `Heat loss opposes the original rise, returning core temperature toward its set point.` }
+      ],
+      'cold': [
+        { step: `Step 1 · Change`, title: `Core Temperature Falls`, desc: `Cold air or water lowers skin and core temperature below the normal range.` },
+        { step: `Step 2 · Control Centre`, title: `Hypothalamus Coordinates`, desc: `The hypothalamus detects falling temperature and triggers rapid sympathetic/motor responses.` },
+        { step: `Step 3 · Vascular Effector`, title: `Skin Vasoconstriction`, desc: `Skin blood vessels narrow, reducing warm blood flow near the cold surface to conserve core heat.` },
+        { step: `Step 4 · Muscle Effector`, title: `Shivering`, desc: `Skeletal muscles contract rapidly and involuntarily, generating extra metabolic heat.` },
+        { step: `Step 5 · Result`, title: `Core Temperature Rises`, desc: `Heat conservation plus heat generation restore core temperature toward normal.` }
+      ]
+    };
+
+    const U5_STAGES = {
+      'stage1': [
+        { step: `1A · Trigger`, title: `Vessel Damage`, desc: `Injury breaks a blood vessel wall, exposing underlying tissue and risking blood loss and pathogen entry.` },
+        { step: `1B · Primary Plug`, title: `Platelets Aggregate`, desc: `Platelets stick to the damaged site, form a temporary plug, and release clotting signals.` },
+        { step: `1C · Cascade`, title: `Clotting Factors & Fibrin`, desc: `Plasma clotting factors activate sequentially to convert soluble fibrinogen into insoluble fibrin threads.` },
+        { step: `1D · Seal & Repair`, title: `Stable Clot & Removal`, desc: `Fibrin traps blood cells into a stable clot that seals the barrier; once tissue repairs, the clot is removed. (Unwanted clots in slow veins can cause pulmonary embolism.)` }
+      ],
+      'stage2': [
+        { step: `2A · Prevention`, title: `Physical & Chemical Barriers`, desc: `Intact skin, mucus, and secretions block or trap most pathogens before entry.` },
+        { step: `2B · Vascular Shift`, title: `Redness & Warmth`, desc: `Chemical signals widen local vessels, increasing blood flow to deliver immune cells and soluble defence factors.` },
+        { step: `2C · Tissue Entry`, title: `Swelling & Pain`, desc: `Increased vessel permeability moves fluid and phagocytes into tissue (swelling), while pain warns the body to protect the injury.` },
+        { step: `2D · Early Killers`, title: `Phagocytes & NK Cells`, desc: `Neutrophils and macrophages engulf microbes; Natural Killer (NK) cells destroy virus-infected host cells immediately.` }
+      ],
+      'stage3': [
+        { step: `3A · Sampling`, title: `Dendritic Cells Capture Antigen`, desc: `Dendritic cells at the infection site engulf pathogen fragments (antigens).` },
+        { step: `3B · Migration`, title: `Travel to Lymph Nodes`, desc: `Dendritic cells carry antigens via lymph vessels to lymph nodes where naive lymphocytes circulate.` },
+        { step: `3C · Selection`, title: `Antigen Presentation`, desc: `Dendritic cells display the antigen; only B and T cells with matching receptors are selected.` },
+        { step: `3D · Why Slower`, title: `Clonal Multiplication`, desc: `Matching lymphocytes must multiply into an effective army, explaining why the first acquired response takes days.` }
+      ],
+      'stage4': [
+        { step: `4A · Coordinator`, title: `Helper T Cells Activate`, desc: `Activated helper T cells release chemical signals that coordinate both humoral and cellular immunity.` },
+        { step: `4B · Humoral`, title: `B Cells -> Plasma Cells`, desc: `Matching B cells differentiate into plasma cells that secrete antibodies to neutralize extracellular pathogens and toxins.` },
+        { step: `4C · Cellular`, title: `Killer T Cells`, desc: `Activated killer (cytotoxic) T cells recognize and destroy virus-infected body cells directly.` },
+        { step: `4D · Resolution`, title: `Pathogen Cleared`, desc: `Combined antibody neutralization, phagocytosis, and infected-cell destruction eliminate the threat.` }
+      ],
+      'stage5': [
+        { step: `5A · Persistence`, title: `Memory B & T Cells`, desc: `After recovery or vaccination, long-lived memory cells remain ready for rapid secondary activation.` },
+        { step: `5B · Vaccination`, title: `Safe Primary Training`, desc: `Antigen or mRNA vaccines trigger a safe primary response and memory without causing full disease (active immunity).` },
+        { step: `5C · Antiserum`, title: `Passive Antibody Medicine`, desc: `Ready-made antibodies give immediate but temporary protection without forming immune memory.` },
+        { step: `5D · Failures`, title: `When Immunity Goes Wrong`, desc: `Autoimmune (attacks self), Allergy (excessive reaction to harmless antigen), Immunodeficiency (too weak/incomplete).` }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+
+    let appState = {
+      order: QUESTION_BANK.map(function(q) { return q.id; }),
+      optionOrders: {},
+      filterUnit: `all`,
+      filterType: `all`,
+      viewMode: `single`,
+      activeIndex: 0,
+      responses: {},     // { qId: { choice: string|string[], text: string } }
+      graded: {},        // { qId: { score: number, status: 'correct'|'partial'|'wrong', rubricHits?: boolean[] } }
+      revealed: {},      // { qId: true }
+      u4Pathway: `high-glucose`,
+      u5Stage: `stage1`
+    };
+
+    function getQuestionById(id) {
+      return QUESTION_BANK.find(function(q) { return q.id === id; }) || null;
+    }
+
+    function getOrderedOptions(q) {
+      if (!q.options) return [];
+      const storedOrder = appState.optionOrders[q.id];
+      if (!storedOrder || storedOrder.length !== q.options.length) {
+        return q.options;
+      }
+      return storedOrder.map(function(optId) {
+        return q.options.find(function(o) { return o.id === optId; });
+      }).filter(Boolean);
+    }
+
+    function getFilteredQuestionIds() {
+      return appState.order.filter(function(qId) {
+        const q = getQuestionById(qId);
+        if (!q) return false;
+        const unitMatch = appState.filterUnit === `all` || q.unit === appState.filterUnit;
+        const typeMatch = appState.filterType === `all` || q.type === appState.filterType;
+        return unitMatch && typeMatch;
+      });
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments without host shim
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.order) && saved.order.length === QUESTION_BANK.length) {
+              appState.order = saved.order;
+            }
+            if (saved.optionOrders && typeof saved.optionOrders === `object`) {
+              appState.optionOrders = saved.optionOrders;
+            }
+            if (saved.filterUnit) appState.filterUnit = saved.filterUnit;
+            if (saved.filterType) appState.filterType = saved.filterType;
+            if (saved.viewMode) appState.viewMode = saved.viewMode;
+            if (typeof saved.activeIndex === `number`) appState.activeIndex = saved.activeIndex;
+            if (saved.responses && typeof saved.responses === `object`) appState.responses = saved.responses;
+            if (saved.graded && typeof saved.graded === `object`) appState.graded = saved.graded;
+            if (saved.revealed && typeof saved.revealed === `object`) appState.revealed = saved.revealed;
+            if (saved.u4Pathway && U4_PATHWAYS[saved.u4Pathway]) appState.u4Pathway = saved.u4Pathway;
+            if (saved.u5Stage && U5_STAGES[saved.u5Stage]) appState.u5Stage = saved.u5Stage;
+          }
+        }
+      } catch (err) {
+        // Use clean initial state
+      }
+    }
+
+    // =========================================================================
+    // GRADING LOGIC
+    // =========================================================================
+
+    function hasResponse(qId) {
+      const q = getQuestionById(qId);
+      const resp = appState.responses[qId];
+      if (!q || !resp) return false;
+      if (q.type === `mc`) return typeof resp.choice === `string` && resp.choice.length > 0;
+      if (q.type === `multi`) return Array.isArray(resp.choice) && resp.choice.length > 0;
+      if (q.type === `short`) return typeof resp.text === `string` && resp.text.trim().length > 0;
+      return false;
+    }
+
+    function evaluateQuestion(qId) {
+      const q = getQuestionById(qId);
+      if (!q) return null;
+      const resp = appState.responses[qId] || {};
+
+      if (q.type === `mc`) {
+        const picked = resp.choice || ``;
+        if (!picked) return null;
+        const isCorrect = q.correct.indexOf(picked) !== -1;
+        return {
+          score: isCorrect ? 1 : 0,
+          status: isCorrect ? `correct` : `wrong`
+        };
+      }
+
+      if (q.type === `multi`) {
+        const pickedArr = Array.isArray(resp.choice) ? resp.choice : [];
+        if (pickedArr.length === 0) return null;
+        let hits = 0;
+        let falsePos = 0;
+        pickedArr.forEach(function(id) {
+          if (q.correct.indexOf(id) !== -1) hits += 1;
+          else falsePos += 1;
+        });
+        const raw = (hits - falsePos) / q.correct.length;
+        const clamped = Math.max(0, Math.min(1, raw));
+        const rounded = Math.round(clamped * 10) / 10;
+        let status = `wrong`;
+        if (rounded === 1) status = `correct`;
+        else if (rounded > 0) status = `partial`;
+        return { score: rounded, status: status };
+      }
+
+      if (q.type === `short`) {
+        const text = (resp.text || ``).trim().toLowerCase();
+        if (text.length === 0) return null;
+        const rubricHits = q.rubric.map(function(item) {
+          return item.keywords.some(function(kw) {
+            return text.indexOf(kw.toLowerCase()) !== -1;
+          });
+        });
+        const hitCount = rubricHits.filter(Boolean).length;
+        const raw = hitCount / q.rubric.length;
+        const rounded = Math.round(raw * 100) / 100;
+        let status = `wrong`;
+        if (hitCount === q.rubric.length) status = `correct`;
+        else if (hitCount > 0) status = `partial`;
+        return {
+          score: rounded,
+          status: status,
+          rubricHits: rubricHits
+        };
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function selectMcOption(qId, optId) {
+      appState.responses[qId] = { choice: optId };
+      delete appState.graded[qId];
+      clearNotice(qId);
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function toggleMultiOption(qId, optId) {
+      const current = appState.responses[qId] && Array.isArray(appState.responses[qId].choice)
+        ? appState.responses[qId].choice.slice()
+        : [];
+      const idx = current.indexOf(optId);
+      if (idx === -1) current.push(optId);
+      else current.splice(idx, 1);
+      appState.responses[qId] = { choice: current };
+      delete appState.graded[qId];
+      clearNotice(qId);
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function updateShortAnswer(qId, val) {
+      appState.responses[qId] = { text: val };
+      delete appState.graded[qId];
+      const countEl = document.getElementById(`sa-count-` + qId);
+      if (countEl) {
+        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+        countEl.textContent = words + ` words · ` + val.length + ` characters`;
+      }
+      clearNotice(qId);
+      updateQuestionMapOnly();
+      persistState();
+    }
+
+    function clearNotice(qId) {
+      const notice = document.getElementById(`q-notice-` + qId);
+      if (notice) notice.innerHTML = ``;
+    }
+
+    function checkQuestion(qId) {
+      if (!hasResponse(qId)) {
+        const notice = document.getElementById(`q-notice-` + qId);
+        if (notice) {
+          notice.innerHTML = `<span class="inline-notice" role="alert">Please select or type an answer before checking.</span>`;
+        }
+        return;
+      }
+      const result = evaluateQuestion(qId);
+      if (result) {
+        appState.graded[qId] = result;
+        appState.revealed[qId] = true;
+      }
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function toggleExplanation(qId) {
+      appState.revealed[qId] = !appState.revealed[qId];
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function goToQuestionIndex(idx) {
+      const filtered = getFilteredQuestionIds();
+      if (filtered.length === 0) return;
+      const clamped = Math.max(0, Math.min(filtered.length - 1, idx));
+      appState.activeIndex = clamped;
+      if (appState.viewMode === `all`) {
+        const targetId = filtered[clamped];
+        const cardEl = document.getElementById(`card-` + targetId);
+        if (cardEl) cardEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function nextQuestion() {
+      goToQuestionIndex(appState.activeIndex + 1);
+    }
+
+    function prevQuestion() {
+      goToQuestionIndex(appState.activeIndex - 1);
+    }
+
+    function applyFilters() {
+      const unitEl = document.getElementById(`filter-unit`);
+      const typeEl = document.getElementById(`filter-type`);
+      if (unitEl) appState.filterUnit = unitEl.value;
+      if (typeEl) appState.filterType = typeEl.value;
+      appState.activeIndex = 0;
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function resetFilters() {
+      appState.filterUnit = `all`;
+      appState.filterType = `all`;
+      appState.activeIndex = 0;
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function changeViewMode(mode) {
+      appState.viewMode = mode === `all` ? `all` : `single`;
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function shuffleQuiz() {
+      appState.order = shuffleArray(QUESTION_BANK.map(function(q) { return q.id; }));
+      const newOptOrders = {};
+      QUESTION_BANK.forEach(function(q) {
+        if (q.options) {
+          newOptOrders[q.id] = shuffleArray(q.options.map(function(o) { return o.id; }));
+        }
+      });
+      appState.optionOrders = newOptOrders;
+      appState.activeIndex = 0;
+      disarmResetButton();
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function gradeAllVisible() {
+      const filtered = getFilteredQuestionIds();
+      let gradedAny = false;
+      filtered.forEach(function(qId) {
+        if (hasResponse(qId)) {
+          const res = evaluateQuestion(qId);
+          if (res) {
+            appState.graded[qId] = res;
+            appState.revealed[qId] = true;
+            gradedAny = true;
+          }
+        }
+      });
+      if (!gradedAny && filtered.length > 0) {
+        const firstId = filtered[appState.activeIndex] || filtered[0];
+        const notice = document.getElementById(`q-notice-` + firstId);
+        if (notice) {
+          notice.innerHTML = `<span class="inline-notice" role="alert">Answer at least one question first, then grade.</span>`;
+        }
+        return;
+      }
+      disarmResetButton();
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function disarmResetButton() {
+      const btn = document.getElementById(`reset-quiz-btn`);
+      if (!btn) return;
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg> Reset Quiz`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      appState.responses = {};
+      appState.graded = {};
+      appState.revealed = {};
+      appState.activeIndex = 0;
+      appState.order = QUESTION_BANK.map(function(q) { return q.id; });
+      appState.optionOrders = {};
+      disarmResetButton();
+      renderQuizAndMetrics();
+      persistState();
+    }
+
+    function selectU4Pathway(key) {
+      if (!U4_PATHWAYS[key]) return;
+      appState.u4Pathway = key;
+      renderStudyPathways();
+      persistState();
+    }
+
+    function selectU5Stage(key) {
+      if (!U5_STAGES[key]) return;
+      appState.u5Stage = key;
+      renderStudyPathways();
+      persistState();
+    }
+
+    // =========================================================================
+    // RENDERING ENGINE
+    // =========================================================================
+
+    function updateMetrics() {
+      let totalScore = 0;
+      let u4Score = 0;
+      let u5Score = 0;
+      let gradedCount = 0;
+      let mcCount = 0;
+      let multiCount = 0;
+      let shortCount = 0;
+
+      QUESTION_BANK.forEach(function(q) {
+        const g = appState.graded[q.id];
+        if (g) {
+          gradedCount += 1;
+          totalScore += g.score;
+          if (q.unit === `unit4`) u4Score += g.score;
+          if (q.unit === `unit5`) u5Score += g.score;
+          if (q.type === `mc`) mcCount += 1;
+          if (q.type === `multi`) multiCount += 1;
+          if (q.type === `short`) shortCount += 1;
+        }
+      });
+
+      const pct = gradedCount > 0 ? Math.round((totalScore / QUESTION_BANK.length) * 100) : 0;
+      const gradedPct = Math.round((gradedCount / QUESTION_BANK.length) * 100);
+
+      const scoreVal = document.getElementById(`kpi-score-val`);
+      const scoreCap = document.getElementById(`kpi-score-cap`);
+      const scoreBar = document.getElementById(`kpi-score-bar`);
+      const scoreCard = document.getElementById(`kpi-card-score`);
+
+      if (scoreVal) scoreVal.textContent = totalScore.toFixed(1) + ` / ` + QUESTION_BANK.length + ` pts`;
+      if (scoreCap) {
+        scoreCap.textContent = gradedCount === 0
+          ? `0% · Answer questions to compute score`
+          : pct + `% of total exam (` + Math.round((totalScore / gradedCount) * 100) + `% on graded)`;
+        scoreCap.dataset.status = gradedCount > 0 && pct >= 70 ? `ok` : ``;
+      }
+      if (scoreBar) {
+        scoreBar.style.width = pct + `%`;
+        scoreBar.dataset.status = pct >= 70 ? `ok` : ``;
+      }
+      if (scoreCard) {
+        scoreCard.dataset.status = gradedCount === 0 ? `info` : (pct >= 70 ? `ok` : (pct >= 45 ? `warn` : `alert`));
+      }
+
+      const gradedVal = document.getElementById(`kpi-graded-val`);
+      const gradedCap = document.getElementById(`kpi-graded-cap`);
+      const gradedBar = document.getElementById(`kpi-graded-bar`);
+      const gradedCard = document.getElementById(`kpi-card-progress`);
+      if (gradedVal) gradedVal.textContent = gradedCount + ` / ` + QUESTION_BANK.length;
+      if (gradedCap) gradedCap.textContent = mcCount + ` single · ` + multiCount + ` multi-select · ` + shortCount + ` written`;
+      if (gradedBar) {
+        gradedBar.style.width = gradedPct + `%`;
+        gradedBar.dataset.status = gradedCount === QUESTION_BANK.length ? `ok` : ``;
+      }
+      if (gradedCard) gradedCard.dataset.status = gradedCount === QUESTION_BANK.length ? `ok` : `info`;
+
+      const u4Val = document.getElementById(`kpi-u4-val`);
+      const u4Card = document.getElementById(`kpi-card-u4`);
+      if (u4Val) u4Val.textContent = u4Score.toFixed(1) + ` / 11 pts`;
+      if (u4Card) u4Card.dataset.status = u4Score >= 8 ? `ok` : `info`;
+
+      const u5Val = document.getElementById(`kpi-u5-val`);
+      const u5Card = document.getElementById(`kpi-card-u5`);
+      if (u5Val) u5Val.textContent = u5Score.toFixed(1) + ` / 11 pts`;
+      if (u5Card) u5Card.dataset.status = u5Score >= 8 ? `ok` : `info`;
+    }
+
+    function updateQuestionMapOnly() {
+      const filtered = getFilteredQuestionIds();
+      const mapEl = document.getElementById(`q-map-grid`);
+      const summaryEl = document.getElementById(`q-map-summary`);
+      if (!mapEl) return;
+
+      if (summaryEl) {
+        summaryEl.textContent = `Question Navigator · Showing ` + filtered.length + ` of ` + QUESTION_BANK.length + ` questions`;
+      }
+
+      if (filtered.length === 0) {
+        mapEl.innerHTML = ``;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function(qId, idx) {
+        const g = appState.graded[qId];
+        const gradeAttr = g ? ` data-grade="` + g.status + `"` : ``;
+        const draftAttr = !g && hasResponse(qId) ? ` data-draft="true"` : ``;
+        const activeAttr = idx === appState.activeIndex ? ` data-active="true"` : ``;
+        html += `<button type="button" class="q-pill"${activeAttr}${gradeAttr}${draftAttr} onclick="goToQuestionIndex(${idx})" aria-label="Jump to question ${idx + 1}">${idx + 1}</button>`;
+      });
+      mapEl.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderQuestionCard(q, idx, totalFiltered) {
+      const g = appState.graded[q.id];
+      const resp = appState.responses[q.id] || {};
+      const isRevealed = Boolean(appState.revealed[q.id]);
+      const gradeAttr = g ? ` data-grade="` + g.status + `"` : ``;
+
+      const formatLabel = q.type === `mc`
+        ? `Multiple Choice`
+        : (q.type === `multi` ? `Multi-Select` : `Short Answer · B-Type`);
+
+      let chartBlock = ``;
+      if (q.chart === `glucose-quiz`) {
+        chartBlock = `
+          <div class="chart-frame">
+            <div class="chart-caption">Figure · Oral Glucose Tolerance Curves (Healthy vs. Patient A &amp; Patient B)</div>
+            ${buildGlucoseChartSVG('quiz-diabetes')}
+          </div>
+        `;
+      } else if (q.chart === `antibody-quiz`) {
+        chartBlock = `
+          <div class="chart-frame">
+            <div class="chart-caption">Figure · Primary and Secondary Serum Antibody Concentrations</div>
+            ${buildAntibodyChartSVG()}
+          </div>
+        `;
+      }
+
+      let inputBlock = ``;
+      if (q.type === `mc` || q.type === `multi`) {
+        const opts = getOrderedOptions(q);
+        const letters = [`A`, `B`, `C`, `D`, `E`];
+        const selectedArr = q.type === `mc`
+          ? (resp.choice ? [resp.choice] : [])
+          : (Array.isArray(resp.choice) ? resp.choice : []);
+
+        const instructionText = q.type === `mc`
+          ? `Choose the single best answer:`
+          : `Select ALL options that apply (` + q.correct.length + ` correct):`;
+
+        let optsHtml = ``;
+        opts.forEach(function(opt, optIdx) {
+          const isSelected = selectedArr.indexOf(opt.id) !== -1;
+          const isCorrectOpt = q.correct.indexOf(opt.id) !== -1;
+          let stateAttr = ``;
+          let statusBadge = ``;
+
+          if (g) {
+            if (isSelected && isCorrectOpt) {
+              stateAttr = ` data-state="correct-selected"`;
+              statusBadge = `<span class="option-status-tag chip">Correct</span>`;
+            } else if (isSelected && !isCorrectOpt) {
+              stateAttr = ` data-state="wrong-selected"`;
+              statusBadge = `<span class="option-status-tag chip" data-status="alert">Incorrect</span>`;
+            } else if (!isSelected && isCorrectOpt) {
+              stateAttr = ` data-state="correct-missed"`;
+              statusBadge = `<span class="option-status-tag chip" data-status="info">Should select</span>`;
+            }
+          }
+
+          const clickFn = q.type === `mc`
+            ? `selectMcOption('${q.id}', '${opt.id}')`
+            : `toggleMultiOption('${q.id}', '${opt.id}')`;
+
+          const keyLabel = q.type === `multi` ? (isSelected ? `✓` : letters[optIdx]) : letters[optIdx];
+
+          optsHtml += `
+            <button type="button" class="option-btn" data-selected="${isSelected}"${stateAttr} onclick="${clickFn}" aria-pressed="${isSelected}">
+              <span class="option-key">${keyLabel}</span>
+              <span class="option-text">${escapeHtml(opt.text)}</span>
+              <span>${statusBadge}</span>
+            </button>
+          `;
+        });
+
+        inputBlock = `
+          <p class="q-instruction">${instructionText}</p>
+          <div class="options-list" role="group" aria-label="Answer options for question ${idx + 1}">
+            ${optsHtml}
+          </div>
+        `;
+      } else {
+        const currentText = typeof resp.text === `string` ? resp.text : ``;
+        const wordCount = currentText.trim() ? currentText.trim().split(/\s+/).length : 0;
+        inputBlock = `
+          <div class="short-answer-group">
+            <div class="sa-label-row">
+              <label class="sa-label" for="sa-input-${q.id}">Your Extended Response (${escapeHtml(q.commandTerm)})</label>
+              <span class="sa-hint">Structure: Event/Change &rarr; Cells &amp; Signals &rarr; Effect on Body</span>
+            </div>
+            <textarea
+              id="sa-input-${q.id}"
+              class="sa-textarea"
+              placeholder="Write your cause-and-effect biology response here…"
+              oninput="updateShortAnswer('${q.id}', this.value)"
+            >${escapeHtml(currentText)}</textarea>
+            <div class="sa-counter" id="sa-count-${q.id}">${wordCount} words · ${currentText.length} characters</div>
+          </div>
+        `;
+      }
+
+      let feedbackBlock = ``;
+      if (g) {
+        const statusHeadline = g.status === `correct`
+          ? `Full Credit (${g.score.toFixed(1)} / 1.0 pt)`
+          : (g.status === `partial` ? `Partial Credit (${g.score.toFixed(2)} / 1.0 pt)` : `Needs Review (${g.score.toFixed(1)} / 1.0 pt)`);
+
+        let rubricHtml = ``;
+        if (q.type === `short` && Array.isArray(g.rubricHits)) {
+          rubricHtml = `<ul class="rubric-list">`;
+          q.rubric.forEach(function(item, rIdx) {
+            const hit = Boolean(g.rubricHits[rIdx]);
+            rubricHtml += `
+              <li class="rubric-item">
+                <span class="rubric-badge" data-hit="${hit}">${hit ? `Matched` : `Missing`}</span>
+                <span>${escapeHtml(item.label)}</span>
+              </li>
+            `;
+          });
+          rubricHtml += `</ul>`;
+        }
+
+        feedbackBlock = `
+          <div class="feedback-panel" data-grade="${g.status}">
+            <div class="feedback-header">
+              <span class="feedback-title">${statusHeadline}</span>
+              <span class="chip" data-status="${g.status === `correct` ? `` : (g.status === `partial` ? `warn` : `alert`)}">
+                ${g.status === `correct` ? `On Target` : (g.status === `partial` ? `Partially Matched` : `Review Mechanism`)}
+              </span>
+            </div>
+            ${rubricHtml}
+          </div>
+        `;
+      }
+
+      let explanationBlock = ``;
+      if (isRevealed) {
+        const steps = q.type === `short` ? q.modelAnswer : q.explanationSteps;
+        const expTitle = q.type === `short` ? `Model Extended Response &amp; Marking Guide` : `Step-by-Step Biological Explanation`;
+        let stepsHtml = ``;
+        steps.forEach(function(st) {
+          stepsHtml += `<li>${escapeHtml(st)}</li>`;
+        });
+        explanationBlock = `
+          <div class="explanation-box">
+            <div class="scenario-title">${expTitle}</div>
+            <ol class="explanation-steps">${stepsHtml}</ol>
+          </div>
+        `;
+      }
+
+      const navButtons = appState.viewMode === `single`
+        ? `
+          <button type="button" class="btn btn-neutral" onclick="prevQuestion()" ${idx === 0 ? `disabled` : ``}>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Previous
+          </button>
+          <button type="button" class="btn btn-neutral" onclick="nextQuestion()" ${idx >= totalFiltered - 1 ? `disabled` : ``}>
+            Next Question
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        `
+        : ``;
+
+      return `
+        <article class="question-card" id="card-${q.id}"${gradeAttr}>
+          <div class="q-meta-row">
+            <div class="q-badges">
+              <span class="q-number-label">Question ${idx + 1} of ${totalFiltered}</span>
+              <span class="chip" data-status="info">${escapeHtml(q.topicTag)}</span>
+              <span class="chip">${formatLabel}</span>
+            </div>
+            <span class="chip" data-status="warn">Command: ${escapeHtml(q.commandTerm)}</span>
+          </div>
+
+          <div class="scenario-box">
+            <div class="scenario-title">${escapeHtml(q.scenarioTitle)}</div>
+            <p class="scenario-text">${escapeHtml(q.scenario)}</p>
+          </div>
+
+          ${chartBlock}
+
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+
+          ${inputBlock}
+
+          <div id="q-notice-${q.id}"></div>
+
+          <div class="q-actions">
+            <div class="q-actions-left">
+              <button type="button" class="btn btn-primary" onclick="checkQuestion('${q.id}')">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Check Answer
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="toggleExplanation('${q.id}')">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                ${isRevealed ? `Hide Explanation` : `Reveal Step-by-Step Explanation`}
+              </button>
+            </div>
+            <div class="q-actions-right">
+              ${navButtons}
+            </div>
+          </div>
+
+          ${feedbackBlock}
+          ${explanationBlock}
+        </article>
+      `;
+    }
+
+    function renderQuizStage() {
+      const stage = document.getElementById(`quiz-stage`);
+      if (!stage) return;
+
+      const filtered = getFilteredQuestionIds();
+      if (filtered.length === 0) {
+        stage.innerHTML = `
+          <div class="question-card">
+            <h3 class="subhead">No questions match your current filters</h3>
+            <p class="scenario-text">Adjust Topic Scope or Question Format above to view questions.</p>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="resetFilters()">Show All 22 Questions</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.activeIndex >= filtered.length) {
+        appState.activeIndex = 0;
+      }
+
+      if (appState.viewMode === `single`) {
+        const activeId = filtered[appState.activeIndex];
+        const q = getQuestionById(activeId);
+        stage.innerHTML = q ? renderQuestionCard(q, appState.activeIndex, filtered.length) : ``;
+      } else {
+        let allHtml = ``;
+        filtered.forEach(function(qId, idx) {
+          const q = getQuestionById(qId);
+          if (q) allHtml += renderQuestionCard(q, idx, filtered.length);
+        });
+        stage.innerHTML = allHtml;
+      }
+    }
+
+    function renderStudyPathways() {
+      // Unit 4 tabs and chain
+      Object.keys(U4_PATHWAYS).forEach(function(key) {
+        const tab = document.getElementById(`u4-tab-` + key);
+        if (tab) tab.dataset.active = String(key === appState.u4Pathway);
+      });
+      const u4Chain = document.getElementById(`u4-pathway-chain`);
+      if (u4Chain && U4_PATHWAYS[appState.u4Pathway]) {
+        u4Chain.innerHTML = U4_PATHWAYS[appState.u4Pathway].map(function(st) {
+          return `
+            <div class="pathway-step">
+              <span class="pathway-step-num">${escapeHtml(st.step)}</span>
+              <div class="pathway-step-title">${escapeHtml(st.title)}</div>
+              <p class="pathway-step-desc">${escapeHtml(st.desc)}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Unit 5 tabs and chain
+      Object.keys(U5_STAGES).forEach(function(key) {
+        const tab = document.getElementById(`u5-tab-` + key);
+        if (tab) tab.dataset.active = String(key === appState.u5Stage);
+      });
+      const u5Chain = document.getElementById(`u5-pathway-chain`);
+      if (u5Chain && U5_STAGES[appState.u5Stage]) {
+        u5Chain.innerHTML = U5_STAGES[appState.u5Stage].map(function(st) {
+          return `
+            <div class="pathway-step">
+              <span class="pathway-step-num">${escapeHtml(st.step)}</span>
+              <div class="pathway-step-title">${escapeHtml(st.title)}</div>
+              <p class="pathway-step-desc">${escapeHtml(st.desc)}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderReferenceCharts() {
+      const glucSlot = document.getElementById(`ref-glucose-svg-slot`);
+      if (glucSlot) glucSlot.innerHTML = buildGlucoseChartSVG(`reference`);
+      const abSlot = document.getElementById(`ref-antibody-svg-slot`);
+      if (abSlot) abSlot.innerHTML = buildAntibodyChartSVG();
+    }
+
+    function syncToolbarSelects() {
+      const unitEl = document.getElementById(`filter-unit`);
+      const typeEl = document.getElementById(`filter-type`);
+      const viewEl = document.getElementById(`view-mode`);
+      if (unitEl) unitEl.value = appState.filterUnit;
+      if (typeEl) typeEl.value = appState.filterType;
+      if (viewEl) viewEl.value = appState.viewMode;
+    }
+
+    function renderQuizAndMetrics() {
+      syncToolbarSelects();
+      updateMetrics();
+      updateQuestionMapOnly();
+      renderQuizStage();
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      renderReferenceCharts();
+      renderStudyPathways();
+      renderQuizAndMetrics();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
