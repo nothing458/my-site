@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>高校情報I 2学期期末試験 総合学習・実験ポータル</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'IBM Plex Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --warning: #755600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label-en {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+    }
+    .label-ja {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header & KPI Overview */
+    .portal-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* KPI tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.is-indicated {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 1.625rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Primary Portal Navigation Tabs */
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-sm);
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 700;
+      border-bottom: var(--indicator);
+    }
+    .nav-tab .tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: panelFadeIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons (Carbon) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      gap: var(--space-sm);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    /* Inputs & Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .input-box {
+      height: 40px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .input-box:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+    .layer .input-box {
+      background: var(--background);
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 36px;
+      cursor: pointer;
+    }
+
+    /* Flat gray layers */
+    .layer {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+    .layer-white {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Notifications / Callouts */
+    .callout {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .callout-positive { border-left-color: var(--tertiary); }
+    .callout-error { border-left-color: var(--error); }
+    .callout-warning { border-left-color: var(--warning); }
+
+    /* Tables (Carbon) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .data-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table tr.is-highlighted {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Study Section Layout */
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+
+    .study-workspace {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .topic-nav {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .topic-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--rule);
+      border-left: 2px solid transparent;
+      text-align: left;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .topic-nav-item:hover {
+      background: var(--surface-container);
+    }
+    .topic-nav-item.is-active {
+      background: var(--surface-container);
+      border-left: var(--indicator);
+      font-weight: 600;
+    }
+    .topic-nav-item.is-done .topic-status {
+      color: var(--tertiary);
+    }
+
+    .topic-list {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .topic-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+    }
+    .topic-card.is-completed {
+      border-top-color: var(--tertiary);
+    }
+    .topic-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .topic-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .point-box {
+      background: var(--background);
+      padding: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .point-box.is-key {
+      border-left-color: var(--primary);
+    }
+    .point-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .point-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .point-box li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Code block */
+    .code-block {
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      padding: var(--space-md);
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .formula-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Mini-Labs inside Study */
+    .mini-lab {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mini-lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .bit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .bit-cell {
+      width: 44px;
+      height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border-bottom: 2px solid var(--outline-variant);
+      font-family: var(--font-label);
+    }
+    .bit-cell.is-on {
+      background: var(--primary-container);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .bit-cell .bit-weight {
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    .bit-cell .bit-val {
+      font-size: 1.125rem;
+    }
+
+    /* SVG Schematics */
+    .svg-panel {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .svg-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-line-analog { stroke: var(--data-1); stroke-width: 2.5; fill: none; }
+    .svg-line-digital { stroke: var(--data-2); stroke-width: 2.5; fill: none; }
+    .svg-line-axis { stroke: var(--outline); stroke-width: 1; }
+    .svg-line-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-dot { fill: var(--data-2); }
+    .svg-text { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+    .svg-text-bold { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface); }
+    .svg-box { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1; }
+    .svg-box-cpu { fill: var(--primary-container); stroke: var(--primary); stroke-width: 1.5; }
+    .svg-arrow { stroke: var(--on-surface); stroke-width: 1.5; fill: none; }
+
+    /* Quiz Section */
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--rule);
+    }
+    .quiz-progress-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--background);
+      border: var(--rule);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .q-dot.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .q-dot.is-correct {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+    .q-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-result-summary {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-result-grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .quiz-score-big {
+      font-family: var(--font-label);
+      font-size: 2.75rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .domain-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border-left: 3px solid transparent;
+    }
+    .question-card.state-correct {
+      border-left-color: var(--tertiary);
+    }
+    .question-card.state-wrong {
+      border-left-color: var(--error);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-text {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .choice-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+      font-weight: 600;
+    }
+    .choice-btn.is-correct-choice {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+      font-weight: 600;
+    }
+    .choice-btn.is-wrong-choice {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .ai-explanation {
+      background: var(--background);
+      border-top: var(--rule);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ai-exp-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* CPU Benchmark & Simulator Section */
+    .cpu-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .cpu-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sim-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .sim-kpi {
+      background: var(--background);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .sim-kpi.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .sim-kpi-val {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .control-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chart-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 280px;
+      position: relative;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 240px;
+      min-height: 240px;
+      width: 100%;
+    }
+    .bench-stage-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bench-stage {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-bottom: var(--rule);
+      font-size: 0.875rem;
+    }
+
+    /* Footer */
+    .portal-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .study-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .topic-nav {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cpu-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .topic-nav {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .topic-grid-2,
+      .choices-grid,
+      .sim-kpi-row,
+      .quiz-result-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .control-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Portal Header -->
+    <header class="portal-header">
+      <div class="header-top">
+        <div>
+          <div class="header-meta">
+            <span class="label-en">INFORMATICS I // 2ND TERM EXAM PORTAL</span>
+            <span class="tag">高校1年 情報I</span>
+            <span class="tag tag-neutral">全8分野対応</span>
+          </div>
+          <h1 class="headline" style="margin-top: var(--space-xs);">
+            高校情報I <strong>2学期期末試験 総合学習・実験ポータル</strong>
+          </h1>
+          <p class="helper-text" style="margin-top: var(--space-xs); max-width: 65ch;">
+            試験範囲8分野の要点整理、実戦形式の10問総合クイズ、ブラウザ上で動作するCPU実測ベンチマーク＆クロック理論値シミュレーターを1つに統合しました。
+          </p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost btn-compact" id="btn-export-summary" onclick="exportStudyReport()">
+            <span>学習レポート出力 (CSV)</span>
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Overview Row -->
+      <div class="kpi-grid" aria-label="学習状況サマリー">
+        <div class="kpi-tile is-indicated">
+          <span class="label-en">STUDY PROGRESS // 学習進捗</span>
+          <div class="kpi-value" id="kpi-study-val">0 / 8 分野</div>
+          <div class="kpi-sub" id="kpi-study-sub">各単元の「復習完了」で記録</div>
+          <div class="progress-track"><div class="progress-fill" id="kpi-study-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-en">QUIZ SCORE // 最新クイズ成績</span>
+          <div class="kpi-value" id="kpi-quiz-val">未受験</div>
+          <div class="kpi-sub" id="kpi-quiz-sub">全8分野から10問出題</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-en">CPU BENCHMARK // 実測スコア</span>
+          <div class="kpi-value" id="kpi-bench-val">未計測</div>
+          <div class="kpi-sub" id="kpi-bench-sub">ループ演算・処理時間計測</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-en">THEORETICAL IPS // 理論演算速度</span>
+          <div class="kpi-value" id="kpi-sim-val">40.0 億/秒</div>
+          <div class="kpi-sub" id="kpi-sim-sub">2.0 GHz / 0.50 CPI 設定中</div>
+        </div>
+      </div>
+
+      <!-- Portal Navigation Tabs -->
+      <nav class="portal-nav" role="tablist" aria-label="主要セクション切り替え">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" id="tab-btn-study" onclick="switchPortalTab('study')">
+          <span class="tab-num">01</span>
+          <span>基礎知識の要点まとめ</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" id="tab-btn-quiz" onclick="switchPortalTab('quiz')">
+          <span class="tab-num">02</span>
+          <span>10問総合クイズ</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" id="tab-btn-cpu" onclick="switchPortalTab('cpu')">
+          <span class="tab-num">03</span>
+          <span>CPUベンチマーク＆シミュレーター</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: 基礎知識の要点まとめ -->
+    <!-- ================================================================ -->
+    <section id="panel-study" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-study">
+      <div class="study-toolbar">
+        <div>
+          <span class="label-en">SECTION 01 // COMPREHENSIVE STUDY GUIDE</span>
+          <h2 class="section-title">試験範囲 8分野の要点まとめ＆ミニ実験</h2>
+          <div class="filter-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="filter-btn is-active" data-cat="all" onclick="filterStudyCategory('all')">すべて (8)</button>
+            <button type="button" class="filter-btn" data-cat="data" onclick="filterStudyCategory('data')">情報表現・デジタル化 (3)</button>
+            <button type="button" class="filter-btn" data-cat="arch" onclick="filterStudyCategory('arch')">論理・ハードウェア (2)</button>
+            <button type="button" class="filter-btn" data-cat="sec" onclick="filterStudyCategory('sec')">暗号・安全設計 (2)</button>
+            <button type="button" class="filter-btn" data-cat="prog" onclick="filterStudyCategory('prog')">プログラミング (1)</button>
+          </div>
+        </div>
+        <div class="field-group" style="min-width: 260px;">
+          <label for="study-search" class="field-label">キーワード検索（例：変換誤差、16進法、公開鍵）</label>
+          <input type="search" id="study-search" class="input-box" oninput="filterStudyKeyword(this.value)" placeholder="単元・用語で絞り込み">
+        </div>
+      </div>
+
+      <div id="study-empty-msg" class="callout callout-warning" style="display: none;">
+        <i data-lucide="search-x" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0;"></i>
+        <div>
+          <strong>一致する単元が見つかりませんでした。</strong>
+          <p class="helper-text">検索キーワードを消去するか、「すべて (8)」フィルタに戻してください。</p>
+        </div>
+      </div>
+
+      <div class="study-workspace">
+        <!-- Quick Jump Index -->
+        <aside aria-label="単元インデックス">
+          <div class="label-en" style="margin-bottom: var(--space-xs);">TOPIC INDEX</div>
+          <div class="topic-nav" id="topic-index-nav">
+            <button type="button" class="topic-nav-item is-active" data-target="topic-1" onclick="jumpToTopic('topic-1')">
+              <span>01. アナログとデジタル</span>
+              <span class="topic-status mono-num" id="nav-status-topic-1">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-2" onclick="jumpToTopic('topic-2')">
+              <span>02. 16進法・基数変換</span>
+              <span class="topic-status mono-num" id="nav-status-topic-2">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-3" onclick="jumpToTopic('topic-3')">
+              <span>03. 標本化・量子化・符号化</span>
+              <span class="topic-status mono-num" id="nav-status-topic-3">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-4" onclick="jumpToTopic('topic-4')">
+              <span>04. 論理回路・真理値表</span>
+              <span class="topic-status mono-num" id="nav-status-topic-4">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-5" onclick="jumpToTopic('topic-5')">
+              <span>05. CPU・メモリ・OS</span>
+              <span class="topic-status mono-num" id="nav-status-topic-5">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-6" onclick="jumpToTopic('topic-6')">
+              <span>06. 暗号・公開鍵・署名</span>
+              <span class="topic-status mono-num" id="nav-status-topic-6">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-7" onclick="jumpToTopic('topic-7')">
+              <span>07. 情報システム安全設計</span>
+              <span class="topic-status mono-num" id="nav-status-topic-7">未</span>
+            </button>
+            <button type="button" class="topic-nav-item" data-target="topic-8" onclick="jumpToTopic('topic-8')">
+              <span>08. プログラミング基礎</span>
+              <span class="topic-status mono-num" id="nav-status-topic-8">未</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Topic Cards List -->
+        <div class="topic-list" id="study-topic-list">
+          <!-- Topic 1 -->
+          <article class="topic-card" id="topic-1" data-category="data" data-keywords="アナログ デジタル AD変換 DA変換 変換誤差 2進法 2進数 電圧 磁気 光ディスク 体温計">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 01 // ANALOG &amp; DIGITAL</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">1. アナログとデジタル・コンピュータの2進表現</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-1" onclick="toggleTopicDone('topic-1')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>アナログとデジタルの定義と特徴</h4>
+                <ul>
+                  <li><strong>アナログ</strong>：連続的に変化する量を連続的な量で表現（滑らか・途切れない）。例：液柱体温計、電圧の大きさ、生演奏の音。0.1℃単位より細かい値も表現可能。</li>
+                  <li><strong>デジタル</strong>：一定間隔で区切り離散的な量で表現（階段状）。例：デジタル体温計、ピアノの鍵盤の音階、満年齢。人による読み取りの差が生じない。</li>
+                </ul>
+              </div>
+              <div class="point-box">
+                <h4>AD変換・DA変換と物理的対応</h4>
+                <ul>
+                  <li><strong>AD変換</strong>：アナログ → デジタルへの変換。元のデータの一部が失われることを<strong>変換誤差</strong>という。</li>
+                  <li><strong>DA変換</strong>：デジタル → アナログへの変換（スピーカ再生など）。</li>
+                  <li><strong>0と1の表現</strong>：電圧（0V=0 / 5V=1）、磁気（S/N極）、光ディスク表面の凹凸などで表現する。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="svg-panel">
+              <div class="label-en">VISUALIZATION // 連続量（アナログ）と離散量（デジタル）の比較</div>
+              <svg viewBox="0 0 640 150" aria-label="アナログ波形とデジタル階段波形の比較図">
+                <line x1="30" y1="125" x2="610" y2="125" class="svg-line-axis" />
+                <line x1="30" y1="20" x2="30" y2="125" class="svg-line-axis" />
+                <line x1="30" y1="55" x2="610" y2="55" class="svg-line-grid" />
+                <line x1="30" y1="90" x2="610" y2="90" class="svg-line-grid" />
+                <!-- Smooth analog wave -->
+                <path d="M 30 95 C 90 30, 150 25, 210 65 C 270 105, 330 115, 390 60 C 450 15, 520 35, 590 85" class="svg-line-analog" />
+                <!-- Stepped digital approximation -->
+                <path d="M 30 90 H 100 V 55 H 170 V 55 H 240 V 90 H 310 V 105 H 380 V 55 H 450 V 35 H 520 V 55 H 590" class="svg-line-digital" />
+                <circle cx="30" cy="90" r="4" class="svg-dot" />
+                <circle cx="100" cy="55" r="4" class="svg-dot" />
+                <circle cx="170" cy="55" r="4" class="svg-dot" />
+                <circle cx="240" cy="90" r="4" class="svg-dot" />
+                <circle cx="310" cy="105" r="4" class="svg-dot" />
+                <circle cx="380" cy="55" r="4" class="svg-dot" />
+                <circle cx="450" cy="35" r="4" class="svg-dot" />
+                <circle cx="520" cy="55" r="4" class="svg-dot" />
+                <text x="42" y="34" class="svg-text-bold">青：アナログ（滑らか・連続）</text>
+                <text x="275" y="34" class="svg-text-bold">紫：デジタル（階段状・離散 / 差が変換誤差）</text>
+                <text x="580" y="140" class="svg-text">時間</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Topic 2 -->
+          <article class="topic-card" id="topic-2" data-category="data" data-keywords="16進法 2進法 10進法 基数変換 ビット 江戸時代 貨幣 両 分 朱 ポンド オンス ドラム A B C D E F">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 02 // RADIX CONVERSION</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">2. 16進法・基数変換（2進法・10進法・16進法の相互変換）</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-2" onclick="toggleTopicDone('topic-2')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>3つの進法と位取りの仕組み</h4>
+                <ul>
+                  <li><strong>2進法</strong>：<code>0, 1</code> の2種。位は <span class="mono-num">2<sup>n</sup> (1, 2, 4, 8, 16…)</span>。江戸時代の貨幣（1両＝二分2枚＝一分4枚＝二朱8枚＝一朱16枚）と同じ重み構造。</li>
+                  <li><strong>10進法</strong>：<code>0〜9</code> の10種。位は <span class="mono-num">10<sup>n</sup> (1, 10, 100…)</span>。</li>
+                  <li><strong>16進法</strong>：<code>0〜9</code> と <code>A(10)〜F(15)</code> の16種で1桁を表現。位は <span class="mono-num">16<sup>n</sup> (1, 16, 256…)</span>。ポンド(256)・オンス(16)・ドラム(1)の換算と同じ。</li>
+                </ul>
+              </div>
+              <div class="point-box">
+                <h4>試験必出の変換テクニック</h4>
+                <ul>
+                  <li><strong>10進 → 2進 / 16進</strong>：商が0になるまで基数（2または16）で割り続け、<strong>余りを下から上へ</strong>並べる。例：<span class="mono-num">13<sub>(10)</sub> = 1101<sub>(2)</sub></span>、<span class="mono-num">59<sub>(10)</sub> = 3B<sub>(16)</sub></span>。</li>
+                  <li><strong>2進 → 16進</strong>：下位から<strong>4桁（4bit）ずつ区切って</strong>それぞれ16進1桁に直す。例：<span class="mono-num">1011 1101<sub>(2)</sub> → BD<sub>(16)</sub> = 189<sub>(10)</sub></span>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>10進数</th>
+                    <th>0〜9</th>
+                    <th>10</th>
+                    <th>11</th>
+                    <th>12</th>
+                    <th>13</th>
+                    <th>14</th>
+                    <th>15</th>
+                    <th>16</th>
+                    <th>255</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>16進数</strong></td>
+                    <td class="mono-num">0〜9</td>
+                    <td class="mono-num"><strong>A</strong></td>
+                    <td class="mono-num"><strong>B</strong></td>
+                    <td class="mono-num"><strong>C</strong></td>
+                    <td class="mono-num"><strong>D</strong></td>
+                    <td class="mono-num"><strong>E</strong></td>
+                    <td class="mono-num"><strong>F</strong></td>
+                    <td class="mono-num">10</td>
+                    <td class="mono-num">FF</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2進数 (4bit)</strong></td>
+                    <td class="mono-num">0000〜1001</td>
+                    <td class="mono-num">1010</td>
+                    <td class="mono-num">1011</td>
+                    <td class="mono-num">1100</td>
+                    <td class="mono-num">1101</td>
+                    <td class="mono-num">1110</td>
+                    <td class="mono-num">1111</td>
+                    <td class="mono-num">10000</td>
+                    <td class="mono-num">11111111</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Interactive Radix Converter Mini-Lab -->
+            <div class="mini-lab">
+              <div class="mini-lab-head">
+                <div>
+                  <span class="label-en">INTERACTIVE LAB // 基数変換リアルタイム実験（0〜255）</span>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="setRadixDemo(13)">例: 13</button>
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="setRadixDemo(22)">例: 22</button>
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="setRadixDemo(45)">例: 45</button>
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="setRadixDemo(59)">例: 59</button>
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="setRadixDemo(189)">例: 189</button>
+                </div>
+              </div>
+              <div class="topic-grid-2">
+                <div class="field-group">
+                  <label for="radix-dec-input" class="field-label">10進数を入力（0〜255）</label>
+                  <input type="number" id="radix-dec-input" class="input-box mono-num" min="0" max="255" value="59" oninput="updateRadixLab(this.value)">
+                </div>
+                <div class="formula-box" id="radix-result-summary">
+                  10進法: 59 ／ 2進法: 00111011 ／ 16進法: 3B
+                </div>
+              </div>
+              <div class="bit-strip" id="radix-bit-strip" aria-label="8ビット表現"></div>
+              <div class="formula-box" id="radix-steps-box" style="font-size: 0.8125rem;"></div>
+            </div>
+          </article>
+
+          <!-- Topic 3 -->
+          <article class="topic-card" id="topic-3" data-category="data" data-keywords="情報量 単位 bit Byte bps 通信速度 標本化 サンプリング 量子化 符号化 デジタル化 PCM">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 03 // DIGITIZATION &amp; INFORMATION UNITS</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">3. 情報のデジタル化（標本化・量子化・符号化）と情報量の単位</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-3" onclick="toggleTopicDone('topic-3')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>情報量と通信速度の単位</h4>
+                <ul>
+                  <li><strong>bit（ビット）</strong>：情報の最小単位（0か1の2通り）。<span class="mono-num">n</span> bitで <span class="mono-num">2<sup>n</sup></span> 通りの情報を表せる。</li>
+                  <li><strong>Byte（バイト）</strong>：<span class="mono-num">1 Byte = 8 bit</span>（<span class="mono-num">2<sup>8</sup> = 256</span> 通り）。補助単位は <span class="mono-num">K → M → G → T</span>（約1000倍 / 厳密には <span class="mono-num">1024</span> 倍）。</li>
+                  <li><strong>bps（bits per second）</strong>：1秒間に伝送できるビット数（通信速度の単位）。</li>
+                </ul>
+              </div>
+              <div class="point-box">
+                <h4>音・画像のデジタル化 3ステップ</h4>
+                <ul>
+                  <li><strong>1. 標本化（サンプリング）</strong>：時間や空間を一定間隔で区切り、値をサンプリングする。</li>
+                  <li><strong>2. 量子化</strong>：取り出した値をあらかじめ決めた段階数（離散値）に丸める（ここで微小な<strong>量子化誤差</strong>が発生）。</li>
+                  <li><strong>3. 符号化（エンコード）</strong>：量子化した数値を0と1の2進数データに変換する。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="svg-panel">
+              <div class="label-en">PROCESS // アナログからデジタルへの3段階変換フロー</div>
+              <svg viewBox="0 0 640 90" aria-label="標本化・量子化・符号化の3ステップフロー図">
+                <rect x="10" y="18" width="140" height="54" class="svg-box" />
+                <text x="80" y="42" text-anchor="middle" class="svg-text-bold">1. 標本化</text>
+                <text x="80" y="60" text-anchor="middle" class="svg-text">一定間隔で区切る</text>
+                <line x1="150" y1="45" x2="180" y2="45" class="svg-arrow" />
+                <polygon points="180,41 188,45 180,49" class="svg-dot" />
+
+                <rect x="190" y="18" width="160" height="54" class="svg-box" />
+                <text x="270" y="42" text-anchor="middle" class="svg-text-bold">2. 量子化</text>
+                <text x="270" y="60" text-anchor="middle" class="svg-text">段階値へ丸め(誤差)</text>
+                <line x1="350" y1="45" x2="380" y2="45" class="svg-arrow" />
+                <polygon points="380,41 388,45 380,49" class="svg-dot" />
+
+                <rect x="390" y="18" width="235" height="54" class="svg-box-cpu" />
+                <text x="507" y="42" text-anchor="middle" class="svg-text-bold">3. 符号化 (2進数データ)</text>
+                <text x="507" y="60" text-anchor="middle" class="svg-text">01011001 10110100 ...</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Topic 4 -->
+          <article class="topic-card" id="topic-4" data-category="arch" data-keywords="論理回路 真理値表 AND OR NOT XOR 正直者 嘘つき 論理積 論理和 否定 半加算器">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 04 // LOGIC CIRCUITS &amp; TRUTH TABLES</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">4. 論理回路と真理値表（基本演算・論理パズルへの応用）</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-4" onclick="toggleTopicDone('topic-4')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>基本論理演算と加算器</h4>
+                <ul>
+                  <li><strong>AND（論理積）</strong>：両方の入力が <span class="mono-num">1</span> のときだけ <span class="mono-num">1</span>。</li>
+                  <li><strong>OR（論理和）</strong>：少なくとも一方が <span class="mono-num">1</span> なら <span class="mono-num">1</span>。</li>
+                  <li><strong>NOT（否定）</strong>：<span class="mono-num">0 ↔ 1</span> を反転させる。</li>
+                  <li><strong>XOR（排他的論理和）</strong>：2つの入力が異なるときだけ <span class="mono-num">1</span>（半加算器の「和 S」に使用。桁上がり C は AND）。</li>
+                </ul>
+              </div>
+              <div class="point-box">
+                <h4>論理パズルと真理値表の考え方</h4>
+                <ul>
+                  <li>「正直者の村と嘘つきの村」では「この道はあなたの村に続いていますか？」と1回質問する。</li>
+                  <li>村人の正体(P)と指した道(R)の一致 <span class="mono-num">(P = R)</span> が本来の真偽。嘘つき <span class="mono-num">(P=0)</span> は結果を反転(NOT)するため、指した道が正直村なら必ず「はい(1)」、嘘つき村なら「いいえ(0)」と答える。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive Truth Table Lab -->
+            <div class="mini-lab">
+              <div class="mini-lab-head">
+                <span class="label-en">INTERACTIVE LAB // 論理演算＆真理値表シミュレーター</span>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary btn-compact" id="logic-btn-a" onclick="toggleLogicInput('A')">入力 A: <span id="logic-val-a" class="mono-num">1</span></button>
+                  <button type="button" class="btn btn-secondary btn-compact" id="logic-btn-b" onclick="toggleLogicInput('B')">入力 B: <span id="logic-val-b" class="mono-num">0</span></button>
+                </div>
+              </div>
+              <div class="formula-box" id="logic-live-out">
+                AND (A·B) = 0 ／ OR (A+B) = 1 ／ XOR (A⊕B) = 1 ／ NOT A = 0
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>A</th>
+                      <th>B</th>
+                      <th>AND (論理積)</th>
+                      <th>OR (論理和)</th>
+                      <th>XOR (排他的論理和)</th>
+                      <th>NOT A (否定)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="truth-table-body">
+                    <tr data-pair="00"><td class="mono-num">0</td><td class="mono-num">0</td><td class="mono-num">0</td><td class="mono-num">0</td><td class="mono-num">0</td><td class="mono-num">1</td></tr>
+                    <tr data-pair="01"><td class="mono-num">0</td><td class="mono-num">1</td><td class="mono-num">0</td><td class="mono-num">1</td><td class="mono-num">1</td><td class="mono-num">1</td></tr>
+                    <tr data-pair="10" class="is-highlighted"><td class="mono-num">1</td><td class="mono-num">0</td><td class="mono-num">0</td><td class="mono-num">1</td><td class="mono-num">1</td><td class="mono-num">0</td></tr>
+                    <tr data-pair="11"><td class="mono-num">1</td><td class="mono-num">1</td><td class="mono-num">1</td><td class="mono-num">1</td><td class="mono-num">0</td><td class="mono-num">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic 5 -->
+          <article class="topic-card" id="topic-5" data-category="arch" data-keywords="CPU ハードウェア 5大装置 OS キャッシュメモリ 平均アクセス時間 クロック周波数 GHz 命令">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 05 // HARDWARE, CPU, MEMORY &amp; OS</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">5. ハードウェア・CPUとメモリ・OSの役割</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-5" onclick="toggleTopicDone('topic-5')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>5大装置とOSの6大管理機能</h4>
+                <ul>
+                  <li><strong>5大装置</strong>：入力・記憶・出力・演算・制御装置。<strong>演算装置＋制御装置＝中央処理装置 (CPU)</strong>。</li>
+                  <li><strong>OS（オペレーティングシステム）</strong>：ハードウェアと応用ソフトウェアの仲介役。</li>
+                  <li><strong>OSの機能</strong>：①タスク管理（実行順序・CPU割当）、②記憶（メモリ）管理、③入出力管理、④ファイル管理、⑤資源（リソース）管理、⑥ユーザ管理。</li>
+                </ul>
+              </div>
+              <div class="point-box">
+                <h4>試験頻出の性能計算公式</h4>
+                <ul>
+                  <li><strong>平均アクセス時間</strong>：<span class="mono-num">ヒット率×Tc + (1−ヒット率)×Tm</span><br>例：ヒット率0.6、キャッシュ20ns、主記憶80ns → <span class="mono-num">0.6×20 + 0.4×80 = 44 ns</span>（36ns高速化）。</li>
+                  <li><strong>1秒間の処理命令数</strong>：<span class="mono-num">クロック周波数[Hz] ÷ 1命令の平均クロック数</span><br>例：<span class="mono-num">2 GHz (=20億Hz) ÷ 0.5クロック/命令 = 40億命令/秒</span>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout">
+              <i data-lucide="cpu" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0;color:var(--primary);"></i>
+              <div style="flex:1;">
+                <strong>シミュレーター連動：</strong>上記の計算式は「03. CPUベンチマーク＆シミュレーター」タブで数値を動かしながら実験できます。
+              </div>
+              <button type="button" class="btn btn-primary btn-compact" onclick="switchPortalTab('cpu')">
+                <span>CPU実験室へ移動</span>
+                <i data-lucide="arrow-right" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Topic 6 -->
+          <article class="topic-card" id="topic-6" data-category="sec" data-keywords="暗号 共通鍵 公開鍵 秘密鍵 デジタル署名 ハッシュ値 改ざん シーザー暗号">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 06 // CRYPTOGRAPHY &amp; DIGITAL SIGNATURE</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">6. 暗号化・公開鍵暗号方式・ハッシュ値とデジタル署名</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-6" onclick="toggleTopicDone('topic-6')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>共通鍵暗号 vs 公開鍵暗号</h4>
+                <ul>
+                  <li><strong>シーザー暗号</strong>：文字を一定数ずらす暗号（例：平文 <code>ANGOU</code> を3文字ずらすと <code>DQJRX</code>）。</li>
+                  <li><strong>共通鍵暗号方式</strong>：暗号化と復号に<strong>同じ鍵</strong>を使う。高速だが安全に鍵を受け渡す課題（鍵配送問題）がある。</li>
+                  <li><strong>公開鍵暗号方式</strong>：受信者の<strong>公開鍵</strong>で暗号化し、受信者の<strong>秘密鍵</strong>で復号する。鍵の事前共有が不要。</li>
+                </ul>
+              </div>
+              <div class="point-box">
+                <h4>ハッシュ値とデジタル署名</h4>
+                <ul>
+                  <li><strong>ハッシュ値</strong>：元のデータ長によらず固定長の要約値。<strong>元のデータを逆算できない</strong>。送受信時のハッシュ値一致で<strong>改ざんの有無</strong>を判定。</li>
+                  <li><strong>デジタル署名</strong>：平文の要約文（ハッシュ値）を<strong>送信者の秘密鍵</strong>で暗号化して付加。受信者は<strong>送信者の公開鍵</strong>で検証し、「なりすましでないこと」と「改ざんがないこと」を確認する。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive Caesar Cipher Mini-Lab -->
+            <div class="mini-lab">
+              <div class="mini-lab-head">
+                <span class="label-en">INTERACTIVE LAB // シーザー暗号体験（A〜Z）</span>
+                <span class="tag tag-neutral">例題：ANGOU (+3) → DQJRX</span>
+              </div>
+              <div class="topic-grid-2">
+                <div class="field-group">
+                  <label for="caesar-text" class="field-label">平文（英大文字）</label>
+                  <input type="text" id="caesar-text" class="input-box mono-num" value="ANGOU" maxlength="20" oninput="updateCaesarLab()">
+                </div>
+                <div class="field-group">
+                  <label for="caesar-shift" class="field-label">ずらす文字数（1〜25）</label>
+                  <input type="number" id="caesar-shift" class="input-box mono-num" min="1" max="25" value="3" oninput="updateCaesarLab()">
+                </div>
+              </div>
+              <div class="formula-box" id="caesar-output">暗号文: DQJRX</div>
+            </div>
+          </article>
+
+          <!-- Topic 7 -->
+          <article class="topic-card" id="topic-7" data-category="sec" data-keywords="安全設計 フェールソフト フェールセーフ フールプルーフ バックアップ デュプレックス デュアル ホットスタンバイ コールドスタンバイ">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 07 // SYSTEM SAFETY &amp; RELIABILITY</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">7. 情報システムの安全設計と信頼性向上</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-7" onclick="toggleTopicDone('topic-7')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>設計思想・用語</th>
+                    <th>定義・目的</th>
+                    <th>授業・試験での代表事例</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>フェールソフト</strong><br><span class="label-en">Fail Soft</span></td>
+                    <td>障害発生時、<strong>機能を縮小してでも止めずに動作し続ける</strong>設計。</td>
+                    <td>予備のパラシュート、航空機の複数エンジン、予備自家発電機、火災報知器、衛星通信</td>
+                  </tr>
+                  <tr>
+                    <td><strong>フェールセーフ</strong><br><span class="label-en">Fail Safe</span></td>
+                    <td>正常な動作ができないとき、<strong>より安全を優先した動作</strong>（安全側への停止等）をする設計。</td>
+                    <td>洗濯機の蓋ロック、鉄道の踏切（故障時は遮断）、漏電遮断器（ブレーカー）、都市ガスの地震感知、パラシュート自動作動装置</td>
+                  </tr>
+                  <tr>
+                    <td><strong>フールプルーフ</strong><br><span class="label-en">Fool Proof</span></td>
+                    <td><strong>人間が誤った使い方をしても危険な状況を招かない</strong>ようにする設計。</td>
+                    <td>マグネット式電源プラグ、ガスコンロの安全装置、浴室用水栓金具、カビキラーの泡（誤飲・飛散防止）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box">
+                <h4>データ保全と二重化（デュプレックス）</h4>
+                <ul>
+                  <li><strong>バックアップ</strong>：データのコピーを別メディア等に保存し消失に備える。</li>
+                  <li><strong>デュプレックスシステム</strong>：通常は主系で処理し、障害時に従系へ切り替える方式。</li>
+                </ul>
+              </div>
+              <div class="point-box is-key">
+                <h4>スタンバイ方式とデュアルシステム</h4>
+                <ul>
+                  <li><strong>ホットスタンバイ</strong>：従系で必要プログラムを起動して待機。切替は即座だがコスト高。</li>
+                  <li><strong>コールドスタンバイ</strong>：従系は別作業か電源オフで待機。低コストだが切替に時間がかかる。</li>
+                  <li><strong>デュアルシステム</strong>：2系統が常に同じ処理を実行し結果を照合。高信頼だが高価。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic 8 -->
+          <article class="topic-card" id="topic-8" data-category="prog" data-keywords="プログラミング 関数 Python アルゴリズム 順次 分岐 反復 線形探索 二分探索">
+            <div class="topic-header">
+              <div>
+                <span class="label-en">TOPIC 08 // PROGRAMMING &amp; ALGORITHMS</span>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">8. プログラミング基礎（関数・制御構造）とアルゴリズム</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="done-btn-topic-8" onclick="toggleTopicDone('topic-8')">
+                <span>復習完了にする</span>
+                <i data-lucide="check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+
+            <div class="topic-grid-2">
+              <div class="point-box is-key">
+                <h4>数学の関数とPythonの関数（def / return）</h4>
+                <p class="helper-text" style="margin-bottom: var(--space-sm);">数学の <span class="mono-num">f(x) = x × 3.14</span> や <span class="mono-num">f(r) = r × r × 3.14</span> は、Pythonでは <code>def</code> と <code>return</code> で定義し、引数に値を渡して呼び出します。</p>
+<pre class="code-block">def enshu(x):
+    return x * 3.14
+
+print(enshu(2))   # 6.28
+
+def menseki(r):
+    return r ** 2 * 3.14
+
+print(menseki(5)) # 78.5</pre>
+              </div>
+              <div class="point-box">
+                <h4>アルゴリズムの3基本構造と探索</h4>
+                <ul>
+                  <li><strong>3つの基本構造</strong>：順次（上から実行）、選択/分岐（<code>if / else</code>）、反復（<code>for / while</code>）。</li>
+                  <li><strong>線形探索（リニアサーチ）</strong>：先頭から1つずつ調べる。データが未整列でも使えるが、最大 <span class="mono-num">n</span> 回の比較が必要。</li>
+                  <li><strong>二分探索（バイナリサーチ）</strong>：<strong>昇順/降順に整列済み</strong>のデータの中央と比較し探索範囲を毎回半分に絞る。非常に高速。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: 10問総合クイズ -->
+    <!-- ================================================================ -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="quiz-header-bar">
+        <div>
+          <span class="label-en">SECTION 02 // COMPREHENSIVE EXAM PRACTICE</span>
+          <h2 class="section-title">全分野 10問総合クイズ（4択・AI解説付き）</h2>
+          <p class="helper-text" id="quiz-status-text">回答状況：0 / 10問 回答済み（全8分野からバランスよく出題）</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-new-quiz" onclick="generateNewQuiz()">
+            <span>新しいクイズに挑戦する（リセット・再生成）</span>
+            <i data-lucide="refresh-cw" aria-hidden="true" style="width:16px;height:16px;"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-compact" id="btn-grade-quiz" onclick="gradeCurrentQuiz()">
+            <span>採点してAI解説を見る</span>
+            <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline validation notice (never uses alert) -->
+      <div id="quiz-notice" class="callout callout-warning" style="display: none;">
+        <i data-lucide="alert-circle" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0;color:var(--warning);"></i>
+        <div id="quiz-notice-text"></div>
+      </div>
+
+      <!-- Progress Dots -->
+      <div class="layer-white" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+        <span class="label-ja">問題番号ジャンプ：</span>
+        <div class="quiz-progress-dots" id="quiz-progress-dots"></div>
+      </div>
+
+      <!-- Graded Summary Container -->
+      <div id="quiz-result-summary" class="quiz-result-summary" style="display: none;"></div>
+
+      <!-- 10 Questions Container -->
+      <div class="quiz-list" id="quiz-questions-container"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: CPUベンチマーク＆シミュレーター -->
+    <!-- ================================================================ -->
+    <section id="panel-cpu" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cpu">
+      <div>
+        <span class="label-en">SECTION 03 // CPU BENCHMARK &amp; THEORETICAL SIMULATOR</span>
+        <h2 class="section-title">CPU処理速度測定＆理論値シミュレーター</h2>
+        <p class="helper-text">
+          現在のPC・ブラウザでの演算速度実測と、クロック周波数・平均クロック数（CPI）・キャッシュメモリによる理論値シミュレーションを行います。
+        </p>
+      </div>
+
+      <div class="cpu-grid-2">
+        <!-- Left: Real-time Browser CPU Benchmark -->
+        <div class="cpu-panel">
+          <div style="border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+            <span class="label-en">REAL-TIME BENCHMARK // ブラウザ演算実測</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">CPU処理速度ベンチマーク</h3>
+            <p class="helper-text">整数演算（素数判定）・浮動小数点演算・配列ソートの3種類のループを実行し、所要時間とスコアを計測します。</p>
+          </div>
+
+          <div class="field-group">
+            <label for="bench-load-select" class="field-label">負荷モード選択</label>
+            <select id="bench-load-select" class="input-box">
+              <option value="standard">標準負荷（素数上限 180,000 ／ 浮動小数点 300万回）</option>
+              <option value="heavy">高負荷（素数上限 360,000 ／ 浮動小数点 600万回）</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-run-bench" onclick="runCpuBenchmark()">
+              <span>ベンチマークを実行する</span>
+              <i data-lucide="play" aria-hidden="true" style="width:18px;height:18px;"></i>
+            </button>
+            <button type="button" class="btn btn-ghost btn-compact" id="btn-clear-bench" onclick="clearBenchmarkHistory(this)">
+              <span>履歴をクリア</span>
+            </button>
+          </div>
+
+          <div id="bench-status-bar" class="callout" style="display: none;">
+            <i data-lucide="activity" aria-hidden="true" style="width:18px;height:18px;color:var(--primary);"></i>
+            <span id="bench-status-text">計測準備中…</span>
+          </div>
+
+          <div class="sim-kpi-row">
+            <div class="sim-kpi is-primary">
+              <span class="label-en">BENCHMARK SCORE</span>
+              <div class="sim-kpi-val" id="bench-score-out">— pts</div>
+            </div>
+            <div class="sim-kpi">
+              <span class="label-en">TOTAL ELAPSED</span>
+              <div class="sim-kpi-val" id="bench-time-out">— ms</div>
+            </div>
+          </div>
+
+          <div class="bench-stage-list" id="bench-stage-list">
+            <div class="bench-stage">
+              <span>1. 素数判定ループ（整数・剰余演算）</span>
+              <span class="mono-num" id="stage-1-res">未計測</span>
+            </div>
+            <div class="bench-stage">
+              <span>2. 三角関数・平方根積和（浮動小数点）</span>
+              <span class="mono-num" id="stage-2-res">未計測</span>
+            </div>
+            <div class="bench-stage">
+              <span>3. 配列ソート＆二分探索（メモリ帯域）</span>
+              <span class="mono-num" id="stage-3-res">未計測</span>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="label-en" style="margin-bottom: var(--space-xs);">BENCHMARK HISTORY // 実測スコア履歴（最大8回）</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="bench-chart"></canvas>
+            </div>
+          </div>
+          <p class="helper-text">※JavaScriptのシングルスレッド実行時間を計測しています。ブラウザのJIT最適化や省電力モードによって数値が変動します。</p>
+        </div>
+
+        <!-- Right: Theoretical CPU Clock & CPI Simulator -->
+        <div class="cpu-panel">
+          <div style="border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+            <span class="label-en">THEORETICAL SIMULATOR // クロック＆CPI理論値</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">1秒間の命令処理数シミュレーター</h3>
+            <p class="helper-text">クロック周波数（GHz）と1命令あたりの平均クロック数（CPI）から理論上の処理性能を算出します。</p>
+          </div>
+
+          <div>
+            <span class="field-label" style="display:block;margin-bottom:var(--space-xs);">代表プリセットを読み込む</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="applySimPreset(2.0, 0.50)">教科書例題 (2.0GHz / 0.50)</button>
+              <button type="button" class="btn btn-ghost btn-compact" onclick="applySimPreset(1.8, 1.00)">省電力ノート (1.8GHz / 1.00)</button>
+              <button type="button" class="btn btn-ghost btn-compact" onclick="applySimPreset(5.0, 0.40)">高性能PC (5.0GHz / 0.40)</button>
+              <button type="button" class="btn btn-ghost btn-compact" onclick="applySimPreset(0.5, 2.00)">組込み (0.5GHz / 2.00)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="sim-clock-num" class="field-label">クロック周波数 [GHz]（0.5 〜 6.0 GHz）</label>
+            <div class="control-pair">
+              <input type="range" id="sim-clock-slider" class="range-slider" min="0.5" max="6.0" step="0.1" value="2.0" oninput="syncClockFromSlider(this.value)">
+              <input type="number" id="sim-clock-num" class="input-box mono-num" min="0.5" max="6.0" step="0.1" value="2.0" oninput="syncClockFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="sim-cpi-num" class="field-label">1命令あたりの平均クロック数 [クロック/命令]（0.25 〜 4.00）</label>
+            <div class="control-pair">
+              <input type="range" id="sim-cpi-slider" class="range-slider" min="0.25" max="4.00" step="0.05" value="0.50" oninput="syncCpiFromSlider(this.value)">
+              <input type="number" id="sim-cpi-num" class="input-box mono-num" min="0.25" max="4.00" step="0.05" value="0.50" oninput="syncCpiFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="sim-kpi-row">
+            <div class="sim-kpi is-primary">
+              <span class="label-en">INSTRUCTIONS / SEC</span>
+              <div class="sim-kpi-val" id="sim-ips-out">40.0 億命令/秒</div>
+            </div>
+            <div class="sim-kpi">
+              <span class="label-en">EXEC TIME / INSTRUCTION</span>
+              <div class="sim-kpi-val" id="sim-inst-ns-out">0.250 ns</div>
+            </div>
+            <div class="sim-kpi">
+              <span class="label-en">CLOCK SIGNALS / SEC</span>
+              <div class="sim-kpi-val" id="sim-hz-out" style="font-size:1.125rem;">2,000,000,000 回</div>
+            </div>
+            <div class="sim-kpi">
+              <span class="label-en">1 CLOCK PERIOD</span>
+              <div class="sim-kpi-val" id="sim-period-out" style="font-size:1.125rem;">0.500 ns</div>
+            </div>
+          </div>
+
+          <div class="formula-box" id="sim-formula-steps"></div>
+
+          <div class="chart-box">
+            <div class="label-en" style="margin-bottom: var(--space-xs);">SCALING CURVE // 周波数別・処理命令数推移 (現在のCPI設定)</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="sim-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cache Memory Access Time Simulator + Concept Guide -->
+      <div class="cpu-grid-2">
+        <div class="cpu-panel">
+          <div style="border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+            <span class="label-en">CACHE SIMULATOR // キャッシュ平均アクセス時間</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">キャッシュメモリ高速化シミュレーター（例題1対応）</h3>
+          </div>
+          <div class="field-group">
+            <label for="cache-hit-num" class="field-label">キャッシュヒット率 [%]（0 〜 100%）</label>
+            <div class="control-pair">
+              <input type="range" id="cache-hit-slider" class="range-slider" min="0" max="100" step="5" value="60" oninput="syncHitFromSlider(this.value)">
+              <input type="number" id="cache-hit-num" class="input-box mono-num" min="0" max="100" step="1" value="60" oninput="syncHitFromNumber(this.value)">
+            </div>
+          </div>
+          <div class="topic-grid-2">
+            <div class="field-group">
+              <label for="cache-tc-num" class="field-label">キャッシュアクセス時間 Tc [ns]</label>
+              <input type="number" id="cache-tc-num" class="input-box mono-num" min="1" max="200" value="20" oninput="updateCacheSim()">
+            </div>
+            <div class="field-group">
+              <label for="cache-tm-num" class="field-label">主記憶アクセス時間 Tm [ns]</label>
+              <input type="number" id="cache-tm-num" class="input-box mono-num" min="10" max="500" value="80" oninput="updateCacheSim()">
+            </div>
+          </div>
+          <div class="sim-kpi-row">
+            <div class="sim-kpi is-primary">
+              <span class="label-en">AVG ACCESS TIME</span>
+              <div class="sim-kpi-val" id="cache-avg-out">44.0 ns</div>
+            </div>
+            <div class="sim-kpi">
+              <span class="label-en">SPEEDUP GAIN</span>
+              <div class="sim-kpi-val" id="cache-gain-out" style="color:var(--tertiary);">36.0 ns 短縮</div>
+            </div>
+          </div>
+          <div class="formula-box" id="cache-formula-steps"></div>
+        </div>
+
+        <div class="cpu-panel">
+          <div style="border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+            <span class="label-en">CONCEPT GUIDE // CPUとクロック周波数の基本概念</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">なぜクロックとCPIが処理速度を決めるのか</h3>
+          </div>
+          <div class="point-box is-key">
+            <h4>1. クロック信号はコンピュータ内部の「メトロノーム」</h4>
+            <p class="helper-text">CPU内部の回路はクロック信号（0と1の規則的なパルス）に同期して動作します。<strong>1 Hz ＝ 1秒間に1回</strong>の信号。<strong>2 GHz（ギガヘルツ）</strong>は1秒間に20億回の信号が発生することを意味します。</p>
+          </div>
+          <div class="point-box">
+            <h4>2. なぜ「平均0.5クロック/命令」が可能になるのか？</h4>
+            <p class="helper-text">命令を「読出し・解読・実行・書込み」に分割して流れ作業にする<strong>パイプライン処理</strong>や、複数回路で同時実行する<strong>スーパースカラ</strong>により、1クロックあたり平均2命令（＝1命令0.5クロック）以上の処理が可能になります。</p>
+          </div>
+          <div class="svg-panel">
+            <div class="label-en">SCHEMATIC // クロック信号波形と5大装置の関係</div>
+            <svg viewBox="0 0 540 120" aria-label="クロック信号波形図">
+              <line x1="20" y1="90" x2="520" y2="90" class="svg-line-axis" />
+              <path d="M 20 80 H 50 V 35 H 90 V 80 H 130 V 35 H 170 V 80 H 210 V 35 H 250 V 80 H 290 V 35 H 330 V 80 H 370 V 35 H 410 V 80 H 450 V 35 H 490 V 80 H 515" class="svg-line-analog" />
+              <line x1="50" y1="22" x2="130" y2="22" class="svg-arrow" />
+              <text x="90" y="16" text-anchor="middle" class="svg-text">1周期 (1/f 秒)</text>
+              <text x="20" y="108" class="svg-text">1秒間に f 回くり返す = クロック周波数 f [Hz] （1 GHz = 10億回/秒）</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <span>高校情報I 2学期期末試験対策ポータル（アナログとデジタル／16進法／情報量／論理回路／CPUとOS／暗号・署名／安全設計／プログラミング基礎）</span>
+      <span class="mono-num">LOCAL COMPUTATION ENGINE // ZERO EXTERNAL TRACKING</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA BANK (24 curated Informatics I questions across all 8 topics)
+    // =========================================================================
+    const TOPIC_META = [
+      { id: `topic-1`, num: `01`, name: `アナログとデジタル` },
+      { id: `topic-2`, num: `02`, name: `16進法・基数変換` },
+      { id: `topic-3`, num: `03`, name: `標本化・量子化・符号化` },
+      { id: `topic-4`, num: `04`, name: `論理回路・真理値表` },
+      { id: `topic-5`, num: `05`, name: `CPU・メモリ・OS` },
+      { id: `topic-6`, num: `06`, name: `暗号・公開鍵・デジタル署名` },
+      { id: `topic-7`, num: `07`, name: `情報システム安全設計` },
+      { id: `topic-8`, num: `08`, name: `プログラミング基礎` }
+    ];
+
+    const QUESTION_BANK = [
+      // Topic 1: アナログとデジタル (3問)
+      {
+        id: `q1_1`,
+        topicId: `topic-1`,
+        topicName: `01. アナログとデジタル`,
+        prompt: `アナログデータをデジタルデータに変換することを何というか。また、その際に元のデータの一部が失われることを何というか。`,
+        choices: [
+          { text: `AD変換 ／ 変換誤差`, isCorrect: true },
+          { text: `DA変換 ／ 変換誤差`, isCorrect: false },
+          { text: `AD変換 ／ 符号化`, isCorrect: false },
+          { text: `DA変換 ／ 丸め誤差`, isCorrect: false }
+        ],
+        explanation: `アナログ（Analog）からデジタル（Digital）への変換を「AD変換」といいます。一定間隔で区切って離散的な数値に当てはめるため、元の連続データとの間に生じる差を「変換誤差（量子化誤差）」と呼びます。`,
+        tip: `AD＝Analog→Digital、DA＝Digital→Analog。頭文字の順序をそのまま覚えると確実です。`
+      },
+      {
+        id: `q1_2`,
+        topicId: `topic-1`,
+        topicName: `01. アナログとデジタル`,
+        prompt: `次の記述のうち、「アナログ表現」の特徴として正しいものはどれか。`,
+        choices: [
+          { text: `連続的に変化する量を、液柱の長さや電圧などの連続量で表現する`, isCorrect: true },
+          { text: `最小単位があり、それより細かな段階を表すことができない`, isCorrect: false },
+          { text: `測定結果を0と1の2進数で階段状に表現する`, isCorrect: false },
+          { text: `誰が測定しても人による読み取りの差が生じない`, isCorrect: false }
+        ],
+        explanation: `アナログは「連続的・滑らか・途切れない」表現です。0.1℃単位よりも小さい値も原理上は表せますが、目盛りを目視する際などに人による読み取り差が生じます。残りの3つはすべてデジタル表現の特徴です。`,
+        tip: `「ピアノの鍵盤の音階」や「満年齢」は飛び飛びの値なのでデジタル、「生演奏の音の大きさ」や「アナログ体温計の液柱」はアナログです。`
+      },
+      {
+        id: `q1_3`,
+        topicId: `topic-1`,
+        topicName: `01. アナログとデジタル`,
+        prompt: `コンピュータ内部で「0」と「1」の2進数を表現するために利用される物理現象の組み合わせとして、適切なものはどれか。`,
+        choices: [
+          { text: `電圧の高低（0V/5V）、磁気のS極/N極、光ディスク表面の凹凸`, isCorrect: true },
+          { text: `電圧の連続変化のみを用い、磁気や光は使用しない`, isCorrect: false },
+          { text: `10段階の異なる電圧（0V〜9V）をそのまま2進数とする`, isCorrect: false },
+          { text: `空気の振動の大きさを直接メモリに保存する`, isCorrect: false }
+        ],
+        explanation: `コンピュータは電圧（低い0V=0、高い5V=1）、ハードディスクなどの磁気（S/N極）、CD/DVDなどの光ディスクのピット（凹凸）といった「2つの状態」を0と1に対応させて情報を記録・処理します。`,
+        tip: `「2つの安定した物理状態」を作ることで、ノイズに強く正確なデジタル処理が可能になります。`
+      },
+
+      // Topic 2: 16進法・基数変換 (3問)
+      {
+        id: `q2_1`,
+        topicId: `topic-2`,
+        topicName: `02. 16進法・基数変換`,
+        prompt: `10進数の「45」を2進数および16進数に変換した正しい組み合わせはどれか。`,
+        choices: [
+          { text: `2進数：101101 ／ 16進数：2D`, isCorrect: true },
+          { text: `2進数：101101 ／ 16進数：2C`, isCorrect: false },
+          { text: `2進数：110101 ／ 16進数：35`, isCorrect: false },
+          { text: `2進数：101110 ／ 16進数：2E`, isCorrect: false }
+        ],
+        explanation: `45を2で割り続けると、45=32+8+4+1 = 2⁵+2³+2²+2⁰ なので 101101(2) となります。また16進法では 45 ÷ 16 = 2 余り 13。13は「D」なので 2D(16) です（2進の下位から4桁区切り 0010 / 1101 → 2 / D でも確認できます）。`,
+        tip: `10=A, 11=B, 12=C, 13=D, 14=E, 15=F の対応を迷わず書けるようにしておきましょう。`
+      },
+      {
+        id: `q2_2`,
+        topicId: `topic-2`,
+        topicName: `02. 16進法・基数変換`,
+        prompt: `2進数の「10111101(2)」を16進数および10進数に変換した組み合わせとして正しいものはどれか。`,
+        choices: [
+          { text: `16進数：BD ／ 10進数：189`, isCorrect: true },
+          { text: `16進数：DB ／ 10進数：219`, isCorrect: false },
+          { text: `16進数：BC ／ 10進数：188`, isCorrect: false },
+          { text: `16進数：AD ／ 10進数：173`, isCorrect: false }
+        ],
+        explanation: `10111101(2) を4桁ずつ区切ると「1011」と「1101」です。1011 = 8+2+1 = 11 → B、1101 = 8+4+1 = 13 → D なので BD(16)。10進数では 11×16 + 13 = 176 + 13 = 189 となります。`,
+        tip: `8桁の2進数をいきなり10進数にするより、まず4桁ずつ16進数（BD）に直してから「B×16 + D」を計算する方が速くミスが減ります。`
+      },
+      {
+        id: `q2_3`,
+        topicId: `topic-2`,
+        topicName: `02. 16進法・基数変換`,
+        prompt: `16進数の「3B(16)」を10進数に変換した値として正しいものはどれか。`,
+        choices: [
+          { text: `59`, isCorrect: true },
+          { text: `49`, isCorrect: false },
+          { text: `58`, isCorrect: false },
+          { text: `61`, isCorrect: false }
+        ],
+        explanation: `16進法の3Bは、16の位が「3」、1の位が「B(=11)」を表します。したがって 3 × 16 + 11 × 1 = 48 + 11 = 59(10) となります。`,
+        tip: `1ポンド＝16オンス＝256ドラムの単位換算と同じく、16の位が1つ増えるごとに16倍の重みを持ちます。`
+      },
+
+      // Topic 3: 標本化・量子化・符号化 (3問)
+      {
+        id: `q3_1`,
+        topicId: `topic-3`,
+        topicName: `03. 標本化・量子化・符号化`,
+        prompt: `音声や画像などのアナログ情報をデジタル化する3つの手順を、正しい順序で並べたものはどれか。`,
+        choices: [
+          { text: `標本化 → 量子化 → 符号化`, isCorrect: true },
+          { text: `量子化 → 標本化 → 符号化`, isCorrect: false },
+          { text: `符号化 → 標本化 → 量子化`, isCorrect: false },
+          { text: `標本化 → 符号化 → 量子化`, isCorrect: false }
+        ],
+        explanation: `まず一定間隔で区切って値を取り出す「標本化（サンプリング）」を行い、次にその値を決められた段階数に丸める「量子化」、最後に0と1の2進数に置き換える「符号化」を行います。`,
+        tip: `語呂合わせ的に「ひょう（標本化）→りょう（量子化）→ふ（符号化）」の順で確実に覚えましょう。`
+      },
+      {
+        id: `q3_2`,
+        topicId: `topic-3`,
+        topicName: `03. 標本化・量子化・符号化`,
+        prompt: `1 Byte（バイト）は何 bit（ビット）であり、何通りの情報を表現できるか。`,
+        choices: [
+          { text: `8 bit ／ 256通り`, isCorrect: true },
+          { text: `8 bit ／ 128通り`, isCorrect: false },
+          { text: `16 bit ／ 256通り`, isCorrect: false },
+          { text: `4 bit ／ 16通り`, isCorrect: false }
+        ],
+        explanation: `1 Byte = 8 bit です。1 bit で 0/1 の2通りを表せるため、8 bit では 2⁸ = 256通りの情報を表現できます。`,
+        tip: `通信速度の単位 bps は「bits per second」なので、Byte単位のファイルを送る時間は「Byte数 × 8 ÷ bps」で計算します。`
+      },
+      {
+        id: `q3_3`,
+        topicId: `topic-3`,
+        topicName: `03. 標本化・量子化・符号化`,
+        prompt: `データ量 6 MB（メガバイト）のファイルを、通信速度 24 Mbps の回線で理論上送信するのにかかる時間は何秒か。（ただし 1 M = 10⁶ とする）`,
+        choices: [
+          { text: `2秒`, isCorrect: true },
+          { text: `0.25秒`, isCorrect: false },
+          { text: `4秒`, isCorrect: false },
+          { text: `16秒`, isCorrect: false }
+        ],
+        explanation: `ファイルサイズ 6 MB をビットに直すと 6 × 8 = 48 Mbit になります。これを通信速度 24 Mbps（1秒あたり24 Mbit）で割ると、48 ÷ 24 = 2秒となります。`,
+        tip: `B（大文字＝バイト）と b（小文字＝ビット）の違いを見落とさないことが最重要ポイントです。`
+      },
+
+      // Topic 4: 論理回路・真理値表 (3問)
+      {
+        id: `q4_1`,
+        topicId: `topic-4`,
+        topicName: `04. 論理回路・真理値表`,
+        prompt: `2つの入力 A と B が「異なる値のときだけ 1、同じ値のときは 0」を出力する論理演算はどれか。`,
+        choices: [
+          { text: `XOR（排他的論理和）`, isCorrect: true },
+          { text: `AND（論理積）`, isCorrect: false },
+          { text: `OR（論理和）`, isCorrect: false },
+          { text: `NAND（否定論理積）`, isCorrect: false }
+        ],
+        explanation: `XOR（排他的論理和）は (A=1, B=0) または (A=0, B=1) のとき 1、(0,0) や (1,1) のときは 0 を出力します。2進数の1桁の足し算（半加算器）の「和 S」を求める回路にも使われます。`,
+        tip: `半加算器は「和 S ＝ XOR」「桁上がり C ＝ AND」の組み合わせで作られます。`
+      },
+      {
+        id: `q4_2`,
+        topicId: `topic-4`,
+        topicName: `04. 論理回路・真理値表`,
+        prompt: `「正直者の村と嘘つきの村」の論理パズルで、分かれ道の一方を指して「この道はあなたの村に続いていますか？」と尋ねた。村人が嘘つき村の住人(P=0)で、指した道が正直村(R=1)だったとき、村人の回答はどうなるか。`,
+        choices: [
+          { text: `本来の真偽は「偽(0)」なので、嘘をついて反転し「はい(1)」と答える`, isCorrect: true },
+          { text: `本来の真偽は「真(1)」なので、嘘をついて反転し「いいえ(0)」と答える`, isCorrect: false },
+          { text: `正直村を指したので正直に「はい(1)」と答える`, isCorrect: false },
+          { text: `嘘つきなので常に「いいえ(0)」と答える`, isCorrect: false }
+        ],
+        explanation: `嘘つき村の住人にとって「正直村の道」は自分の村ではないため、本来の事実は「いいえ（偽：0）」です。しかし嘘つきは答えを反転させる（NOT演算）ため、「はい（1）」と答えます。結果として正直者でも嘘つきでも、正直村を指せば「はい」になります。`,
+        tip: `真理値表を書くと、PとRが一致する(P=R)ときに反転するかどうかで一目で整理できます。`
+      },
+      {
+        id: `q4_3`,
+        topicId: `topic-4`,
+        topicName: `04. 論理回路・真理値表`,
+        prompt: `入力 A = 1, B = 0 のとき、「(A AND B) OR (NOT B)」の出力結果はどれか。`,
+        choices: [
+          { text: `1`, isCorrect: true },
+          { text: `0`, isCorrect: false },
+          { text: `AとBのどちらにも一致しない`, isCorrect: false },
+          { text: `計算できない`, isCorrect: false }
+        ],
+        explanation: `まずカッコ内を計算します。A AND B = 1 AND 0 = 0。次に NOT B = NOT 0 = 1。最後に 0 OR 1 = 1 となります。`,
+        tip: `複雑な論理式は、内側のカッコや NOT から順番に 0/1 を当てはめて計算すれば確実です。`
+      },
+
+      // Topic 5: CPU・メモリ・OS (3問)
+      {
+        id: `q5_1`,
+        topicId: `topic-5`,
+        topicName: `05. CPU・メモリ・OS`,
+        prompt: `クロック周波数 2 GHz で動作し、1命令を平均 0.5 クロックで実行できるCPUがある。このCPUが1秒間に処理できる命令数はいくつか。`,
+        choices: [
+          { text: `40億命令/秒`, isCorrect: true },
+          { text: `10億命令/秒`, isCorrect: false },
+          { text: `20億命令/秒`, isCorrect: false },
+          { text: `4億命令/秒`, isCorrect: false }
+        ],
+        explanation: `2 GHz = 2,000,000,000（20億）クロック/秒です。1命令あたり0.5クロックかかるため、2,000,000,000 ÷ 0.5 = 4,000,000,000（40億）命令/秒を処理できます。`,
+        tip: `0.5で割る＝2倍になる、とイメージすると検算ミスを防げます。`
+      },
+      {
+        id: `q5_2`,
+        topicId: `topic-5`,
+        topicName: `05. CPU・メモリ・OS`,
+        prompt: `キャッシュメモリのヒット率が 0.6、キャッシュへのアクセス時間が 20 ナノ秒、主記憶装置へのアクセス時間が 80 ナノ秒のとき、平均アクセス時間は何ナノ秒か。`,
+        choices: [
+          { text: `44 ナノ秒`, isCorrect: true },
+          { text: `50 ナノ秒`, isCorrect: false },
+          { text: `36 ナノ秒`, isCorrect: false },
+          { text: `60 ナノ秒`, isCorrect: false }
+        ],
+        explanation: `平均アクセス時間 ＝ 0.6 × 20 + (1 − 0.6) × 80 ＝ 12 + 32 ＝ 44 ナノ秒です。主記憶のみ（80ナノ秒）と比べ、平均で 80 − 44 ＝ 36 ナノ秒速くなっています。`,
+        tip: `問題が「平均アクセス時間」を聞いているのか、「何秒速くなったか（短縮時間）」を聞いているのか必ず確認しましょう。`
+      },
+      {
+        id: `q5_3`,
+        topicId: `topic-5`,
+        topicName: `05. CPU・メモリ・OS`,
+        prompt: `OS（オペレーティングシステム）の管理機能のうち、「ソフトウェアの実行順序やCPUへの割り当てなどを管理する機能」を何というか。`,
+        choices: [
+          { text: `タスク管理`, isCorrect: true },
+          { text: `記憶（メモリ）管理`, isCorrect: false },
+          { text: `ファイル管理`, isCorrect: false },
+          { text: `入出力管理`, isCorrect: false }
+        ],
+        explanation: `実行中のプログラムや処理単位を「タスク（ジョブ/プロセス）」と呼び、どのタスクにいつCPUを割り当てるかを制御するのが「タスク管理」です。`,
+        tip: `CPUの5大装置は「入力・記憶・出力・演算・制御」で、演算＋制御＝CPUであることもセットで押さえましょう。`
+      },
+
+      // Topic 6: 暗号・公開鍵・署名 (3問)
+      {
+        id: `q6_1`,
+        topicId: `topic-6`,
+        topicName: `06. 暗号・公開鍵・デジタル署名`,
+        prompt: `デジタル署名において、送信者が署名を生成する際に使う鍵と、受信者が署名を検証する際に使う鍵の正しい組み合わせはどれか。`,
+        choices: [
+          { text: `生成：送信者の秘密鍵 ／ 検証：送信者の公開鍵`, isCorrect: true },
+          { text: `生成：受信者の公開鍵 ／ 検証：受信者の秘密鍵`, isCorrect: false },
+          { text: `生成：送信者の公開鍵 ／ 検証：送信者の秘密鍵`, isCorrect: false },
+          { text: `生成：共通鍵 ／ 検証：受信者の公開鍵`, isCorrect: false }
+        ],
+        explanation: `デジタル署名は「送信者本人しか作れない」ことを証明するため、平文の要約文（ハッシュ値）を「送信者の秘密鍵」で暗号化して署名を作成します。受信者は誰にでも開かれた「送信者の公開鍵」で検証します。`,
+        tip: `秘密通信（暗号化）＝「受信者の公開鍵→受信者の秘密鍵」、デジタル署名＝「送信者の秘密鍵→送信者の公開鍵」と対比させると整理できます。`
+      },
+      {
+        id: `q6_2`,
+        topicId: `topic-6`,
+        topicName: `06. 暗号・公開鍵・デジタル署名`,
+        prompt: `ハッシュ関数を使って求められる「ハッシュ値」の性質として、正しい記述はどれか。`,
+        choices: [
+          { text: `元のデータの大きさによらず固定長の値となり、ハッシュ値から元のデータを逆算できない`, isCorrect: true },
+          { text: `元のデータが大きいほどハッシュ値も長くなり、復号鍵を使えば元に戻せる`, isCorrect: false },
+          { text: `データを少し改ざんしてもハッシュ値は必ず同じ値に保たれる`, isCorrect: false },
+          { text: `文字を3文字ずつ後ろにずらす暗号方式によって計算される`, isCorrect: false }
+        ],
+        explanation: `ハッシュ値は「固定長」「一方向性（逆算不可）」「元のデータが1文字でも変わると全く違う値になる」という性質を持ち、送信時と受信時のハッシュ値を比べることで改ざん検知に使われます。`,
+        tip: `デジタル署名では、大きな平文そのままではなく圧縮した要約文（ハッシュ値）に対して署名処理を行います。`
+      },
+      {
+        id: `q6_3`,
+        topicId: `topic-6`,
+        topicName: `06. 暗号・公開鍵・デジタル署名`,
+        prompt: `アルファベットを3文字後ろにずらすシーザー暗号を用いて、平文「ANGOU」を暗号化した結果はどれか。`,
+        choices: [
+          { text: `DQJRX`, isCorrect: true },
+          { text: `DQIQX`, isCorrect: false },
+          { text: `CPHPV`, isCorrect: false },
+          { text: `ERKSY`, isCorrect: false }
+        ],
+        explanation: `A→B,C,D(D)、N→O,P,Q(Q)、G→H,I,J(J)、O→P,Q,R(R)、U→V,W,X(X) となるため、暗号文は「DQJRX」となります。`,
+        tip: `1文字ずつ指で数えるときは「元の文字の次を1」として数え間違いを防ぎましょう。`
+      },
+
+      // Topic 7: 情報システム安全設計 (3問)
+      {
+        id: `q7_1`,
+        topicId: `topic-7`,
+        topicName: `07. 情報システム安全設計`,
+        prompt: `「人間が誤った使い方をしても、危険な状況を招かないように設計すること」を何というか。事例としてマグネット式電源プラグやガスコンロの安全装置がある。`,
+        choices: [
+          { text: `フールプルーフ`, isCorrect: true },
+          { text: `フェールセーフ`, isCorrect: false },
+          { text: `フェールソフト`, isCorrect: false },
+          { text: `フォールトトレランス`, isCorrect: false }
+        ],
+        explanation: `誤操作（ヒューマンエラー）を防ぐ設計が「フールプルーフ（Fool Proof）」、故障時に安全な側へ倒すのが「フェールセーフ」、機能を落として運転継続するのが「フェールソフト」です。`,
+        tip: `洗濯機の蓋が開くと止まる＝「フェールセーフ」、電子レンジの扉が開いたままでは加熱開始できない＝「フールプルーフ」など、観点の違いに注意しましょう。`
+      },
+      {
+        id: `q7_2`,
+        topicId: `topic-7`,
+        topicName: `07. 情報システム安全設計`,
+        prompt: `「障害発生時、機能を縮小してでもシステムを止めることなく動作し続けるようにすること」を指す用語と事例の組み合わせはどれか。`,
+        choices: [
+          { text: `フェールソフト ／ 航空機の複数エンジン・予備の自家発電機`, isCorrect: true },
+          { text: `フェールセーフ ／ 予備のパラシュート・火災報知器`, isCorrect: false },
+          { text: `フールプルーフ ／ 鉄道の踏切・漏電遮断器`, isCorrect: false },
+          { text: `フェールソフト ／ 洗濯機の蓋・マグネット式プラグ`, isCorrect: false }
+        ],
+        explanation: `機能を縮退させてでも継続動作（ソフトランディング）させるのが「フェールソフト」です。航空機は1基のエンジンが故障しても残りのエンジンで飛行を続けられます。踏切やブレーカーは安全優先で停止・遮断する「フェールセーフ」です。`,
+        tip: `「ソフト＝動き続ける」「セーフ＝安全に止める」「フール＝人間のミス防止」で切り分けます。`
+      },
+      {
+        id: `q7_3`,
+        topicId: `topic-7`,
+        topicName: `07. 情報システム安全設計`,
+        prompt: `システムの二重化構成のうち、「従系は必要なプログラムを起動した状態で待機し、主系が故障した際に即座に引き継げる反面、コストがかかる方式」はどれか。`,
+        choices: [
+          { text: `ホットスタンバイ（デュプレックスシステム）`, isCorrect: true },
+          { text: `コールドスタンバイ（デュプレックスシステム）`, isCorrect: false },
+          { text: `デュアルシステム`, isCorrect: false },
+          { text: `コールドバックアップ`, isCorrect: false }
+        ],
+        explanation: `待機系（従系）が常にプログラムを起動して温まった状態なのが「ホットスタンバイ」です。電源オフや別作業で待機するのが「コールドスタンバイ」、2系統が常に同じ処理を行い結果を照合するのが「デュアルシステム」です。`,
+        tip: `デュプレックス（主系＋待機系）とデュアル（2系統同時並列＋照合）の区別は定期テストの定番です。`
+      },
+
+      // Topic 8: プログラミング基礎 (3問)
+      {
+        id: `q8_1`,
+        topicId: `topic-8`,
+        topicName: `08. プログラミング基礎`,
+        prompt: `半径 r を引数として受け取り、円の面積（円周率 3.14）を返すPythonの関数定義として正しいものはどれか。`,
+        choices: [
+          { text: `def menseki(r): return r ** 2 * 3.14`, isCorrect: true },
+          { text: `def menseki(r): print(r ^ 2 * 3.14)`, isCorrect: false },
+          { text: `function menseki(r): return r * 2 * 3.14`, isCorrect: false },
+          { text: `def menseki(): return r * r * 3.14`, isCorrect: false }
+        ],
+        explanation: `Pythonの関数定義は「def 関数名(引数):」、累乗は「**」、呼び出し元に値を返すのは「return」を使います。「r ^ 2」はべき乗ではなくビット排他的論理和になるため誤りです。`,
+        tip: `「print(...)」は画面に表示するだけで値を返しません。数学の f(r) の値を式で使う場合は必ず「return」が必要です。`
+      },
+      {
+        id: `q8_2`,
+        topicId: `topic-8`,
+        topicName: `08. プログラミング基礎`,
+        prompt: `「データが昇順に並んでいる」という条件が必要だが、毎回中央の値と比較して探索範囲を半分ずつ狭めるため非常に高速な探索アルゴリズムはどれか。`,
+        choices: [
+          { text: `二分探索（バイナリサーチ）`, isCorrect: true },
+          { text: `線形探索（リニアサーチ）`, isCorrect: false },
+          { text: `バブルソート`, isCorrect: false },
+          { text: `順次構造探索`, isCorrect: false }
+        ],
+        explanation: `整列済み（ソート済み）のリストに対して中央値と比較し探索範囲を1/2に絞っていく手法を「二分探索（バイナリサーチ）」といいます。1000件のデータでも最大10回程度の比較で見つかります。`,
+        tip: `整列されていないデータに使えるのは「線形探索」、整列済み限定で高速なのが「二分探索」です。`
+      },
+      {
+        id: `q8_3`,
+        topicId: `topic-8`,
+        topicName: `08. プログラミング基礎`,
+        prompt: `次のPythonプログラムを実行したとき、画面に表示される数値はどれか。\ndef calc(a, b):\n    return a * 2 + b\nx = calc(3, 4)\nprint(calc(x, 1))`,
+        choices: [
+          { text: `21`, isCorrect: true },
+          { text: `11`, isCorrect: false },
+          { text: `10`, isCorrect: false },
+          { text: `15`, isCorrect: false }
+        ],
+        explanation: `まず calc(3, 4) が呼ばれ、3 * 2 + 4 = 10 が x に代入されます。次に calc(10, 1) が呼ばれ、10 * 2 + 1 = 21 が返されて表示されます。`,
+        tip: `関数の戻り値が別の関数呼び出しの引数に使われるパターンは、1ステップずつ値をメモしながらトレースしましょう。`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      activeTab: `study`,
+      completedTopics: [],
+      quiz: {
+        setNumber: 1,
+        questions: [], // { questionId, choiceOrder: [idx...], selectedIdx: null | number }
+        graded: false,
+        lastScore: null
+      },
+      benchHistory: [], // { label, score, totalMs, s1, s2, s3 }
+      sim: {
+        clockGhz: 2.0,
+        cpi: 0.50,
+        hitRate: 60,
+        tcNs: 20,
+        tmNs: 80
+      }
+    };
+
+    let benchChartInstance = null;
+    let simChartInstance = null;
+    let isBenchmarkRunning = false;
+    let logicInputA = 1;
+    let logicInputB = 0;
+
+    // =========================================================================
+    // 3. STATE PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in non-shim preview
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            if (loaded.activeTab) appState.activeTab = loaded.activeTab;
+            if (Array.isArray(loaded.completedTopics)) appState.completedTopics = loaded.completedTopics;
+            if (loaded.quiz && Array.isArray(loaded.quiz.questions) && loaded.quiz.questions.length === 10) {
+              appState.quiz = loaded.quiz;
+            }
+            if (Array.isArray(loaded.benchHistory)) appState.benchHistory = loaded.benchHistory;
+            if (loaded.sim && typeof loaded.sim === `object`) {
+              appState.sim = Object.assign({}, appState.sim, loaded.sim);
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================================
+    // 4. PORTAL NAVIGATION & KPI SYNC
+    // =========================================================================
+    function switchPortalTab(tabId) {
+      const tabs = [`study`, `quiz`, `cpu`];
+      if (!tabs.includes(tabId)) return;
+      appState.activeTab = tabId;
+
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, t === tabId);
+          btn.setAttribute(`aria-selected`, t === tabId ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`is-active`, t === tabId);
+        }
+      });
+
+      if (tabId === `cpu`) {
+        // Ensure charts resize cleanly when tab becomes visible
+        setTimeout(() => {
+          renderBenchmarkChart();
+          renderSimChart();
+        }, 30);
+      }
+      saveAppState();
+    }
+
+    function updateHeaderKpis() {
+      const doneCount = appState.completedTopics.length;
+      const studyVal = document.getElementById(`kpi-study-val`);
+      const studyBar = document.getElementById(`kpi-study-bar`);
+      const studySub = document.getElementById(`kpi-study-sub`);
+      if (studyVal) studyVal.textContent = `${doneCount} / 8 分野`;
+      if (studyBar) studyBar.style.width = `${Math.round((doneCount / 8) * 100)}%`;
+      if (studySub) {
+        studySub.textContent = doneCount === 8 ? `全8分野の復習が完了しました！` : `残り ${8 - doneCount} 分野の復習が可能`;
+      }
+
+      const quizVal = document.getElementById(`kpi-quiz-val`);
+      const quizSub = document.getElementById(`kpi-quiz-sub`);
+      if (quizVal && quizSub) {
+        if (appState.quiz.lastScore !== null) {
+          quizVal.textContent = `${appState.quiz.lastScore} / 10 問`;
+          quizSub.textContent = `正答率 ${appState.quiz.lastScore * 10}%（第${appState.quiz.setNumber}回）`;
+        } else {
+          quizVal.textContent = `未受験`;
+          quizSub.textContent = `全8分野から10問出題`;
+        }
+      }
+
+      const benchVal = document.getElementById(`kpi-bench-val`);
+      const benchSub = document.getElementById(`kpi-bench-sub`);
+      if (benchVal && benchSub) {
+        if (appState.benchHistory.length > 0) {
+          const latest = appState.benchHistory[appState.benchHistory.length - 1];
+          benchVal.textContent = `${latest.score.toLocaleString()} pts`;
+          benchSub.textContent = `最新合計: ${latest.totalMs.toFixed(1)} ms`;
+        } else {
+          benchVal.textContent = `未計測`;
+          benchSub.textContent = `ループ演算・処理時間計測`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. SECTION 1: STUDY GUIDE & MINI-LABS
+    // =========================================================================
+    let currentStudyCat = `all`;
+    let currentStudySearch = ``;
+
+    function filterStudyCategory(cat) {
+      currentStudyCat = cat;
+      const btns = document.querySelectorAll(`.filter-btn`);
+      btns.forEach((b) => {
+        b.classList.toggle(`is-active`, b.dataset.cat === cat);
+      });
+      applyStudyFilters();
+    }
+
+    function filterStudyKeyword(val) {
+      currentStudySearch = (val || ``).trim().toLowerCase();
+      applyStudyFilters();
+    }
+
+    function applyStudyFilters() {
+      const cards = document.querySelectorAll(`.topic-card`);
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const cat = card.dataset.category || ``;
+        const keywords = (card.dataset.keywords || ``).toLowerCase() + ` ` + card.textContent.toLowerCase();
+        const catMatch = currentStudyCat === `all` || cat === currentStudyCat;
+        const searchMatch = !currentStudySearch || keywords.includes(currentStudySearch);
+        const show = catMatch && searchMatch;
+        card.style.display = show ? `grid` : `none`;
+        if (show) visibleCount++;
+      });
+      const emptyMsg = document.getElementById(`study-empty-msg`);
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? `flex` : `none`;
+      }
+    }
+
+    function jumpToTopic(topicId) {
+      // Ensure filter allows seeing the target card
+      const card = document.getElementById(topicId);
+      if (card && card.style.display === `none`) {
+        filterStudyCategory(`all`);
+        const searchInput = document.getElementById(`study-search`);
+        if (searchInput) searchInput.value = ``;
+        currentStudySearch = ``;
+        applyStudyFilters();
+      }
+      const navBtns = document.querySelectorAll(`.topic-nav-item`);
+      navBtns.forEach((b) => {
+        b.classList.toggle(`is-active`, b.dataset.target === topicId);
+      });
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleTopicDone(topicId) {
+      const idx = appState.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        appState.completedTopics.push(topicId);
+      } else {
+        appState.completedTopics.splice(idx, 1);
+      }
+      syncTopicDoneUI();
+      updateHeaderKpis();
+      saveAppState();
+    }
+
+    function syncTopicDoneUI() {
+      TOPIC_META.forEach((t) => {
+        const isDone = appState.completedTopics.includes(t.id);
+        const card = document.getElementById(t.id);
+        const btn = document.getElementById(`done-btn-${t.id}`);
+        const navStatus = document.getElementById(`nav-status-${t.id}`);
+        const navItem = document.querySelector(`.topic-nav-item[data-target="${t.id}"]`);
+
+        if (card) card.classList.toggle(`is-completed`, isDone);
+        if (navItem) navItem.classList.toggle(`is-done`, isDone);
+        if (navStatus) navStatus.textContent = isDone ? `済` : `未`;
+        if (btn) {
+          const span = btn.querySelector(`span`);
+          if (span) span.textContent = isDone ? `復習完了済み` : `復習完了にする`;
+          btn.classList.toggle(`btn-primary`, isDone);
+          btn.classList.toggle(`btn-secondary`, !isDone);
+        }
+      });
+    }
+
+    // Mini-Lab 1: Radix Converter
+    function setRadixDemo(num) {
+      const input = document.getElementById(`radix-dec-input`);
+      if (input) input.value = num;
+      updateRadixLab(num);
+    }
+
+    function updateRadixLab(rawVal) {
+      let n = parseInt(rawVal, 10);
+      if (isNaN(n)) n = 0;
+      if (n < 0) n = 0;
+      if (n > 255) n = 255;
+
+      const binStr = n.toString(2).padStart(8, `0`);
+      const hexStr = n.toString(16).toUpperCase().padStart(2, `0`);
+      const summary = document.getElementById(`radix-result-summary`);
+      if (summary) {
+        summary.textContent = `10進法: ${n} ／ 2進法: ${binStr} ／ 16進法: ${hexStr} (0x${hexStr})`;
+      }
+
+      const strip = document.getElementById(`radix-bit-strip`);
+      if (strip) {
+        const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+        strip.innerHTML = weights.map((w, i) => {
+          const bit = binStr[i];
+          return `<div class="bit-cell ${bit === `1` ? `is-on` : ``}">
+            <span class="bit-weight">${w}</span>
+            <span class="bit-val">${bit}</span>
+          </div>`;
+        }).join(``);
+      }
+
+      const stepsBox = document.getElementById(`radix-steps-box`);
+      if (stepsBox) {
+        let cur = n;
+        const binSteps = [];
+        if (cur === 0) {
+          binSteps.push(`2 ) 0 … 余り 0`);
+        } else {
+          while (cur > 0) {
+            const rem = cur % 2;
+            const next = Math.floor(cur / 2);
+            binSteps.push(`2 ) ${cur} → 商 ${next} … 余り ${rem}`);
+            cur = next;
+          }
+        }
+        const hiNib = binStr.slice(0, 4);
+        const loNib = binStr.slice(4, 8);
+        const hiHex = parseInt(hiNib, 2).toString(16).toUpperCase();
+        const loHex = parseInt(loNib, 2).toString(16).toUpperCase();
+        stepsBox.innerHTML = `<div><strong>2進変換（余りを下から上へ）：</strong> ${binSteps.join(` ／ `)}</div>
+          <div style="margin-top:var(--space-xs);"><strong>4bit区切りで16進変換：</strong> [${hiNib}] [${loNib}] → [${hiHex}] [${loHex}] ＝ ${hexStr}<sub>(16)</sub></div>`;
+      }
+    }
+
+    // Mini-Lab 2: Truth Table
+    function toggleLogicInput(which) {
+      if (which === `A`) logicInputA = logicInputA === 1 ? 0 : 1;
+      if (which === `B`) logicInputB = logicInputB === 1 ? 0 : 1;
+      updateLogicLab();
+    }
+
+    function updateLogicLab() {
+      const valA = document.getElementById(`logic-val-a`);
+      const valB = document.getElementById(`logic-val-b`);
+      if (valA) valA.textContent = String(logicInputA);
+      if (valB) valB.textContent = String(logicInputB);
+
+      const andRes = logicInputA & logicInputB;
+      const orRes = logicInputA | logicInputB;
+      const xorRes = logicInputA ^ logicInputB;
+      const notARes = logicInputA === 1 ? 0 : 1;
+
+      const out = document.getElementById(`logic-live-out`);
+      if (out) {
+        out.textContent = `AND (A·B) = ${andRes} ／ OR (A+B) = ${orRes} ／ XOR (A⊕B) = ${xorRes} ／ NOT A = ${notARes}`;
+      }
+
+      const key = `${logicInputA}${logicInputB}`;
+      const rows = document.querySelectorAll(`#truth-table-body tr`);
+      rows.forEach((tr) => {
+        tr.classList.toggle(`is-highlighted`, tr.dataset.pair === key);
+      });
+    }
+
+    // Mini-Lab 3: Caesar Cipher
+    function updateCaesarLab() {
+      const textEl = document.getElementById(`caesar-text`);
+      const shiftEl = document.getElementById(`caesar-shift`);
+      const outEl = document.getElementById(`caesar-output`);
+      if (!textEl || !shiftEl || !outEl) return;
+
+      const raw = (textEl.value || ``).toUpperCase().replace(/[^A-Z]/g, ``);
+      let shift = parseInt(shiftEl.value, 10);
+      if (isNaN(shift)) shift = 3;
+      shift = ((shift % 26) + 26) % 26;
+
+      let cipher = ``;
+      for (let i = 0; i < raw.length; i++) {
+        const code = raw.charCodeAt(i) - 65;
+        cipher += String.fromCharCode(((code + shift) % 26) + 65);
+      }
+      outEl.textContent = raw.length > 0 ? `平文「${raw}」 (+${shift}文字) → 暗号文「${cipher}」` : `英字（A〜Z）を入力してください`;
+    }
+
+    // =========================================================================
+    // 6. SECTION 2: 10-QUESTION COMPREHENSIVE QUIZ
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildBalancedTenQuestions() {
+      // Pick 1 random question from each of the 8 topics, then 2 additional unique questions
+      const picked = [];
+      const usedIds = new Set();
+
+      TOPIC_META.forEach((meta) => {
+        const pool = QUESTION_BANK.filter((q) => q.topicId === meta.id);
+        const choice = pool[Math.floor(Math.random() * pool.length)];
+        if (choice) {
+          picked.push(choice);
+          usedIds.add(choice.id);
+        }
+      });
+
+      const remaining = shuffleArray(QUESTION_BANK.filter((q) => !usedIds.has(q.id)));
+      while (picked.length < 10 && remaining.length > 0) {
+        picked.push(remaining.shift());
+      }
+
+      const ordered = shuffleArray(picked);
+      return ordered.map((q) => {
+        const choiceOrder = shuffleArray([0, 1, 2, 3]);
+        return {
+          questionId: q.id,
+          choiceOrder: choiceOrder,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function generateNewQuiz() {
+      appState.quiz.setNumber = (appState.quiz.setNumber || 0) + 1;
+      appState.quiz.questions = buildBalancedTenQuestions();
+      appState.quiz.graded = false;
+      const notice = document.getElementById(`quiz-notice`);
+      if (notice) notice.style.display = `none`;
+      renderQuiz();
+      saveAppState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function selectQuizChoice(qPos, displayChoiceIdx) {
+      if (appState.quiz.graded) return;
+      const qState = appState.quiz.questions[qPos];
+      if (!qState) return;
+      qState.selectedIdx = displayChoiceIdx;
+      const notice = document.getElementById(`quiz-notice`);
+      if (notice) notice.style.display = `none`;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function gradeCurrentQuiz() {
+      if (appState.quiz.graded) return;
+      const unanswered = [];
+      appState.quiz.questions.forEach((q, i) => {
+        if (q.selectedIdx === null) unanswered.push(i + 1);
+      });
+
+      const notice = document.getElementById(`quiz-notice`);
+      const noticeText = document.getElementById(`quiz-notice-text`);
+      if (unanswered.length > 0) {
+        if (notice && noticeText) {
+          notice.style.display = `flex`;
+          noticeText.innerHTML = `<strong>未回答の問題があります（Q${unanswered.join(`, Q`)}）。</strong>全10問に回答してから採点ボタンを押してください。`;
+        }
+        const firstUnanswered = document.getElementById(`quiz-q-${unanswered[0] - 1}`);
+        if (firstUnanswered) firstUnanswered.scrollIntoView({ behavior: `smooth`, block: `center` });
+        return;
+      }
+
+      if (notice) notice.style.display = `none`;
+      appState.quiz.graded = true;
+
+      let score = 0;
+      appState.quiz.questions.forEach((qs) => {
+        const qData = QUESTION_BANK.find((item) => item.id === qs.questionId);
+        if (!qData) return;
+        const origIdx = qs.choiceOrder[qs.selectedIdx];
+        if (qData.choices[origIdx] && qData.choices[origIdx].isCorrect) {
+          score++;
+        }
+      });
+
+      appState.quiz.lastScore = score;
+      updateHeaderKpis();
+      renderQuiz();
+      saveAppState();
+
+      const summaryEl = document.getElementById(`quiz-result-summary`);
+      if (summaryEl) summaryEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function jumpToQuizQuestion(idx) {
+      const el = document.getElementById(`quiz-q-${idx}`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function jumpToStudyFromQuiz(topicId) {
+      switchPortalTab(`study`);
+      setTimeout(() => jumpToTopic(topicId), 60);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      const dotsEl = document.getElementById(`quiz-progress-dots`);
+      const statusText = document.getElementById(`quiz-status-text`);
+      const summaryEl = document.getElementById(`quiz-result-summary`);
+      const gradeBtn = document.getElementById(`btn-grade-quiz`);
+      if (!container || !dotsEl || !statusText || !summaryEl) return;
+
+      const qsList = appState.quiz.questions;
+      const graded = appState.quiz.graded;
+      let answeredCount = 0;
+      let correctCount = 0;
+      const topicBreakdown = {};
+
+      qsList.forEach((qs) => {
+        if (qs.selectedIdx !== null) answeredCount++;
+        const qData = QUESTION_BANK.find((item) => item.id === qs.questionId);
+        if (qData && graded) {
+          const origIdx = qs.choiceOrder[qs.selectedIdx];
+          const ok = Boolean(qData.choices[origIdx] && qData.choices[origIdx].isCorrect);
+          if (ok) correctCount++;
+          if (!topicBreakdown[qData.topicId]) {
+            topicBreakdown[qData.topicId] = { name: qData.topicName, total: 0, ok: 0 };
+          }
+          topicBreakdown[qData.topicId].total++;
+          if (ok) topicBreakdown[qData.topicId].ok++;
+        }
+      });
+
+      statusText.textContent = graded
+        ? `採点完了（第${appState.quiz.setNumber}回）：${correctCount} / 10 問正解`
+        : `回答状況：${answeredCount} / 10 問回答済み（第${appState.quiz.setNumber}回）`;
+
+      if (gradeBtn) {
+        gradeBtn.disabled = graded;
+      }
+
+      // Render progress dots
+      dotsEl.innerHTML = qsList.map((qs, idx) => {
+        let cls = `q-dot`;
+        if (graded) {
+          const qData = QUESTION_BANK.find((item) => item.id === qs.questionId);
+          const origIdx = qs.choiceOrder[qs.selectedIdx];
+          const ok = qData && qData.choices[origIdx] && qData.choices[origIdx].isCorrect;
+          cls += ok ? ` is-correct` : ` is-wrong`;
+        } else if (qs.selectedIdx !== null) {
+          cls += ` is-answered`;
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQuizQuestion(${idx})" title="Q${idx + 1}へ移動">${idx + 1}</button>`;
+      }).join(``);
+
+      // Render result summary if graded
+      if (graded) {
+        const pct = correctCount * 10;
+        let rankMsg = `基礎をもう一歩固めましょう。間違えた単元の要点まとめを見直すのがおすすめです。`;
+        if (correctCount >= 9) rankMsg = `素晴らしい！2学期期末試験に向けて万全の理解度です。`;
+        else if (correctCount >= 7) rankMsg = `合格ライン到達！誤答した問題のポイントを復習するとさらに盤石になります。`;
+
+        const badgesHtml = Object.keys(topicBreakdown).map((tid) => {
+          const b = topicBreakdown[tid];
+          const allOk = b.ok === b.total;
+          return `<button type="button" class="tag ${allOk ? `tag-positive` : `tag-error`}" style="border:0;cursor:pointer;" onclick="jumpToStudyFromQuiz('${tid}')">
+            ${b.name}: ${b.ok}/${b.total}
+          </button>`;
+        }).join(``);
+
+        summaryEl.style.display = `grid`;
+        summaryEl.innerHTML = `
+          <div class="quiz-result-grid">
+            <div>
+              <span class="label-en">FINAL RESULT // 採点結果</span>
+              <div class="quiz-score-big">${correctCount} / 10 <span style="font-size:1.125rem;">(${pct}%)</span></div>
+            </div>
+            <div>
+              <p style="margin:0 0 var(--space-sm) 0;font-weight:600;">${rankMsg}</p>
+              <div class="domain-badges">${badgesHtml}</div>
+              <p class="helper-text" style="margin-top:var(--space-xs);">※分野タグをクリックすると該当の基礎知識まとめへジャンプします。</p>
+            </div>
+          </div>`;
+      } else {
+        summaryEl.style.display = `none`;
+      }
+
+      // Render 10 questions
+      const choiceLetters = [`A`, `B`, `C`, `D`];
+      container.innerHTML = qsList.map((qs, idx) => {
+        const qData = QUESTION_BANK.find((item) => item.id === qs.questionId);
+        if (!qData) return ``;
+
+        let cardStateClass = ``;
+        let isUserCorrect = false;
+        if (graded) {
+          const origIdx = qs.choiceOrder[qs.selectedIdx];
+          isUserCorrect = Boolean(qData.choices[origIdx] && qData.choices[origIdx].isCorrect);
+          cardStateClass = isUserCorrect ? `state-correct` : `state-wrong`;
+        }
+
+        const choicesHtml = qs.choiceOrder.map((origIdx, dispIdx) => {
+          const choiceObj = qData.choices[origIdx];
+          const isSelected = qs.selectedIdx === dispIdx;
+          let btnCls = `choice-btn`;
+          if (graded) {
+            if (choiceObj.isCorrect) btnCls += ` is-correct-choice`;
+            else if (isSelected && !choiceObj.isCorrect) btnCls += ` is-wrong-choice`;
+          } else if (isSelected) {
+            btnCls += ` is-selected`;
+          }
+          return `<button type="button" class="${btnCls}" ${graded ? `disabled` : ``} onclick="selectQuizChoice(${idx}, ${dispIdx})">
+            <span class="choice-key">${choiceLetters[dispIdx]}.</span>
+            <span>${choiceObj.text}</span>
+          </button>`;
+        }).join(``);
+
+        const expHtml = graded ? `
+          <div class="ai-explanation">
+            <div class="ai-exp-header">
+              <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>AI講師の詳細解説</span>
+            </div>
+            <p style="margin:0;">${qData.explanation}</p>
+            <p class="helper-text"><strong>試験のツボ：</strong>${qData.tip}</p>
+            <div style="margin-top:var(--space-xs);">
+              <button type="button" class="btn btn-ghost btn-compact" onclick="jumpToStudyFromQuiz('${qData.topicId}')">
+                <span>「${qData.topicName}」のまとめを確認する</span>
+                <i data-lucide="arrow-up-right" aria-hidden="true" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+          </div>` : ``;
+
+        const statusBadge = graded
+          ? (isUserCorrect ? `<span class="tag tag-positive">正解</span>` : `<span class="tag tag-error">不正解</span>`)
+          : (qs.selectedIdx !== null ? `<span class="tag">選択済み</span>` : `<span class="tag tag-neutral">未回答</span>`);
+
+        return `<article class="question-card ${cardStateClass}" id="quiz-q-${idx}">
+          <div class="question-meta">
+            <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="mono-num" style="font-weight:600;color:var(--primary);">Q${String(idx + 1).padStart(2, `0`)}</span>
+              <span class="tag tag-neutral">${qData.topicName}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <p class="question-text" style="white-space:pre-line;">${qData.prompt}</p>
+          <div class="choices-grid">${choicesHtml}</div>
+          ${expHtml}
+        </article>`;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 7. SECTION 3: CPU BENCHMARK & THEORETICAL SIMULATOR
+    // =========================================================================
+    function getThemeColor(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    function yieldFrame() {
+      return new Promise((resolve) => setTimeout(resolve, 25));
+    }
+
+    async function runCpuBenchmark() {
+      if (isBenchmarkRunning) return;
+      isBenchmarkRunning = true;
+
+      const btn = document.getElementById(`btn-run-bench`);
+      const loadSelect = document.getElementById(`bench-load-select`);
+      const statusBar = document.getElementById(`bench-status-bar`);
+      const statusText = document.getElementById(`bench-status-text`);
+      if (btn) btn.disabled = true;
+      if (statusBar) statusBar.style.display = `flex`;
+
+      const mode = loadSelect ? loadSelect.value : `standard`;
+      const primeLimit = mode === `heavy` ? 360000 : 180000;
+      const fpLoops = mode === `heavy` ? 6000000 : 3000000;
+      const sortSize = mode === `heavy` ? 160000 : 80000;
+
+      // Stage 1: Prime counting (integer & modulo)
+      if (statusText) statusText.textContent = `Stage 1/3: 素数判定ループ演算を実行中（上限 ${primeLimit.toLocaleString()}）…`;
+      await yieldFrame();
+      const t1Start = performance.now();
+      let primeCount = 0;
+      for (let n = 2; n <= primeLimit; n++) {
+        let isPrime = true;
+        const limit = Math.sqrt(n) | 0;
+        for (let d = 2; d <= limit; d++) {
+          if (n % d === 0) {
+            isPrime = false;
+            break;
+          }
+        }
+        if (isPrime) primeCount++;
+      }
+      const t1Ms = Math.max(0.1, performance.now() - t1Start);
+
+      // Stage 2: Floating point math
+      if (statusText) statusText.textContent = `Stage 2/3: 浮動小数点・三角関数演算を実行中（${(fpLoops / 10000).toFixed(0)}万回）…`;
+      await yieldFrame();
+      const t2Start = performance.now();
+      let fpAcc = 0.0;
+      for (let i = 1; i <= fpLoops; i++) {
+        fpAcc += Math.sin(i * 0.0001) * Math.cos(i * 0.0002) + Math.sqrt(i);
+      }
+      const t2Ms = Math.max(0.1, performance.now() - t2Start);
+
+      // Stage 3: Array sort & binary search
+      if (statusText) statusText.textContent = `Stage 3/3: 配列ソート＆探索を実行中（${sortSize.toLocaleString()}要素）…`;
+      await yieldFrame();
+      const t3Start = performance.now();
+      const arr = new Float64Array(sortSize);
+      for (let i = 0; i < sortSize; i++) {
+        arr[i] = ((i * 1664525 + 1013904223) >>> 0) / 4294967296;
+      }
+      arr.sort();
+      let foundDummy = 0;
+      for (let q = 0; q < 2000; q++) {
+        const target = q / 2000;
+        let lo = 0;
+        let hi = sortSize - 1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (arr[mid] < target) lo = mid + 1;
+          else hi = mid - 1;
+        }
+        foundDummy += lo;
+      }
+      const t3Ms = Math.max(0.1, performance.now() - t3Start);
+
+      // Score calculation: reference baseline normalized so typical modern laptop ~1500-4000 pts
+      const totalMs = t1Ms + t2Ms + t3Ms;
+      const weightFactor = mode === `heavy` ? 2.0 : 1.0;
+      const score = Math.round((300000 * weightFactor) / totalMs + (fpAcc * 0) + (foundDummy * 0));
+
+      const s1El = document.getElementById(`stage-1-res`);
+      const s2El = document.getElementById(`stage-2-res`);
+      const s3El = document.getElementById(`stage-3-res`);
+      const scoreOut = document.getElementById(`bench-score-out`);
+      const timeOut = document.getElementById(`bench-time-out`);
+
+      if (s1El) s1El.textContent = `${t1Ms.toFixed(1)} ms (${primeCount.toLocaleString()} 素数)`;
+      if (s2El) s2El.textContent = `${t2Ms.toFixed(1)} ms (${(fpLoops / (t2Ms / 1000) / 1e6).toFixed(1)} M ops/s)`;
+      if (s3El) s3El.textContent = `${t3Ms.toFixed(1)} ms (${sortSize.toLocaleString()} 件)`;
+      if (scoreOut) scoreOut.textContent = `${score.toLocaleString()} pts`;
+      if (timeOut) timeOut.textContent = `${totalMs.toFixed(1)} ms`;
+
+      if (statusText) statusText.textContent = `計測完了：総合スコア ${score.toLocaleString()} pts（合計 ${totalMs.toFixed(1)} ms）`;
+
+      const runNum = appState.benchHistory.length + 1;
+      appState.benchHistory.push({
+        label: `#${runNum} (${mode === `heavy` ? `高` : `標準`})`,
+        score: score,
+        totalMs: Number(totalMs.toFixed(1)),
+        s1: Number(t1Ms.toFixed(1)),
+        s2: Number(t2Ms.toFixed(1)),
+        s3: Number(t3Ms.toFixed(1))
+      });
+      if (appState.benchHistory.length > 8) {
+        appState.benchHistory = appState.benchHistory.slice(-8);
+      }
+
+      updateHeaderKpis();
+      renderBenchmarkChart();
+      saveAppState();
+
+      if (btn) btn.disabled = false;
+      isBenchmarkRunning = false;
+    }
+
+    function clearBenchmarkHistory(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度クリックで消去`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `履歴をクリア`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `履歴をクリア`;
+      appState.benchHistory = [];
+      const scoreOut = document.getElementById(`bench-score-out`);
+      const timeOut = document.getElementById(`bench-time-out`);
+      if (scoreOut) scoreOut.textContent = `— pts`;
+      if (timeOut) timeOut.textContent = `— ms`;
+      updateHeaderKpis();
+      renderBenchmarkChart();
+      saveAppState();
+    }
+
+    function renderBenchmarkChart() {
+      const canvas = document.getElementById(`bench-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = appState.benchHistory.length > 0
+        ? appState.benchHistory.map((r) => r.label)
+        : [`未計測`];
+      const scores = appState.benchHistory.length > 0
+        ? appState.benchHistory.map((r) => r.score)
+        : [0];
+
+      const primaryCol = getThemeColor(`--data-1`);
+      const gridCol = getThemeColor(`--outline-variant`);
+      const tickCol = getThemeColor(`--on-surface-variant`);
+
+      if (benchChartInstance) {
+        benchChartInstance.data.labels = labels;
+        benchChartInstance.data.datasets[0].data = scores;
+        benchChartInstance.update();
+        return;
+      }
+
+      benchChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `ベンチマークスコア (pts)`,
+            data: scores,
+            backgroundColor: primaryCol,
+            borderRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: gridCol },
+              ticks: { color: tickCol }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: tickCol }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // Theoretical CPU Simulator (Dedicated Dual-Input Handlers)
+    // =========================================================================
+    function syncClockFromSlider(val) {
+      const numEl = document.getElementById(`sim-clock-num`);
+      if (numEl) numEl.value = val;
+      appState.sim.clockGhz = parseFloat(val) || 2.0;
+      updateTheoreticalSim();
+      saveAppState();
+    }
+
+    function syncClockFromNumber(val) {
+      const sliderEl = document.getElementById(`sim-clock-slider`);
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 0.5) num = 0.5;
+      if (num > 6.0) num = 6.0;
+      if (sliderEl) sliderEl.value = num;
+      appState.sim.clockGhz = num;
+      updateTheoreticalSim();
+      saveAppState();
+    }
+
+    function syncCpiFromSlider(val) {
+      const numEl = document.getElementById(`sim-cpi-num`);
+      if (numEl) numEl.value = val;
+      appState.sim.cpi = parseFloat(val) || 0.50;
+      updateTheoreticalSim();
+      saveAppState();
+    }
+
+    function syncCpiFromNumber(val) {
+      const sliderEl = document.getElementById(`sim-cpi-slider`);
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 0.25) num = 0.25;
+      if (num > 4.00) num = 4.00;
+      if (sliderEl) sliderEl.value = num;
+      appState.sim.cpi = num;
+      updateTheoreticalSim();
+      saveAppState();
+    }
+
+    function applySimPreset(ghz, cpi) {
+      appState.sim.clockGhz = ghz;
+      appState.sim.cpi = cpi;
+      const cSlider = document.getElementById(`sim-clock-slider`);
+      const cNum = document.getElementById(`sim-clock-num`);
+      const pSlider = document.getElementById(`sim-cpi-slider`);
+      const pNum = document.getElementById(`sim-cpi-num`);
+      if (cSlider) cSlider.value = ghz;
+      if (cNum) cNum.value = ghz.toFixed(1);
+      if (pSlider) pSlider.value = cpi;
+      if (pNum) pNum.value = cpi.toFixed(2);
+      updateTheoreticalSim();
+      saveAppState();
+    }
+
+    function updateTheoreticalSim() {
+      const ghz = appState.sim.clockGhz;
+      const cpi = appState.sim.cpi;
+
+      const hz = Math.round(ghz * 1e9);
+      const ips = hz / cpi;
+      const okuIps = ips / 1e8;
+      const clockPeriodNs = 1 / ghz; // 1 / (ghz * 10^9) s = (1/ghz) ns
+      const instTimeNs = clockPeriodNs * cpi;
+
+      const ipsOut = document.getElementById(`sim-ips-out`);
+      const instNsOut = document.getElementById(`sim-inst-ns-out`);
+      const hzOut = document.getElementById(`sim-hz-out`);
+      const periodOut = document.getElementById(`sim-period-out`);
+      const formulaEl = document.getElementById(`sim-formula-steps`);
+      const kpiSimVal = document.getElementById(`kpi-sim-val`);
+      const kpiSimSub = document.getElementById(`kpi-sim-sub`);
+
+      if (ipsOut) ipsOut.textContent = `${okuIps.toFixed(1)} 億命令/秒`;
+      if (instNsOut) instNsOut.textContent = `${instTimeNs.toFixed(3)} ns`;
+      if (hzOut) hzOut.textContent = `${hz.toLocaleString()} 回`;
+      if (periodOut) periodOut.textContent = `${clockPeriodNs.toFixed(3)} ns`;
+      if (kpiSimVal) kpiSimVal.textContent = `${okuIps.toFixed(1)} 億/秒`;
+      if (kpiSimSub) kpiSimSub.textContent = `${ghz.toFixed(1)} GHz / ${cpi.toFixed(2)} CPI 設定中`;
+
+      if (formulaEl) {
+        formulaEl.innerHTML = `
+          <div><strong>途中計算式：</strong></div>
+          <div>${ghz.toFixed(1)} GHz ＝ ${hz.toLocaleString()} [クロック/秒]</div>
+          <div>${hz.toLocaleString()} [クロック/秒] ÷ ${cpi.toFixed(2)} [クロック/命令] ＝ <strong>${Math.round(ips).toLocaleString()} [命令/秒]（${okuIps.toFixed(1)} 億命令/秒）</strong></div>
+          <div>1命令の実行時間 ＝ ${clockPeriodNs.toFixed(3)} ns × ${cpi.toFixed(2)} ＝ <strong>${instTimeNs.toFixed(3)} ns</strong></div>
+        `;
+      }
+
+      renderSimChart();
+    }
+
+    function renderSimChart() {
+      const canvas = document.getElementById(`sim-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const freqs = [0.5, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0];
+      const cpi = appState.sim.cpi;
+      const curGhz = appState.sim.clockGhz;
+
+      const seriesData = freqs.map((f) => Number(((f * 10) / cpi).toFixed(1)));
+      const pointRadii = freqs.map((f) => (Math.abs(f - curGhz) < 0.05 ? 7 : 3));
+
+      const primaryCol = getThemeColor(`--data-1`);
+      const accentCol = getThemeColor(`--data-2`);
+      const gridCol = getThemeColor(`--outline-variant`);
+      const tickCol = getThemeColor(`--on-surface-variant`);
+
+      if (simChartInstance) {
+        simChartInstance.data.datasets[0].data = seriesData;
+        simChartInstance.data.datasets[0].pointRadius = pointRadii;
+        simChartInstance.data.datasets[0].label = `処理能力 [億命令/秒] (CPI=${cpi.toFixed(2)})`;
+        simChartInstance.update();
+        return;
+      }
+
+      simChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: freqs.map((f) => `${f.toFixed(1)} GHz`),
+          datasets: [{
+            label: `処理能力 [億命令/秒] (CPI=${cpi.toFixed(2)})`,
+            data: seriesData,
+            borderColor: primaryCol,
+            backgroundColor: accentCol,
+            borderWidth: 2,
+            pointRadius: pointRadii,
+            tension: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, labels: { color: tickCol } }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: gridCol },
+              ticks: { color: tickCol }
+            },
+            x: {
+              grid: { color: gridCol },
+              ticks: { color: tickCol }
+            }
+          }
+        }
+      });
+    }
+
+    // Cache Memory Access Time Simulator
+    function syncHitFromSlider(val) {
+      const numEl = document.getElementById(`cache-hit-num`);
+      if (numEl) numEl.value = val;
+      appState.sim.hitRate = parseFloat(val) || 0;
+      updateCacheSim();
+      saveAppState();
+    }
+
+    function syncHitFromNumber(val) {
+      const sliderEl = document.getElementById(`cache-hit-slider`);
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 0) num = 0;
+      if (num > 100) num = 100;
+      if (sliderEl) sliderEl.value = num;
+      appState.sim.hitRate = num;
+      updateCacheSim();
+      saveAppState();
+    }
+
+    function updateCacheSim() {
+      const hitEl = document.getElementById(`cache-hit-num`);
+      const tcEl = document.getElementById(`cache-tc-num`);
+      const tmEl = document.getElementById(`cache-tm-num`);
+      if (!hitEl || !tcEl || !tmEl) return;
+
+      let hitPct = parseFloat(hitEl.value);
+      let tc = parseFloat(tcEl.value);
+      let tm = parseFloat(tmEl.value);
+      if (isNaN(hitPct)) hitPct = 60;
+      if (isNaN(tc) || tc < 1) tc = 20;
+      if (isNaN(tm) || tm < 1) tm = 80;
+
+      hitPct = Math.max(0, Math.min(100, hitPct));
+      appState.sim.hitRate = hitPct;
+      appState.sim.tcNs = tc;
+      appState.sim.tmNs = tm;
+
+      const h = hitPct / 100;
+      const miss = 1 - h;
+      const avg = h * tc + miss * tm;
+      const gain = tm - avg;
+
+      const avgOut = document.getElementById(`cache-avg-out`);
+      const gainOut = document.getElementById(`cache-gain-out`);
+      const formulaOut = document.getElementById(`cache-formula-steps`);
+
+      if (avgOut) avgOut.textContent = `${avg.toFixed(1)} ns`;
+      if (gainOut) gainOut.textContent = gain >= 0 ? `${gain.toFixed(1)} ns 短縮` : `${Math.abs(gain).toFixed(1)} ns 増加`;
+      if (formulaOut) {
+        formulaOut.innerHTML = `${h.toFixed(2)} × ${tc} [ns] + ${miss.toFixed(2)} × ${tm} [ns] ＝ <strong>${avg.toFixed(1)} [ナノ秒]</strong>（主記憶のみ ${tm} ns より ${gain.toFixed(1)} ns 短縮）`;
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 8. CSV REPORT EXPORT (via notebookAppApi)
+    // =========================================================================
+    function exportStudyReport() {
+      const lines = [
+        `項目,状態・数値,備考`
+      ];
+      TOPIC_META.forEach((t) => {
+        const done = appState.completedTopics.includes(t.id) ? `復習完了` : `未完了`;
+        lines.push(`基礎知識 ${t.num} ${t.name},${done},高校情報I 2学期期末範囲`);
+      });
+      lines.push(`最新10問クイズスコア,${appState.quiz.lastScore !== null ? appState.quiz.lastScore + `/10` : `未受験`},第${appState.quiz.setNumber}回`);
+      if (appState.benchHistory.length > 0) {
+        const b = appState.benchHistory[appState.benchHistory.length - 1];
+        lines.push(`最新CPUベンチマーク,${b.score} pts,${b.totalMs} ms`);
+      }
+      const csv = `\uFEFF` + lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `informatics1_study_report.csv`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    (async function initPortal() {
+      await loadAppState();
+
+      if (!appState.quiz.questions || appState.quiz.questions.length !== 10) {
+        appState.quiz.questions = buildBalancedTenQuestions();
+      }
+
+      // Restore simulator inputs
+      const cSlider = document.getElementById(`sim-clock-slider`);
+      const cNum = document.getElementById(`sim-clock-num`);
+      const pSlider = document.getElementById(`sim-cpi-slider`);
+      const pNum = document.getElementById(`sim-cpi-num`);
+      const hSlider = document.getElementById(`cache-hit-slider`);
+      const hNum = document.getElementById(`cache-hit-num`);
+      const tcNum = document.getElementById(`cache-tc-num`);
+      const tmNum = document.getElementById(`cache-tm-num`);
+
+      if (cSlider) cSlider.value = appState.sim.clockGhz;
+      if (cNum) cNum.value = Number(appState.sim.clockGhz).toFixed(1);
+      if (pSlider) pSlider.value = appState.sim.cpi;
+      if (pNum) pNum.value = Number(appState.sim.cpi).toFixed(2);
+      if (hSlider) hSlider.value = appState.sim.hitRate;
+      if (hNum) hNum.value = appState.sim.hitRate;
+      if (tcNum) tcNum.value = appState.sim.tcNs;
+      if (tmNum) tmNum.value = appState.sim.tmNs;
+
+      if (appState.benchHistory.length > 0) {
+        const latest = appState.benchHistory[appState.benchHistory.length - 1];
+        const scoreOut = document.getElementById(`bench-score-out`);
+        const timeOut = document.getElementById(`bench-time-out`);
+        const s1El = document.getElementById(`stage-1-res`);
+        const s2El = document.getElementById(`stage-2-res`);
+        const s3El = document.getElementById(`stage-3-res`);
+        if (scoreOut) scoreOut.textContent = `${latest.score.toLocaleString()} pts`;
+        if (timeOut) timeOut.textContent = `${latest.totalMs.toFixed(1)} ms`;
+        if (s1El) s1El.textContent = `${latest.s1} ms`;
+        if (s2El) s2El.textContent = `${latest.s2} ms`;
+        if (s3El) s3El.textContent = `${latest.s3} ms`;
+      }
+
+      syncTopicDoneUI();
+      updateRadixLab(59);
+      updateLogicLab();
+      updateCaesarLab();
+      updateTheoreticalSim();
+      updateCacheSim();
+      renderQuiz();
+      updateHeaderKpis();
+      switchPortalTab(appState.activeTab || `study`);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
